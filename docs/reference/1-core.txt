@@ -1,0 +1,392 @@
+# PoincareSystem
+usage: $PoincareSystem[odes,h,energy,t,cross,{u,v}]$ | represents the Hamiltonian system $odes$ with Hamiltonian $h$ at the given $energy$, with the section $cross==0$ and the projection variables $u$ and $v$.
+note: A Poincaré section of a system with two degrees of freedom is the set of states with $h==energy$ and $cross==0$. It has dimension two, so a state is described by two coordinates $u$ and $v$, and the missing coordinate is recovered from the energy.
+note: The equations must have the form $x'[t]==f$, one for each of the four variables, and must conserve $h$. This is checked symbolically or numerically when the system is created.
+note: The section can be a variable such as $x[t]$, an equation such as $r[t]==1$, or a function of one variable such as $Sin[q[t]]$.
+note: The projection variables can be phase variables, their derivatives or expressions of them.
+note: The object remembers its symbolic data only. The functions of the paclet compile what they need and keep it in memory.
+note: $sys["prop"]$ gives the property $prop$, and $sys["Properties"]$ gives the list of properties.
+opt: "ProjectionPeriods" | None | periods of the projection variables, as a pair
+opt: "ProjectionRange" | Automatic | range of the projection plane
+opt: "ReconstructionOptions" | {} | settings of the search for the missing coordinate
+opt: "SectionCondition" | True | condition that the crossings must satisfy
+section: Basic Examples
+@HH
+t: Ask for some of its properties:
+i: hh /@ {"Variables", "Energy", "Labels"}
+---
+@HH
+t: Draw the section of several orbits:
+i: PoincareSectionPlot[PoincareOrbits[hh, Table[{y0, 0.}, {y0, -0.4, 0.6, 0.1}], 300]]
+section: Scope
+t: The section can be an equation. This is the harmonic oscillator with the section $x==1/2$:
+i: osc = PoincareSystem[{x'[t] == px[t], px'[t] == -x[t],
+   y'[t] == py[t], py'[t] == -2 y[t]},
+  (px[t]^2 + py[t]^2 + x[t]^2 + 2 y[t]^2)/2, 1, t, x[t] == 1/2, {y[t], py[t]}]
+---
+t: The plane can use the derivative of a variable, which is replaced by its equation:
+i: hhv = PoincareSystem[{x'[t] == px[t], px'[t] == -x[t] - 2 x[t] y[t],
+    y'[t] == py[t], py'[t] == -y[t] - x[t]^2 + y[t]^2},
+   (px[t]^2 + py[t]^2 + x[t]^2 + y[t]^2)/2 + x[t]^2 y[t] - y[t]^3/3,
+   1/8, t, x[t], {y[t], y'[t]}];
+hhv["Labels"]
+section: Options
+sub: "SectionCondition"
+t: Keep only the crossings with $px>0$:
+i: half = PoincareSystem[{x'[t] == px[t], px'[t] == -x[t] - 2 x[t] y[t],
+    y'[t] == py[t], py'[t] == -y[t] - x[t]^2 + y[t]^2},
+   (px[t]^2 + py[t]^2 + x[t]^2 + y[t]^2)/2 + x[t]^2 y[t] - y[t]^3/3,
+   1/8, t, x[t], {y[t], py[t]}, "SectionCondition" -> px[t] > 0];
+Length[PoincareOrbit[half, {0.1, 0.02}, 300]["Section"]]
+sub: "ProjectionRange"
+@HH
+t: Change the range of an existing system:
+i: PoincareSystem[hh, "ProjectionRange" -> {{-0.2, 0.2}, {-0.2, 0.2}}]["ProjectionRange"]
+sub: "ProjectionPeriods"
+t: Declare that the first coordinate of the plane is an angle:
+i: pendulum = PoincareSystem[{a'[t] == p[t], p'[t] == -Sin[a[t]] - q[t] Sin[a[t]]/5,
+    q'[t] == pq[t], pq'[t] == -q[t] + Cos[a[t]]/5},
+   (p[t]^2 + pq[t]^2 + q[t]^2)/2 - Cos[a[t]] - q[t] Cos[a[t]]/5,
+   2, t, q[t], {a[t], p[t]}, "ProjectionPeriods" -> {2 Pi, None}];
+PoincareSectionPlot[PoincareOrbits[pendulum, {{0., 1.}, {0., 2.2}, {1., 0.5}}, 300], AspectRatio -> 1/2]
+section: Applications
+t: Define the elastic pendulum, or swing-spring, and draw a section:
+@SSCODE
+i: PoincareSectionPlot[PoincareOrbits[swing, {{0.1, 0.2}, {0.4, 0.1}, {0.05, 0.9}, {-0.3, 0.}}, 400]]
+section: Properties & Relations
+@HH
+t: The determinant of the derivatives of the section and the energy with respect to the missing variables tells when the projection preserves areas:
+i: hh["AreaPreservingProjection"]
+---
+@HH
+t: $Normal$ gives the data of the system, from which it can be created again:
+i: PoincareSystem[Normal[hh]] === hh
+section: Possible Issues
+t: The equations must conserve the Hamiltonian:
+i: PoincareSystem[{x'[t] == px[t], px'[t] == -x[t] - px[t]/10,
+  y'[t] == py[t], py'[t] == -y[t]},
+ (px[t]^2 + py[t]^2 + x[t]^2 + y[t]^2)/2, 1, t, x[t], {y[t], py[t]}]
+section: Neat Examples
+t: The Toda lattice is integrable, and all its orbits lie on curves:
+i: toda = PoincareSystem[{x'[t] == px[t], y'[t] == py[t],
+    px'[t] == -(2 Sqrt[3] Exp[2 y[t] + 2 Sqrt[3] x[t]] - 2 Sqrt[3] Exp[2 y[t] - 2 Sqrt[3] x[t]])/24,
+    py'[t] == -(2 Exp[2 y[t] + 2 Sqrt[3] x[t]] + 2 Exp[2 y[t] - 2 Sqrt[3] x[t]] - 4 Exp[-4 y[t]])/24},
+   (px[t]^2 + py[t]^2)/2 + (Exp[2 y[t] + 2 Sqrt[3] x[t]] + Exp[2 y[t] - 2 Sqrt[3] x[t]] + Exp[-4 y[t]])/24 - 1/8,
+   1, t, x[t], {y[t], py[t]}];
+PoincareSectionPlot[PoincareOrbits[toda, Join[Table[{y0, 0.}, {y0, -0.5, 1.2, 0.17}], {{0., 0.8}, {0., -0.8}}], 400]]
+see: PoincareOrbit, PoincareInitialState, PoincareAdmissibleRegion, ClickPoincarePlot2D
+key: Hamiltonian system, Poincaré section, surface of section
+
+# PoincareInitialState
+usage: $PoincareInitialState[sys,{u,v}]$ | reconstructs the states of the section of $sys$ that project onto the point ${u,v}$.
+note: The missing coordinate is a root of the energy relation over the point. Each real root is a lift of the point.
+note: The lift that crosses the section forward, with a positive rate of the section function, is taken by default.
+note: The result is an association. Its most used keys are:
+key2: "Status" | "Lifted", "OutsideEnergyRegion", "NoRootWithCondition", "TangentCrossing", "AmbiguousLift" or "Undetermined"
+key2: "State" | the reconstructed state
+key2: "SectionRate" | rate of the section function at the state
+key2: "Roots" | all the values of the missing coordinate
+key2: "Candidates" | the lifts with their residual, branch and margins
+key2: "RootReliability" | how reliable the list of roots is
+note: The reliability is "Exact" for polynomial relations, "IntervalEnclosure" if intervals prove that no root is missing, "NumericallyValidated" if the roots are validated numerically, and "Undetermined" if roots may be missing.
+opt: "InitialBranch" | Automatic | which lift to take
+opt: "ReconstructionOptions" | Automatic | settings of the search for the roots
+section: Basic Examples
+@HH
+t: Reconstruct the state over a point of the plane:
+i: PoincareInitialState[hh, {0.1, 0.05}]["State"]
+t: All the roots and their reliability:
+i: Lookup[PoincareInitialState[hh, {0.1, 0.05}], {"Roots", "RootReliability"}]
+section: Scope
+@HH
+t: Describe the two lifts of a point:
+i: Dataset[Map[KeyTake[{"Value", "Branch", "Residual", "ChartMargin"}], PoincareInitialState[hh, {0.1, 0.05}]["Candidates"]]]
+---
+t: Use a Hamiltonian that is not polynomial in the missing momentum:
+i: rel = PoincareSystem[{x'[t] == px[t]/Sqrt[1 + px[t]^2 + py[t]^2], px'[t] == -x[t],
+    y'[t] == py[t]/Sqrt[1 + px[t]^2 + py[t]^2], py'[t] == -2 y[t]},
+   Sqrt[1 + px[t]^2 + py[t]^2] + x[t]^2/2 + y[t]^2, 2, t, x[t], {y[t], py[t]}];
+Lookup[PoincareInitialState[rel, {0.3, 0.4}], {"Roots", "RootReliability", "FibreType"}]
+section: Options
+sub: "InitialBranch"
+@HH
+t: Take the lift that crosses the section backward:
+i: PoincareInitialState[hh, {0.1, 0.05}, "InitialBranch" -> "Backward"]["State"]
+---
+@HH
+t: If several lifts have the same direction, an integer chooses one of them. Here there is only one:
+i: PoincareInitialState[hh, {0.1, 0.05}, "InitialBranch" -> {"Forward", 1}]["State"]
+section: Applications
+@HH
+t: Tabulate the reconstructed momentum along a line of the plane:
+i: ListLinePlot[Table[{v, PoincareInitialState[hh, {0.1, v}]["State"][[2]]}, {v, -0.45, 0.45, 0.02}],
+ AxesLabel -> {"py", "px"}]
+section: Properties & Relations
+@HH
+t: The reconstructed state has the energy of the system:
+i: With[{s = PoincareInitialState[hh, {0.1, 0.05}]["State"]},
+ (s[[2]]^2 + s[[4]]^2 + s[[1]]^2 + s[[3]]^2)/2 + s[[1]]^2 s[[3]] - s[[3]]^3/3 - 1/8] // Chop
+section: Possible Issues
+@HH
+t: A point outside the admissible region has no real lift:
+i: PoincareInitialState[hh, {0.1, 0.6}]["Status"]
+section: Neat Examples
+@HH
+t: Draw the two sheets of the momentum over the plane, which meet at the boundary of the region:
+i: ListPointPlot3D[Join @@ Table[With[{r = PoincareInitialState[hh, {u, v}]["Roots"]},
+    Map[{u, v, #} &, r]], {u, -0.44, 0.66, 0.05}, {v, -0.5, 0.5, 0.05}] // Flatten[#, 1] &,
+ AxesLabel -> {"y", "py", "px"}, ColorFunction -> "Rainbow", BoxRatios -> 1]
+see: PoincareReconstructionDiagnostics, PoincareAdmissibleRegion, PoincareOrbit
+key: missing momentum, state reconstruction, energy surface
+
+# PoincareOrbit
+usage: $PoincareOrbit[sys,{u,v},tmax]$ | integrates the orbit of $sys$ that starts at the point ${u,v}$ of the section up to time $tmax$.
+note: The state over the point is reconstructed as in $PoincareInitialState$, and the result is a $PoincareOrbitData$ object with the crossings of the section.
+note: By default, the equations are integrated with an explicit Runge-Kutta method of order 8 with the accuracy and precision goals equal to 12. The crossings are located by the event locator of $NDSolve$.
+note: The object keeps the states at the crossings, not the solution between them.
+opt: AccuracyGoal | 12 | digits of absolute accuracy
+opt: "CrossingDirection" | "All" | crossings to show: "All", "Positive" or "Negative"
+opt: "EnergyErrorTolerance" | 10^-6 | relative energy error above which the quality is "Poor"
+opt: "EscapeRadius" | Infinity | norm of the state at which the integration stops
+opt: "InitialBranch" | Automatic | lift of the initial point
+opt: "IntegrationMethod" | Automatic | method given to NDSolve
+opt: MaxStepSize | 0.1 | maximum size of each step
+opt: PrecisionGoal | 12 | digits of relative precision
+opt: "ReconstructionOptions" | Automatic | settings of the search for the roots
+opt: WorkingPrecision | MachinePrecision | precision of the integration
+section: Basic Examples
+@HH
+t: Integrate an orbit:
+i: orbit = PoincareOrbit[hh, {0.1, 0.02}, 300]
+t: Its main facts:
+i: orbit["Summary"]
+t: Draw the section:
+i: PoincareSectionPlot[orbit]
+section: Scope
+@HH
+t: Get the crossings and their times:
+i: orbit = PoincareOrbit[hh, {0.1, 0.02}, 30];
+TableForm[MapThread[Prepend, {orbit["Section"], orbit["SectionTimes"]}], TableHeadings -> {None, {"t", "y", "py"}}]
+section: Options
+sub: "CrossingDirection"
+@HH
+t: Compare the number of crossings in both directions and in the positive one:
+i: Table[Length[PoincareOrbit[hh, {0.1, 0.02}, 300, "CrossingDirection" -> d]["Section"]], {d, {"All", "Positive"}}]
+sub: "EscapeRadius"
+t: Above the energy $1/6$ an orbit of the Hénon-Heiles system can escape. Stop it at a distance:
+i: open = PoincareSystem[{x'[t] == px[t], px'[t] == -x[t] - 2 x[t] y[t],
+    y'[t] == py[t], py'[t] == -y[t] - x[t]^2 + y[t]^2},
+   (px[t]^2 + py[t]^2 + x[t]^2 + y[t]^2)/2 + x[t]^2 y[t] - y[t]^3/3,
+   1/4, t, x[t], {y[t], py[t]}];
+Lookup[PoincareOrbit[open, {0.1, 0.02}, 300, "EscapeRadius" -> 5]["Summary"], {"Status", "FinalTime"}]
+sub: WorkingPrecision
+@HH
+t: Use more digits:
+i: PoincareOrbit[hh, {1/10, 1/20}, 50, WorkingPrecision -> 30, AccuracyGoal -> 20, PrecisionGoal -> 20]["EnergyError"]
+section: Applications
+@HH
+t: Compare a regular and a chaotic orbit of the same energy:
+i: Row[Map[PoincareSectionPlot[PoincareOrbit[hh, #, 1500], ImageSize -> 250] &, {{0.1, 0.}, {-0.25, 0.}}], Spacer[10]]
+section: Properties & Relations
+@HH
+t: An orbit remembers its system:
+i: PoincareOrbit[hh, {0.1, 0.02}, 20]["System"] === hh
+---
+@HH
+t: $ExtendPoincareOrbit$ continues an orbit from its last state:
+i: ExtendPoincareOrbit[PoincareOrbit[hh, {0.1, 0.02}, 100], 200]["FinalTime"]
+section: Possible Issues
+@HH
+t: A point without a lift gives a failure:
+i: PoincareOrbit[hh, {0.1, 0.6}, 100]
+section: Neat Examples
+@HH
+t: A chain of islands around a periodic orbit:
+i: PoincareSectionPlot[Table[PoincareOrbit[hh, {0., v}, 1500], {v, 0.2, 0.32, 0.03}], AspectRatio -> 1]
+see: PoincareOrbits, ExtendPoincareOrbit, PoincareOrbitData, PoincareSectionPlot
+key: orbit, crossings, Poincaré section, event location
+
+# PoincareOrbits
+usage: $PoincareOrbits[sys,{{u1,v1},...},tmax]$ | integrates the orbits of $sys$ that start at the points ${ui,vi}$ up to time $tmax$.
+note: The result is a list with an orbit or a failure for each point, in the same order.
+note: The options are those of $PoincareOrbit$ and "Parallel".
+opt: "Parallel" | False | whether to distribute the orbits among parallel kernels
+section: Basic Examples
+@HH
+t: Integrate a list of orbits and draw them:
+i: orbits = PoincareOrbits[hh, Table[{y0, 0.}, {y0, -0.4, 0.6, 0.1}], 300];
+PoincareSectionPlot[orbits]
+section: Scope
+@HH
+t: Read a property of all the orbits:
+i: Map[#["EnergyError"] &, PoincareOrbits[hh, {{0.1, 0.}, {0.2, 0.}, {0.3, 0.1}}, 100]]
+section: Options
+sub: "Parallel"
+@HH
+t: The result does not depend on the use of parallel kernels:
+i: points = {{0.1, 0.}, {0.2, 0.}, {0.3, 0.1}};
+Map[#["Section"] &, PoincareOrbits[hh, points, 100, "Parallel" -> True]] ==
+ Map[#["Section"] &, PoincareOrbits[hh, points, 100]]
+section: Applications
+@HH
+t: Color each orbit by its rotation number:
+i: orbits = PoincareOrbits[hh, Table[{y0, 0.}, {y0, 0.1, 0.28, 0.03}], 1000];
+numbers = Map[PoincareRotationNumber[#]["RotationNumber"] &, orbits];
+Graphics[MapThread[{ColorData["Rainbow"][Rescale[#2, MinMax[numbers]]], AbsolutePointSize[2], Point[#1["Section"]]} &,
+  {orbits, numbers}], Frame -> True, AspectRatio -> 1]
+section: Properties & Relations
+@HH
+t: Each element is what $PoincareOrbit$ gives for its point:
+i: First[PoincareOrbits[hh, {{0.1, 0.}, {0.2, 0.}}, 100]]["Section"] == PoincareOrbit[hh, {0.1, 0.}, 100]["Section"]
+section: Possible Issues
+@HH
+t: Points without a lift give failures. Remove them with $DeleteCases$:
+i: orbits = PoincareOrbits[hh, {{0.1, 0.}, {0.1, 0.7}, {0.2, 0.}}, 50];
+Length /@ {orbits, DeleteCases[orbits, _Failure]}
+section: Neat Examples
+@HH
+t: A phase portrait at the energy $1/8$:
+i: PoincareSectionPlot[PoincareOrbits[hh, Join[Table[{y0, 0.}, {y0, -0.42, 0.66, 0.045}], Table[{0., v}, {v, -0.45, 0.45, 0.075}]], 1000], ImageSize -> 450]
+see: PoincareOrbit, PoincareSectionPlot, ClickPoincarePlot2D
+key: orbits, phase portrait, parallel computation
+
+# ExtendPoincareOrbit
+usage: $ExtendPoincareOrbit[orbit,dt]$ | continues the integration of $orbit$ for another $dt$ units of time.
+note: The integration starts at the final state of $orbit$, so the crossings already found are not computed again.
+note: The result is a new object with the same identifier and the next revision. The object given is not changed.
+note: A list of orbits can be given instead of one.
+note: By default, the settings of the last integration are used again.
+opt: AccuracyGoal | Inherited | digits of absolute accuracy
+opt: "EnergyErrorTolerance" | Inherited | relative energy error above which the quality is "Poor"
+opt: "EscapeRadius" | Inherited | norm of the state at which the integration stops
+opt: "IntegrationMethod" | Inherited | method given to NDSolve
+opt: MaxStepSize | Inherited | maximum size of each step
+opt: PrecisionGoal | Inherited | digits of relative precision
+section: Basic Examples
+@HH
+t: Continue an orbit:
+i: orbit = PoincareOrbit[hh, {0.1, 0.02}, 100];
+longer = ExtendPoincareOrbit[orbit, 400];
+Map[{#["FinalTime"], Length[#["Section"]]} &, {orbit, longer}]
+section: Scope
+@HH
+t: Continue several orbits:
+i: Map[#["FinalTime"] &, ExtendPoincareOrbit[PoincareOrbits[hh, {{0.1, 0.}, {0.2, 0.}}, 50], 50]]
+section: Options
+sub: PrecisionGoal
+@HH
+t: Change the goals of the second part. Each part remembers its settings:
+i: orbit = ExtendPoincareOrbit[PoincareOrbit[hh, {0.1, 0.02}, 50], 50, AccuracyGoal -> 10, PrecisionGoal -> 10];
+Length[orbit["Segments"]]
+section: Applications
+@HH
+t: Fill a chaotic region little by little:
+i: Row[Map[PoincareSectionPlot[#, ImageSize -> 250] &,
+  NestList[ExtendPoincareOrbit[#, 1500] &, PoincareOrbit[hh, {-0.25, 0.}, 300], 1]], Spacer[10]]
+section: Properties & Relations
+@HH
+t: For a regular orbit, two parts give the same crossings as one integration, up to the integration error:
+i: Max[Abs[ExtendPoincareOrbit[PoincareOrbit[hh, {0.1, 0.02}, 100], 100]["Section"] -
+   PoincareOrbit[hh, {0.1, 0.02}, 200]["Section"]]] < 10^-9
+section: Possible Issues
+@HH
+t: The identifier is kept and the revision grows:
+i: orbit = PoincareOrbit[hh, {0.1, 0.02}, 50]; longer = ExtendPoincareOrbit[orbit, 50];
+{orbit["ID"] === longer["ID"], orbit["Revision"], longer["Revision"]}
+section: Neat Examples
+@HH
+t: Follow the number of returns as an orbit grows:
+i: ListStepPlot[Map[{#["FinalTime"], Length[#["ReturnMapPoints"]]} &,
+  NestList[ExtendPoincareOrbit[#, 10] &, PoincareOrbit[hh, {0.1, 0.02}, 10], 12]], AxesLabel -> {"t", "returns"}]
+see: PoincareOrbit, PoincareOrbitData, PoincareOrbitRevalidation
+key: orbit, continuation of the integration
+
+# PoincareReturnMap
+usage: $PoincareReturnMap[orbit]$ | gives the iterates of the return map stored in $orbit$.
+note: The return map takes a point of the section to the next crossing in the direction of the initial one.
+note: The first point is the initial one. No integration is made.
+note: The result is an association. Its most used keys are:
+key2: "Points" | iterates in the projection plane
+key2: "States" | their states
+key2: "Times" | their times
+key2: "ReturnTimes" | times between consecutive iterates
+key2: "Pairs" | pairs of consecutive iterates
+note: $PoincareReturnMap[sys,orbit]$ also checks that $orbit$ belongs to $sys$, and a list of orbits can be given instead of one.
+section: Basic Examples
+@HH
+t: The first iterates of a point:
+i: Take[PoincareReturnMap[PoincareOrbit[hh, {0.1, 0.02}, 100]]["Points"], 4]
+section: Scope
+@HH
+t: Give the system to check that they belong together:
+i: orbit = PoincareOrbit[hh, {0.1, 0.02}, 50];
+PoincareReturnMap[hh, orbit] === PoincareReturnMap[orbit]
+section: Applications
+@HH
+t: Plot the first coordinate of each iterate against the previous one:
+i: ListPlot[PoincareReturnMap[PoincareOrbit[hh, {-0.25, 0.}, 3000]]["Pairs"][[All, All, 1]], AspectRatio -> 1]
+section: Properties & Relations
+@HH
+t: The section contains the crossings in both directions, and the return map only those in the initial direction:
+i: orbit = PoincareOrbit[hh, {0.1, 0.02}, 300];
+Length /@ {orbit["Section"], PoincareReturnMap[orbit]["Points"]}
+section: Possible Issues
+@HH
+t: An orbit of another system is rejected:
+i: other = PoincareSystem[{x'[t] == px[t], px'[t] == -x[t] - 2 x[t] y[t],
+    y'[t] == py[t], py'[t] == -y[t] - x[t]^2 + y[t]^2},
+   (px[t]^2 + py[t]^2 + x[t]^2 + y[t]^2)/2 + x[t]^2 y[t] - y[t]^3/3,
+   1/10, t, x[t], {y[t], py[t]}];
+PoincareReturnMap[other, PoincareOrbit[hh, {0.1, 0.02}, 50]]
+section: Neat Examples
+@HH
+t: Join the consecutive iterates of an orbit:
+i: Graphics[{Opacity[0.3], Line[PoincareReturnMap[PoincareOrbit[hh, {0.1, 0.02}, 600]]["Points"]]}, Frame -> True, AspectRatio -> 1]
+see: PoincareReturnMapPlot, PoincareOrbit, PoincareRotationNumber
+key: return map, Poincaré map, iterates
+
+# PoincareOrbitData
+usage: $PoincareOrbitData[...]$ | represents an orbit with its crossings of the section.
+note: These objects are created by $PoincareOrbit$, $PoincareOrbits$ and $ExtendPoincareOrbit$.
+note: $orbit["prop"]$ gives the property $prop$, and $orbit["Properties"]$ gives the list of properties. Some of them are:
+key2: "Section" | crossings in the projection plane
+key2: "SectionTimes" | their times
+key2: "ReturnMapPoints" | iterates of the return map
+key2: "ReturnTimes" | times between consecutive returns
+key2: "InitialState" | reconstructed initial state
+key2: "FinalState" | last state of the integration
+key2: "EnergyError" | largest energy error at the stored states
+key2: "Status" | "Completed", "Escaped" or "IntegrationFailure"
+key2: "System" | the system of the orbit
+key2: "Summary" | the main facts
+note: Properties that derive from the crossings are computed when they are asked for.
+section: Basic Examples
+@HH
+t: Read some properties of an orbit:
+i: orbit = PoincareOrbit[hh, {0.1, 0.02}, 100];
+orbit /@ {"Status", "FinalTime", "EnergyError", "Reliability"}
+section: Scope
+@HH
+t: The list of properties:
+i: PoincareOrbit[hh, {0.1, 0.02}, 20]["Properties"]
+section: Applications
+@HH
+t: Draw the distribution of the return times of a chaotic orbit:
+i: Histogram[PoincareOrbit[hh, {-0.25, 0.}, 3000]["ReturnTimes"]]
+section: Properties & Relations
+@HH
+t: $Normal$ gives the data of an orbit, from which it can be created again:
+i: orbit = PoincareOrbit[hh, {0.1, 0.02}, 20];
+PoincareOrbitData[Normal[orbit]] === orbit
+section: Possible Issues
+@HH
+t: An unknown property gives a message:
+i: PoincareOrbit[hh, {0.1, 0.02}, 20]["Points"]
+section: Neat Examples
+@HH
+t: Draw the section at the height of the time of each crossing:
+i: orbit = PoincareOrbit[hh, {0.1, 0.02}, 600];
+Graphics3D[{AbsolutePointSize[3], Point[MapThread[Append, {orbit["Section"], orbit["SectionTimes"]/600}],
+   VertexColors -> Map[ColorData["Rainbow"], orbit["SectionTimes"]/600]]}, BoxRatios -> 1, Axes -> True]
+see: PoincareOrbit, ExtendPoincareOrbit, PoincareOrbitReport
+key: orbit object, crossings

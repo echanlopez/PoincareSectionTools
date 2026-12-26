@@ -1,0 +1,46 @@
+title: Poincaré Section Tools
+p: PoincareSectionTools computes Poincaré sections of Hamiltonian systems with two degrees of freedom. A point of the section is lifted to a state by recovering the missing coordinate from the energy, and the paclet states how reliable each reconstruction is. The orbits keep their crossings, so return maps, periodic orbits, chaos indicators and geometric analyses use them without integrating again. An interactive panel explores a section with the mouse and saves the work in projects.
+h: Systems and orbits
+f: PoincareSystem | Hamiltonian system with a section and a projection plane
+f: PoincareOrbit | orbit that starts at a point of the section
+f: PoincareOrbits | several orbits, optionally in parallel
+f: ExtendPoincareOrbit | continue an orbit from its last state
+f: PoincareReturnMap | iterates of the return map
+f: PoincareOrbitData | object that represents an orbit
+h: Reconstruction and geometry of the section
+f: PoincareInitialState | states over a point of the plane
+f: PoincareAdmissibleRegion | points of the plane that lift to the energy surface
+f: PoincareDiscriminant | points where two lifts coincide
+f: PoincareReconstructionDiagnostics | transversality, chart, fold and induced form at a point
+f: PoincareInducedSymplecticForm | form preserved by the return map
+h: Periodic orbits
+f: PoincarePeriodicOrbitCandidates | close returns of an orbit
+f: PoincarePeriodicOrbits | refinement by Newton's method
+f: PoincareMonodromyMatrix | Jacobian matrix of the return map
+f: PoincarePeriodicOrbitStability | linear stability
+f: PoincareMonodromyValidation | independent check of the matrix
+f: PoincareEnergyContinuation | families of periodic orbits in the energy
+h: Chaos indicators
+f: PoincareChaosIndicators | all the indicators from one integration
+f: PoincareLyapunovExponent | maximal Lyapunov exponent
+f: PoincareMEGNO | mean exponential growth factor of nearby orbits
+f: PoincareSALI | smaller alignment index
+f: PoincareGALI | generalized alignment index
+h: Analysis of an orbit
+f: PoincareRecurrenceStatistics | recurrence rate and return times
+f: PoincareRotationNumber | mean rotation of the return map
+f: PoincareBoxCountingDimension | box-counting dimension
+f: PoincareFillFraction | fraction of the admissible region visited
+f: PoincareOrbitRevalidation | comparison with a stricter integration
+h: Plots and reports
+f: PoincareSectionPlot | sections, admissible region and periodic orbits
+f: PoincareReturnMapPlot | iterates in their order
+f: PoincareDiscriminantPlot | discriminant and admissible region
+f: PoincareChaosPlot | indicators against time
+f: PoincareEnergyContinuationPlot | trace against the energy
+f: PoincareOrbitReport | one page with what is known about an orbit
+h: Interactive exploration and projects
+f: ClickPoincarePlot2D | panel in which each click starts an orbit
+f: PoincareProject | system, orbits, results and history
+f: PoincareProjectSave | save a project
+f: PoincareProjectOpen | open a project without integrating

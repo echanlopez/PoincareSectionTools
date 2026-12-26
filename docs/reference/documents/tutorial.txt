@@ -1,0 +1,41 @@
+title: Exploring a Poincaré Section
+p: This note follows one system from its equations to its periodic orbits and its chaotic region. Each step uses the result of the previous one, so no orbit is integrated twice.
+h: Define the system
+p: The Hénon-Heiles system is a particle in a plane with a cubic potential. The section is $x==0$, and the coordinates of the section are $y$ and $py$:
+i: hh = PoincareSystem[{x'[t] == px[t], px'[t] == -x[t] - 2 x[t] y[t],
+    y'[t] == py[t], py'[t] == -y[t] - x[t]^2 + y[t]^2},
+   (px[t]^2 + py[t]^2 + x[t]^2 + y[t]^2)/2 + x[t]^2 y[t] - y[t]^3/3,
+   1/8, t, x[t], {y[t], py[t]}];
+h: Recover the missing momentum
+p: A point of the plane does not determine a state, because $px$ is missing. The energy gives two values of it, and the one that crosses the section forward is taken by default:
+i: Lookup[PoincareInitialState[hh, {0.1, 0.05}], {"Roots", "RootReliability", "State"}]
+p: Both values coincide on the discriminant, which here is the boundary of the admissible region:
+i: PoincareDiscriminantPlot[hh]
+h: Draw a phase portrait
+p: Integrate a family of orbits and draw their sections:
+i: orbits = PoincareOrbits[hh, Join[Table[{y0, 0.}, {y0, -0.4, 0.6, 0.05}], Table[{0., v}, {v, -0.4, 0.4, 0.1}]], 800];
+PoincareSectionPlot[orbits, ImageSize -> 420]
+p: The closed curves belong to regular orbits and the scattered points to a chaotic one. The panel of $ClickPoincarePlot2D$ makes the same portrait with the mouse.
+h: Find periodic orbits
+p: The centers of the islands are periodic orbits. Refine three of them and a hyperbolic one from approximate points:
+i: found = Map[First[PoincarePeriodicOrbits[hh, {#, 1}]["Orbits"]] &, {{0.3, 0.}, {0., 0.25}, {0., -0.25}, {-0.15, 0.}}];
+Dataset[Map[KeyTake[{"Time", "Trace", "Classification"}], found]]
+i: PoincareSectionPlot[orbits, found, ImageSize -> 420]
+h: Follow a periodic orbit in the energy
+p: The trace of the monodromy matrix decides the linear stability. Follow it as the energy grows:
+i: PoincareEnergyContinuationPlot[PoincareEnergyContinuation[found[[2]], Range[0.126, 0.165, 0.001]]]
+p: The orbit is elliptic while the trace is between $-2$ and $2$. It loses its stability in an interval of energies and recovers it.
+h: Measure the chaos
+p: Choose an orbit of each kind and compare their indicators:
+i: {regular, chaotic} = PoincareOrbits[hh, {{0.1, 0.}, {-0.25, 0.}}, 1500];
+Map[PoincareChaosIndicators[#]["Classification"] &, {regular, chaotic}]
+i: PoincareChaosPlot[PoincareChaosIndicators[chaotic]]
+h: Check the results
+p: Integrate both orbits again with more digits. The crossings of the regular one stay close, and those of the chaotic one separate after some returns:
+i: Map[Lookup[PoincareOrbitRevalidation[#], {"Verdict", "ReturnsCompared", "ReturnsStayingClose"}] &, {regular, chaotic}]
+p: The positions of a chaotic orbit cannot be trusted for long times, but the region that it fills can.
+h: Keep the work
+p: A project keeps the system and the orbits, and opening it does not integrate anything:
+i: file = FileNameJoin[{$TemporaryDirectory, "tutorial.pst.wxf"}];
+PoincareProjectSave[PoincareProject[hh, orbits, "Name" -> "Tutorial"], file];
+Length[PoincareProjectOpen[file]["Orbits"]]

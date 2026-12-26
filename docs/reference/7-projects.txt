@@ -1,0 +1,206 @@
+# PoincareProject
+usage: $PoincareProject[sys]$ | creates a project for the system $sys$.
+usage: $PoincareProject[sys,orbits]$ | creates a project with $orbits$.
+note: A project keeps a system, its orbits, the results computed from them and the history of the operations. The panel of $ClickPoincarePlot2D$ works on a project.
+note: $project["prop"]$ gives the property $prop$, and $project["Properties"]$ gives the list of properties.
+note: The project is in memory until it is saved with $PoincareProjectSave$.
+opt: "Name" | Automatic | name of the project
+section: Basic Examples
+@HH
+t: Create a project:
+i: project = PoincareProject[hh, PoincareOrbits[hh, {{0.1, 0.}, {0.2, 0.}}, 100], "Name" -> "Henon-Heiles"]
+t: Read its orbits:
+i: Length[project["Orbits"]]
+section: Scope
+@HH
+t: The list of properties:
+i: PoincareProject[hh]["Properties"]
+section: Options
+sub: "Name"
+@HH
+t: Give a name:
+i: PoincareProject[hh, "Name" -> "Energy 1-8"]["Name"]
+section: Applications
+@HH
+t: Draw the orbits of a project:
+i: PoincareSectionPlot[PoincareProject[hh, PoincareOrbits[hh, Table[{y0, 0.}, {y0, -0.4, 0.6, 0.1}], 300]]]
+section: Properties & Relations
+@HH
+t: The project keeps the history of the operations:
+i: Map[#["Operation"] &, PoincareProject[hh, PoincareOrbits[hh, {{0.1, 0.}, {0.2, 0.}}, 50]]["History"]]
+section: Possible Issues
+@HH
+t: The orbits must belong to the system:
+i: other = PoincareSystem[{x'[t] == px[t], px'[t] == -x[t] - 2 x[t] y[t],
+    y'[t] == py[t], py'[t] == -y[t] - x[t]^2 + y[t]^2},
+   (px[t]^2 + py[t]^2 + x[t]^2 + y[t]^2)/2 + x[t]^2 y[t] - y[t]^3/3,
+   1/10, t, x[t], {y[t], py[t]}];
+PoincareProject[other, {PoincareOrbit[hh, {0.1, 0.}, 50]}]
+section: Neat Examples
+@HH
+t: A table of the orbits of a project:
+i: project = PoincareProject[hh, PoincareOrbits[hh, {{0.1, 0.}, {0.2, 0.}, {-0.25, 0.}}, 300]];
+Dataset[Map[KeyTake[#["Summary"], {"ProjectionPoint", "Crossings", "EnergyError"}] &, project["Orbits"]]]
+see: PoincareProjectSave, PoincareProjectOpen, ClickPoincarePlot2D
+key: project, history, persistence
+
+# PoincareProjectSave
+usage: $PoincareProjectSave[project]$ | saves $project$ in its folder.
+usage: $PoincareProjectSave[project,loc]$ | saves it in the folder $loc$, or in one file if $loc$ ends in .wxf.
+note: A folder keeps each orbit in a file of its own and a journal of the operations. An operation is written and checked before the next one, so an interruption loses at most the operation in progress.
+note: The files are in the WXF format and carry a checksum. A new version of a file is written next to the old one, checked, and only then takes its place.
+note: One file is convenient to send a project. It is written completely each time.
+note: The result is the project, which remembers its folder. A project that was never saved is written in the current directory, in a folder with its name.
+section: Basic Examples
+@HH
+t: Save a project and open it again:
+i: project = PoincareProject[hh, PoincareOrbits[hh, {{0.1, 0.}, {0.2, 0.}}, 100]];
+folder = FileNameJoin[{$TemporaryDirectory, "henon-heiles.pst"}];
+If[DirectoryQ[folder], DeleteDirectory[folder, DeleteContents -> True]];
+PoincareProjectSave[project, folder];
+Length[PoincareProjectOpen[folder]["Orbits"]]
+section: Scope
+@HH
+t: Save a project in one file:
+i: project = PoincareProject[hh, PoincareOrbits[hh, {{0.1, 0.}, {0.2, 0.}}, 100]];
+file = FileNameJoin[{$TemporaryDirectory, "henon-heiles.pst.wxf"}];
+PoincareProjectSave[project, file];
+FileExistsQ[file]
+section: Applications
+@HH
+t: Compare the size of the project with the number of crossings that it keeps:
+i: project = PoincareProject[hh, PoincareOrbits[hh, {{0.1, 0.}, {-0.25, 0.}}, 1000]];
+file = FileNameJoin[{$TemporaryDirectory, "size.pst.wxf"}];
+PoincareProjectSave[project, file];
+{Total[Map[Length[#["Section"]] &, project["Orbits"]]], FileSize[file]}
+section: Properties & Relations
+@HH
+t: The crossings are recovered exactly:
+i: orbit = PoincareOrbit[hh, {0.1, 0.}, 100];
+file = FileNameJoin[{$TemporaryDirectory, "exact.pst.wxf"}];
+PoincareProjectSave[PoincareProject[hh, {orbit}], file];
+First[PoincareProjectOpen[file]["Orbits"]]["Section"] === orbit["Section"]
+section: Possible Issues
+@HH
+t: Another project cannot be written over an existing one:
+i: folder = FileNameJoin[{$TemporaryDirectory, "first.pst"}];
+If[DirectoryQ[folder], DeleteDirectory[folder, DeleteContents -> True]];
+PoincareProjectSave[PoincareProject[hh], folder];
+Quiet[PoincareProjectSave[PoincareProject[hh], folder]]["Tag"]
+section: Neat Examples
+@HH
+t: The files of a project:
+i: folder = FileNameJoin[{$TemporaryDirectory, "files.pst"}];
+If[DirectoryQ[folder], DeleteDirectory[folder, DeleteContents -> True]];
+PoincareProjectSave[PoincareProject[hh, PoincareOrbits[hh, {{0.1, 0.}, {0.2, 0.}}, 50]], folder];
+CountsBy[FileNames["*.*", folder, Infinity], FileExtension]
+see: PoincareProjectOpen, PoincareProject, ClickPoincarePlot2D
+key: save, WXF, journal, recovery
+
+# PoincareProjectOpen
+usage: $PoincareProjectOpen[loc]$ | opens the project saved in $loc$. Nothing is integrated.
+note: The location is a folder or a file written by $PoincareProjectSave$.
+note: If the last session was interrupted, the project is recovered from its journal. The property "Problems" lists what could not be read.
+note: A project that is open in another session is opened as read only. The property "Access" is "Write" or "Read".
+section: Basic Examples
+@HH
+t: Open a project:
+i: file = FileNameJoin[{$TemporaryDirectory, "open.pst.wxf"}];
+PoincareProjectSave[PoincareProject[hh, PoincareOrbits[hh, {{0.1, 0.}, {0.2, 0.}}, 100]], file];
+PoincareSectionPlot[PoincareProjectOpen[file]]
+section: Scope
+@HH
+t: Read the properties of an open project:
+i: folder = FileNameJoin[{$TemporaryDirectory, "scope.pst"}];
+If[DirectoryQ[folder], DeleteDirectory[folder, DeleteContents -> True]];
+PoincareProjectSave[PoincareProject[hh, "Name" -> "Test"], folder];
+project = PoincareProjectOpen[folder];
+{project["Name"], project["Problems"]}
+section: Applications
+@HH
+t: Continue an orbit of a saved project:
+i: file = FileNameJoin[{$TemporaryDirectory, "continue.pst.wxf"}];
+PoincareProjectSave[PoincareProject[hh, {PoincareOrbit[hh, {0.1, 0.}, 100]}], file];
+ExtendPoincareOrbit[First[PoincareProjectOpen[file]["Orbits"]], 200]["FinalTime"]
+section: Properties & Relations
+@HH
+t: The system of the project is the same:
+i: file = FileNameJoin[{$TemporaryDirectory, "system.pst.wxf"}];
+PoincareProjectSave[PoincareProject[hh], file];
+PoincareProjectOpen[file]["System"] === hh
+section: Possible Issues
+t: The location must contain a project:
+i: Quiet[PoincareProjectOpen["no-project.pst"]]["Tag"]
+section: Neat Examples
+@HH
+t: Opening is much faster than integrating:
+i: file = FileNameJoin[{$TemporaryDirectory, "fast.pst.wxf"}];
+{integration, orbits} = AbsoluteTiming[PoincareOrbits[hh, Table[{y0, 0.}, {y0, -0.4, 0.6, 0.1}], 1000]];
+PoincareProjectSave[PoincareProject[hh, orbits], file];
+opening = First[AbsoluteTiming[PoincareProjectOpen[file]]];
+integration > 5 opening
+see: PoincareProjectSave, PoincareProject, ClickPoincarePlot2D
+key: open, recovery, read only
+
+# ClickPoincarePlot2D
+usage: $ClickPoincarePlot2D[sys,tmax]$ | opens a panel in which each click starts an orbit of $sys$, integrated up to time $tmax$.
+usage: $ClickPoincarePlot2D[project]$ | opens a panel with the orbits of $project$.
+usage: $ClickPoincarePlot2D[odes,h,energy,t,tmax,cross,{u,v}]$ | creates the system and opens the panel.
+note: The last form admits a range ${{umin,umax},{vmin,vmax}}$, a condition of the section and a name after the projection variables, in any order.
+note: In the mode "Add" a click starts an orbit, in "Select" it selects the nearest one, and in "Zoom" a rectangle changes the range. Shift+click selects in any mode, dragging with the Ctrl key makes a zoom, and Ctrl+Shift+click restores the range.
+note: Clicks made during an integration wait in a queue, each one with its own point.
+note: "Extend" continues the selected orbit, and "Undo" and "Redo" move along the history.
+note: The menu "Analysis" applies the analysis functions to the selected orbit, and the tab "Results" shows them.
+note: The menu "Copy" copies the initial points, the initial states, the selected orbit or all the data. The initial points can be given to the option "InitialPoints".
+note: The tab "Roots" shows the lifts of a point that has several in the same direction, to choose one.
+note: With "Autosave", the project is saved in a folder next to the notebook after the first click, and the panel restores it in a new kernel without integrating again.
+note: The options of $PoincareOrbit$ can be given too, and in the last form also those of $PoincareSystem$.
+opt: "Autosave" | True | whether to save the project after each operation
+opt: AxesLabel | Automatic | labels of the plane
+opt: "InitialPoints" | {} | points of the orbits with which the panel opens
+opt: "PanelSize" | Automatic | "Standard", "Compact" or Automatic
+opt: PlotStyle | Automatic | style of the points
+opt: "Project" | Automatic | location of the project
+section: Basic Examples
+@HH
+t: Open a panel with some orbits:
+i: ClickPoincarePlot2D[hh, 600, "InitialPoints" -> Join[Table[{y0, 0.}, {y0, -0.4, 0.6, 0.1}], Table[{0., v}, {v, -0.4, 0.4, 0.1}]]]
+section: Scope
+t: Give the equations directly, with a range and a name:
+i: ClickPoincarePlot2D[{x'[t] == px[t], px'[t] == -x[t] - 2 x[t] y[t],
+  y'[t] == py[t], py'[t] == -y[t] - x[t]^2 + y[t]^2},
+ (px[t]^2 + py[t]^2 + x[t]^2 + y[t]^2)/2 + x[t]^2 y[t] - y[t]^3/3,
+ 1/12, t, 600, x[t], {y[t], py[t]}, {{-0.45, 0.55}, {-0.45, 0.45}}, "Henon-Heiles",
+ "InitialPoints" -> Table[{y0, 0.}, {y0, -0.35, 0.45, 0.08}]]
+section: Options
+sub: "PanelSize"
+@HH
+t: Use the compact size:
+i: ClickPoincarePlot2D[hh, 300, "PanelSize" -> "Compact", "InitialPoints" -> {{0.1, 0.}, {0.2, 0.}, {-0.25, 0.}}]
+sub: PlotStyle
+@HH
+t: Use larger points:
+i: ClickPoincarePlot2D[hh, 300, PlotStyle -> AbsolutePointSize[3], "PanelSize" -> "Compact", "InitialPoints" -> {{0.1, 0.}, {0.2, 0.}, {-0.25, 0.}}]
+section: Applications
+t: Explore the elastic pendulum:
+@SSCODE
+i: ClickPoincarePlot2D[swing, 500, "InitialPoints" -> {{0.1, 0.2}, {0.4, 0.1}, {0.05, 0.9}, {-0.3, 0.}, {0.33, 0.05}}]
+section: Properties & Relations
+@HH
+t: Open a panel with the orbits of a project:
+i: ClickPoincarePlot2D[PoincareProject[hh, PoincareOrbits[hh, {{0.1, 0.}, {0.2, 0.}, {0.3, 0.1}}, 400]], 400, "PanelSize" -> "Compact"]
+section: Possible Issues
+@HH
+t: The integration time must be a positive number:
+i: ClickPoincarePlot2D[hh, -5]
+---
+@HH
+t: Initial points without a lift are skipped, and the panel tells how many:
+i: ClickPoincarePlot2D[hh, 200, "PanelSize" -> "Compact", "InitialPoints" -> {{0.1, 0.}, {0., 2.}}]
+section: Neat Examples
+t: The flail triple pendulum of Przybylska and Szumiński:
+@FLCODE
+i: ClickPoincarePlot2D[flail, 12000, MaxStepSize -> Infinity,
+ "InitialPoints" -> Join[Table[{0., q0}, {q0, 0.19, 0.61, 0.03}], Table[{a0, 0.43}, {a0, -0.5 Pi, 0.5 Pi, 0.1 Pi}]]]
+see: PoincareSystem, PoincareProject, PoincareSectionPlot, PoincareOrbitReport
+key: interactive panel, Poincaré section, exploration

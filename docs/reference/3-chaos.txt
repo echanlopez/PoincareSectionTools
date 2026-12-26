@@ -1,0 +1,220 @@
+# PoincareChaosIndicators
+usage: $PoincareChaosIndicators[orbit]$ | computes the maximal Lyapunov exponent, MEGNO, SALI and GALI of $orbit$.
+usage: $PoincareChaosIndicators[orbit,{ind1,...}]$ | gives only the indicators $indi$.
+note: The indicators are "LyapunovExponent", "MEGNO", "SALI" and "GALI". They are computed together, with one integration of the variational equations.
+note: The key "Classification" of the result is "Regular", "Chaotic" or "Undetermined". It is an estimate for a finite time, not a proof.
+note: The reliability of these results is always "Estimated".
+opt: "ClassificationThresholds" | Automatic | thresholds of the classification
+opt: "IndicatorPrecisionGoal" | 10 | goals of the integration
+opt: "IndicatorTime" | Automatic | time of the integration; the final time of the orbit by default
+opt: "IntegrationMethod" | Automatic | method given to NDSolve
+opt: MaxStepSize | Automatic | maximum size of each step
+opt: WorkingPrecision | Automatic | precision of the integration
+section: Basic Examples
+@HH
+t: Compare a regular and a chaotic orbit:
+i: Map[PoincareChaosIndicators[PoincareOrbit[hh, #, 1000]]["Classification"] &, {{0.1, 0.}, {-0.25, 0.}}]
+---
+@HH
+t: Draw the indicators of a chaotic orbit:
+i: PoincareChaosPlot[PoincareChaosIndicators[PoincareOrbit[hh, {-0.25, 0.}, 1000]]]
+section: Scope
+@HH
+t: Ask for some of the indicators:
+i: r = PoincareChaosIndicators[PoincareOrbit[hh, {0.1, 0.}, 500], {"LyapunovExponent", "SALI"}];
+Map[r[#]["Value"] &, {"LyapunovExponent", "SALI"}]
+section: Options
+sub: "ClassificationThresholds"
+@HH
+t: An orbit is called chaotic if one of the indicators passes its threshold. Demand more from both:
+i: PoincareChaosIndicators[PoincareOrbit[hh, {-0.25, 0.}, 1000], "ClassificationThresholds" -> {"MEGNO" -> {2.3, 500}, "SALI" -> {10^-30, 10^-4}}]["Classification"]
+sub: "IndicatorTime"
+@HH
+t: Use a longer time than the one of the orbit:
+i: PoincareChaosIndicators[PoincareOrbit[hh, {-0.25, 0.}, 100], "IndicatorTime" -> 1500]["Time"]
+section: Applications
+@HH
+t: Color the orbits by their class:
+i: orbits = PoincareOrbits[hh, Table[{y0, 0.}, {y0, -0.4, 0.6, 0.1}], 800];
+Graphics[{AbsolutePointSize[1.5], Map[{If[PoincareChaosIndicators[#]["Classification"] === "Chaotic", Red, Darker[Blue]], Point[#["Section"]]} &, orbits]},
+ Frame -> True, AspectRatio -> 1]
+section: Properties & Relations
+@HH
+t: $PoincareLyapunovExponent$ gives the same value:
+i: orbit = PoincareOrbit[hh, {0.1, 0.}, 300];
+PoincareChaosIndicators[orbit]["LyapunovExponent"]["Value"] == PoincareLyapunovExponent[orbit]["Value"]
+section: Possible Issues
+@HH
+t: In a short time a chaotic orbit cannot be recognized:
+i: Table[PoincareChaosIndicators[PoincareOrbit[hh, {-0.25, 0.}, 100], "IndicatorTime" -> time]["Classification"], {time, {50, 2000}}]
+section: Neat Examples
+@HH
+t: The finite-time exponent along a line that crosses the regular and the chaotic regions:
+i: ListLinePlot[Table[{y0, PoincareLyapunovExponent[PoincareOrbit[hh, {y0, 0.}, 50], "IndicatorTime" -> 500]["Value"]}, {y0, -0.4, 0.64, 0.04}],
+ Mesh -> All, AxesLabel -> {"y", "exponent"}]
+see: PoincareLyapunovExponent, PoincareMEGNO, PoincareSALI, PoincareGALI, PoincareChaosPlot
+key: chaos, Lyapunov exponent, MEGNO, SALI, GALI
+
+# PoincareLyapunovExponent
+usage: $PoincareLyapunovExponent[orbit]$ | estimates the maximal Lyapunov exponent of $orbit$.
+note: The exponent is the mean rate of growth of a small deviation. The value at a finite time $T$ is $Log[Norm[w[T]]/Norm[w[0]]]/T$ for the deviation $w$.
+note: For a regular orbit the value at a finite time tends to 0 as $Log[T]/T$, and for a chaotic orbit it tends to a positive number.
+note: Four deviations are followed, and the key "Value" of the result is the largest of their values at the final time. The key "FiniteTime" gives the values of the first deviation at intermediate times.
+@INDOPT
+section: Basic Examples
+@HH
+t: Estimate the exponent of a chaotic orbit:
+i: PoincareLyapunovExponent[PoincareOrbit[hh, {-0.25, 0.}, 1000]]["Value"]
+section: Scope
+@HH
+t: Use the result of $PoincareChaosIndicators$, without another integration:
+i: PoincareLyapunovExponent[PoincareChaosIndicators[PoincareOrbit[hh, {0.1, 0.}, 300]]]["Value"]
+section: Options
+sub: "IndicatorTime"
+@HH
+t: The value for a regular orbit decreases with the time:
+i: orbit = PoincareOrbit[hh, {0.1, 0.}, 100];
+Table[PoincareLyapunovExponent[orbit, "IndicatorTime" -> time]["Value"], {time, {100, 300, 1000}}]
+section: Applications
+@HH
+t: Compare the values at finite times of a regular and a chaotic orbit:
+i: ListLogLogPlot[Map[Select[PoincareLyapunovExponent[PoincareOrbit[hh, #, 1000]]["FiniteTime"], Last[#] > 0 && First[#] > 10 &] &,
+  {{0.1, 0.}, {-0.25, 0.}}], Joined -> True, PlotLegends -> {"regular", "chaotic"}, AxesLabel -> {"t", None}]
+section: Properties & Relations
+@HH
+t: The estimate is not smaller than the last value of the first deviation:
+i: r = PoincareLyapunovExponent[PoincareOrbit[hh, {0.1, 0.}, 300]];
+r["Value"] >= Last[r["FiniteTime"]][[2]]
+section: Possible Issues
+@HH
+t: A small positive value at one time does not show chaos. Look at how it decreases:
+i: r = PoincareLyapunovExponent[PoincareOrbit[hh, {0.1, 0.}, 1000]]["FiniteTime"];
+r[[{40, 100, -1}]]
+section: Neat Examples
+@HH
+t: The finite-time exponents of a chaotic orbit settle slowly:
+i: ListLinePlot[PoincareLyapunovExponent[PoincareOrbit[hh, {-0.25, 0.}, 3000]]["FiniteTime"], PlotRange -> {0, 0.15}, AxesLabel -> {"t", "exponent"}]
+see: PoincareChaosIndicators, PoincareMEGNO, PoincareChaosPlot
+key: Lyapunov exponent, chaos, sensitivity to initial conditions
+
+# PoincareMEGNO
+usage: $PoincareMEGNO[orbit]$ | computes the mean exponential growth factor of nearby orbits.
+note: MEGNO weights the growth of a deviation with the time. Its mean value tends to 2 for a quasiperiodic orbit and grows linearly for a chaotic one.
+note: The key "MeanSeries" of the result gives the mean value at intermediate times, and "Series" gives the values before the mean.
+@INDOPT
+section: Basic Examples
+@HH
+t: Compute the mean value for a regular and a chaotic orbit:
+i: Map[PoincareMEGNO[PoincareOrbit[hh, #, 1000]]["Value"] &, {{0.1, 0.}, {-0.25, 0.}}]
+section: Scope
+@HH
+t: Use the result of $PoincareChaosIndicators$:
+i: PoincareMEGNO[PoincareChaosIndicators[PoincareOrbit[hh, {0.1, 0.}, 300]]]["Value"]
+section: Options
+sub: "IndicatorTime"
+@HH
+t: The value for a chaotic orbit grows with the time:
+i: orbit = PoincareOrbit[hh, {-0.25, 0.}, 100];
+Table[PoincareMEGNO[orbit, "IndicatorTime" -> time]["Value"], {time, {300, 1000, 2000}}]
+section: Applications
+@HH
+t: Estimate the exponent from the slope, which is half of it:
+i: s = Select[PoincareMEGNO[PoincareOrbit[hh, {-0.25, 0.}, 3000]]["MeanSeries"], First[#] > 1000 &];
+2 Coefficient[Fit[s, {1, t}, t], t]
+section: Properties & Relations
+@HH
+t: Compare with the estimate of $PoincareLyapunovExponent$:
+i: PoincareLyapunovExponent[PoincareOrbit[hh, {-0.25, 0.}, 3000]]["Value"]
+section: Possible Issues
+@HH
+t: Very near a stable periodic orbit the value can stay below 2 for a long time:
+i: PoincareMEGNO[PoincareOrbit[hh, {0.3, 0.}, 500]]["Value"]
+section: Neat Examples
+@HH
+t: The mean value of several regular orbits:
+i: ListLinePlot[Map[PoincareMEGNO[PoincareOrbit[hh, {#, 0.}, 600]]["MeanSeries"] &, {0.1, 0.15, 0.2, 0.25}], PlotRange -> {0, 4}, GridLines -> {None, {2}}, AxesLabel -> {"t", "MEGNO"}]
+see: PoincareChaosIndicators, PoincareLyapunovExponent, PoincareChaosPlot
+key: MEGNO, chaos indicator
+
+# PoincareSALI
+usage: $PoincareSALI[orbit]$ | computes the smaller alignment index of $orbit$.
+note: The index is the smaller of the norms of the sum and the difference of two normalized deviations. It tends exponentially to 0 for a chaotic orbit, because all the deviations align, and stays away from 0 for a regular one.
+note: The key "Series" of the result gives the index at intermediate times.
+@INDOPT
+section: Basic Examples
+@HH
+t: Compute the index of a regular and a chaotic orbit:
+i: Map[PoincareSALI[PoincareOrbit[hh, #, 1000]]["Value"] &, {{0.1, 0.}, {-0.25, 0.}}]
+section: Scope
+@HH
+t: Use the result of $PoincareChaosIndicators$:
+i: PoincareSALI[PoincareChaosIndicators[PoincareOrbit[hh, {0.1, 0.}, 300]]]["Value"]
+section: Options
+sub: "IndicatorTime"
+@HH
+t: Follow the decrease of the index:
+i: orbit = PoincareOrbit[hh, {-0.25, 0.}, 100];
+Table[PoincareSALI[orbit, "IndicatorTime" -> time]["Value"], {time, {100, 300, 500}}]
+section: Applications
+@HH
+t: Find the first time at which the index falls below a threshold:
+i: SelectFirst[PoincareSALI[PoincareOrbit[hh, {-0.25, 0.}, 1500]]["Series"], Last[#] < 10^-8 &]
+section: Properties & Relations
+@HH
+t: The index is proportional to the generalized index of order 2:
+i: r = PoincareChaosIndicators[PoincareOrbit[hh, {-0.25, 0.}, 400]];
+N[{PoincareSALI[r]["Value"], PoincareGALI[r, 2]["Value"]}]
+section: Possible Issues
+@HH
+t: The index of a chaotic orbit reaches the rounding level and can be exactly 0:
+i: PoincareSALI[PoincareOrbit[hh, {-0.25, 0.}, 3000]]["Value"]
+section: Neat Examples
+@HH
+t: The index of a regular and a chaotic orbit against time:
+i: ListLogPlot[Map[Select[PoincareSALI[PoincareOrbit[hh, #, 800]]["Series"], Last[#] > 10^-15 &] &, {{0.1, 0.}, {-0.25, 0.}}],
+ Joined -> True, PlotRange -> All, PlotLegends -> {"regular", "chaotic"}, AxesLabel -> {"t", "SALI"}]
+see: PoincareChaosIndicators, PoincareGALI, PoincareChaosPlot
+key: SALI, alignment index, chaos indicator
+
+# PoincareGALI
+usage: $PoincareGALI[orbit,k]$ | computes the generalized alignment index of order $k$ of $orbit$.
+note: The index is the volume of the parallelepiped of $k$ normalized deviations, with $k$ equal to 2, 3 or 4.
+note: It tends exponentially to 0 for a chaotic orbit. For a regular one with two degrees of freedom, the index of order 2 stays away from 0, and those of orders 3 and 4 decrease as powers of the time.
+@INDOPT
+section: Basic Examples
+@HH
+t: Compute the index of order 3 of a regular orbit:
+i: PoincareGALI[PoincareOrbit[hh, {0.1, 0.}, 500], 3]["Value"]
+section: Scope
+@HH
+t: Get the three orders from one integration:
+i: r = PoincareChaosIndicators[PoincareOrbit[hh, {0.1, 0.}, 500]];
+Table[PoincareGALI[r, k]["Value"], {k, 2, 4}]
+section: Options
+sub: "IndicatorTime"
+@HH
+t: Use another time:
+i: PoincareGALI[PoincareOrbit[hh, {0.1, 0.}, 100], 4, "IndicatorTime" -> 800]["Time"]
+section: Applications
+@HH
+t: Compare the decrease of the orders 3 and 4 with powers of the time:
+i: r = PoincareChaosIndicators[PoincareOrbit[hh, {0.1, 0.}, 2000]];
+ListLogLogPlot[Table[Select[PoincareGALI[r, k]["Series"], First[#] > 5 && Last[#] > 0 &], {k, 2, 4}],
+ Joined -> True, PlotRange -> All, PlotLegends -> {"k = 2", "k = 3", "k = 4"}, AxesLabel -> {"t", None}]
+section: Properties & Relations
+@HH
+t: The indices decrease with the order:
+i: r = PoincareChaosIndicators[PoincareOrbit[hh, {0.1, 0.}, 500]];
+GreaterEqual @@ Table[PoincareGALI[r, k]["Value"], {k, 2, 4}]
+section: Possible Issues
+@HH
+t: The order must be 2, 3 or 4:
+i: PoincareGALI[PoincareOrbit[hh, {0.1, 0.}, 50], 5]
+section: Neat Examples
+@HH
+t: The three indices of a chaotic orbit fall at different rates:
+i: r = PoincareChaosIndicators[PoincareOrbit[hh, {-0.25, 0.}, 400]];
+ListLogPlot[Table[Select[PoincareGALI[r, k]["Series"], Last[#] > 10^-15 &], {k, 2, 4}], Joined -> True, PlotRange -> All,
+ PlotLegends -> {"k = 2", "k = 3", "k = 4"}, AxesLabel -> {"t", None}]
+see: PoincareSALI, PoincareChaosIndicators, PoincareChaosPlot
+key: GALI, alignment index, chaos indicator

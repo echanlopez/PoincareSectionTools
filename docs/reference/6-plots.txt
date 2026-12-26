@@ -1,0 +1,255 @@
+# PoincareSectionPlot
+usage: $PoincareSectionPlot[orbit]$ | draws the section of $orbit$, of a list of orbits or of a project.
+usage: $PoincareSectionPlot[orbit,porbits]$ | adds the periodic orbits $porbits$.
+note: Each orbit has its own color. The dashed line is the boundary of the admissible region, and the gray one is the boundary of the condition of the section.
+note: The options of $Graphics$ can be given too.
+opt: PlotStyle | Automatic | one style for all the orbits
+opt: "ProjectionRange" | Automatic | range of the plot
+opt: "Region" | True | whether to draw the admissible region
+section: Basic Examples
+@HH
+t: Draw several orbits:
+i: PoincareSectionPlot[PoincareOrbits[hh, Table[{y0, 0.}, {y0, -0.4, 0.6, 0.1}], 300]]
+section: Scope
+@HH
+t: Add the periodic orbits found near an orbit:
+i: orbit = PoincareOrbit[hh, {0.3, 0.1}, 500];
+PoincareSectionPlot[orbit, PoincarePeriodicOrbits[orbit]]
+section: Options
+sub: PlotStyle
+@HH
+t: Use one style for all the points:
+i: PoincareSectionPlot[PoincareOrbits[hh, {{0.1, 0.}, {-0.25, 0.}}, 1000], PlotStyle -> Directive[Black, AbsolutePointSize[1]]]
+sub: "ProjectionRange"
+@HH
+t: Look at the right island:
+i: PoincareSectionPlot[PoincareOrbits[hh, Table[{y0, 0.}, {y0, 0.1, 0.3, 0.04}], 600], "ProjectionRange" -> {{0.05, 0.55}, {-0.15, 0.15}}]
+sub: "Region"
+@HH
+t: Draw only the points:
+i: PoincareSectionPlot[PoincareOrbit[hh, {0.1, 0.02}, 500], "Region" -> False]
+section: Applications
+t: Follow the growth of chaos with the energy:
+i: s[e_] := PoincareSystem[{x'[t] == px[t], px'[t] == -x[t] - 2 x[t] y[t],
+   y'[t] == py[t], py'[t] == -y[t] - x[t]^2 + y[t]^2},
+  (px[t]^2 + py[t]^2 + x[t]^2 + y[t]^2)/2 + x[t]^2 y[t] - y[t]^3/3, e, t, x[t], {y[t], py[t]}];
+Row[Table[PoincareSectionPlot[DeleteCases[PoincareOrbits[s[e], Table[{y0, 0.}, {y0, -0.35, 0.5, 0.08}], 500], _Failure], ImageSize -> 200, PlotLabel -> e], {e, {1/12, 1/8, 1/6}}]]
+section: Properties & Relations
+@HH
+t: The points are the property "Section" of the orbit:
+i: orbit = PoincareOrbit[hh, {0.1, 0.02}, 300];
+Show[PoincareSectionPlot[orbit], Graphics[{Red, Circle[#, 0.01] & /@ Take[orbit["Section"], 5]}]]
+section: Possible Issues
+@HH
+t: All the orbits must belong to the same system:
+i: other = PoincareSystem[{x'[t] == px[t], px'[t] == -x[t] - 2 x[t] y[t],
+    y'[t] == py[t], py'[t] == -y[t] - x[t]^2 + y[t]^2},
+   (px[t]^2 + py[t]^2 + x[t]^2 + y[t]^2)/2 + x[t]^2 y[t] - y[t]^3/3,
+   1/10, t, x[t], {y[t], py[t]}];
+PoincareSectionPlot[{PoincareOrbit[hh, {0.1, 0.}, 50], PoincareOrbit[other, {0.1, 0.}, 50]}]
+section: Neat Examples
+t: The section of the elastic pendulum:
+@SSCODE
+i: PoincareSectionPlot[DeleteCases[PoincareOrbits[swing, Join[Table[{z0, 0.}, {z0, -0.5, 0.6, 0.1}], Table[{0.2, v}, {v, -1., 1., 0.25}]], 600], _Failure], ImageSize -> 450, AspectRatio -> 1]
+see: PoincareReturnMapPlot, PoincareOrbits, PoincarePeriodicOrbits, ClickPoincarePlot2D
+key: section plot, phase portrait
+
+# PoincareReturnMapPlot
+usage: $PoincareReturnMapPlot[orbit]$ | draws the iterates of the return map, colored by their order.
+note: The arrows join the first iterates. The color goes from light for the first ones to dark for the last ones.
+note: The options of $Graphics$ can be given too.
+opt: PlotStyle | Automatic | one style for all the points
+section: Basic Examples
+@HH
+t: See how the return map moves along an invariant curve:
+i: PoincareReturnMapPlot[PoincareOrbit[hh, {0.1, 0.02}, 500]]
+section: Scope
+@HH
+t: Give the system to check that they belong together:
+i: PoincareReturnMapPlot[hh, PoincareOrbit[hh, {0.2, 0.05}, 200]]
+section: Options
+sub: PlotStyle
+@HH
+t: Use one color:
+i: PoincareReturnMapPlot[PoincareOrbit[hh, {0.1, 0.02}, 500], PlotStyle -> Gray]
+section: Applications
+@HH
+t: Follow the first returns of a chaotic orbit:
+i: PoincareReturnMapPlot[PoincareOrbit[hh, {-0.25, 0.}, 300]]
+section: Properties & Relations
+@HH
+t: The points are those of $PoincareReturnMap$:
+i: orbit = PoincareOrbit[hh, {0.1, 0.02}, 100];
+Cases[PoincareReturnMapPlot[orbit], Point[p_, ___] :> p, Infinity][[1]] == PoincareReturnMap[orbit]["Points"]
+section: Possible Issues
+@HH
+t: Near a periodic orbit the points are very close and the arrows are short. The range follows the points:
+i: PoincareReturnMapPlot[PoincareOrbit[hh, {0.3027, 0.001}, 200]]
+section: Neat Examples
+@HH
+t: An orbit that visits a chain of islands in turn:
+i: PoincareReturnMapPlot[PoincareOrbit[hh, {0.0463, 0.08}, 1000]]
+see: PoincareReturnMap, PoincareSectionPlot, PoincareRotationNumber
+key: return map, iterates
+
+# PoincareDiscriminantPlot
+usage: $PoincareDiscriminantPlot[sys]$ | draws the discriminant of $sys$. The result of $PoincareDiscriminant$ can be given instead.
+note: The parts of the discriminant at the boundary of the admissible region and inside it have different colors.
+note: The options of $Graphics$ can be given too.
+opt: "Region" | True | whether to draw the admissible region
+section: Basic Examples
+@HH
+t: Draw the discriminant:
+i: PoincareDiscriminantPlot[hh]
+section: Scope
+@HH
+t: Use a result with another range:
+i: PoincareDiscriminantPlot[PoincareDiscriminant[hh, "ProjectionRange" -> {{-0.6, 0.}, {-0.6, 0.6}}]]
+section: Options
+sub: "Region"
+@HH
+t: Draw only the curve:
+i: PoincareDiscriminantPlot[hh, "Region" -> False]
+section: Applications
+@HH
+t: Draw the orbits over the discriminant:
+i: Show[PoincareDiscriminantPlot[hh], Graphics[{AbsolutePointSize[1.5], Point[PoincareOrbit[hh, {-0.25, 0.}, 1000]["Section"]]}]]
+section: Properties & Relations
+t: For a Hamiltonian that is not polynomial in the missing momentum, the curve is computed from the minimum over the fibre:
+i: rel = PoincareSystem[{x'[t] == px[t]/Sqrt[1 + px[t]^2 + py[t]^2], px'[t] == -x[t],
+    y'[t] == py[t]/Sqrt[1 + px[t]^2 + py[t]^2], py'[t] == -2 y[t]},
+   Sqrt[1 + px[t]^2 + py[t]^2] + x[t]^2/2 + y[t]^2, 2, t, x[t], {y[t], py[t]}];
+PoincareDiscriminantPlot[rel]
+section: Possible Issues
+@HH
+t: The argument must be a system or the result of $PoincareDiscriminant$:
+i: PoincareDiscriminantPlot[PoincareAdmissibleRegion[hh]]
+section: Neat Examples
+t: The plane of both momenta of the Hénon-Heiles system, with a discriminant inside the region:
+i: hhp = PoincareSystem[{x'[t] == px[t], px'[t] == -x[t] - 2 x[t] y[t],
+    y'[t] == py[t], py'[t] == -y[t] - x[t]^2 + y[t]^2},
+   (px[t]^2 + py[t]^2 + x[t]^2 + y[t]^2)/2 + x[t]^2 y[t] - y[t]^3/3,
+   1/8, t, x[t], {px[t], py[t]}];
+PoincareDiscriminantPlot[PoincareDiscriminant[hhp, "ProjectionRange" -> {{-1, 1}, {-1, 1}}]]
+see: PoincareDiscriminant, PoincareAdmissibleRegion, PoincareSectionPlot
+key: discriminant, plot
+
+# PoincareChaosPlot
+usage: $PoincareChaosPlot[indicators]$ | draws the chaos indicators against time.
+usage: $PoincareChaosPlot[indicators,ind]$ | draws only the indicator $ind$.
+note: The first argument is the result of $PoincareChaosIndicators$.
+note: The options of $ListLinePlot$ can be given too.
+section: Basic Examples
+@HH
+t: Draw the four indicators of an orbit:
+i: PoincareChaosPlot[PoincareChaosIndicators[PoincareOrbit[hh, {0.1, 0.}, 500]]]
+section: Scope
+@HH
+t: Draw one of them:
+i: PoincareChaosPlot[PoincareChaosIndicators[PoincareOrbit[hh, {-0.25, 0.}, 800]], "SALI"]
+section: Options
+sub: PlotStyle
+@HH
+t: Change the style:
+i: PoincareChaosPlot[PoincareChaosIndicators[PoincareOrbit[hh, {0.1, 0.}, 500]], "MEGNO", PlotStyle -> Red, GridLines -> {None, {2}}]
+section: Applications
+@HH
+t: Compare two orbits:
+i: Row[Map[PoincareChaosPlot[PoincareChaosIndicators[PoincareOrbit[hh, #, 800]], "MEGNO"] &, {{0.1, 0.}, {-0.25, 0.}}]]
+section: Properties & Relations
+@HH
+t: SALI and GALI use a logarithmic scale, and the points where they are exactly 0 are not drawn:
+i: PoincareChaosPlot[PoincareChaosIndicators[PoincareOrbit[hh, {-0.25, 0.}, 2000]], "GALI"]
+section: Possible Issues
+@HH
+t: Only the indicators in the result can be drawn:
+i: PoincareChaosPlot[PoincareChaosIndicators[PoincareOrbit[hh, {0.1, 0.}, 100], {"MEGNO"}], "SALI"]
+section: Neat Examples
+@HH
+t: The finite-time exponents of three orbits on one plot:
+i: Show[Table[PoincareChaosPlot[PoincareChaosIndicators[PoincareOrbit[hh, {y0, 0.}, 800]], "LyapunovExponent", PlotStyle -> ColorData[97][Round[1 + 10 Abs[y0]]]], {y0, {0.1, 0.2, -0.25}}], PlotRange -> {-0.02, 0.15}]
+see: PoincareChaosIndicators, PoincareOrbitReport
+key: chaos indicators, plot
+
+# PoincareEnergyContinuationPlot
+usage: $PoincareEnergyContinuationPlot[continuation]$ | draws the trace of the monodromy matrix against the energy.
+note: The argument is the result of $PoincareEnergyContinuation$.
+note: The dashed lines are the special values of the trace, and the points are the energies where the family reaches them.
+note: The options of $ListLinePlot$ can be given too.
+section: Basic Examples
+@HH
+t: Follow an elliptic orbit in the energy:
+i: p = First[PoincarePeriodicOrbits[hh, {{0.3, 0.}, 1}]["Orbits"]];
+PoincareEnergyContinuationPlot[PoincareEnergyContinuation[p]]
+section: Scope
+@HH
+t: Choose the energies:
+i: p = First[PoincarePeriodicOrbits[hh, {{0., 0.25}, 1}]["Orbits"]];
+PoincareEnergyContinuationPlot[PoincareEnergyContinuation[p, Range[0.126, 0.165, 0.001]]]
+section: Options
+sub: PlotStyle
+@HH
+t: Change the style and mark the energies:
+i: p = First[PoincarePeriodicOrbits[hh, {{0.3, 0.}, 1}]["Orbits"]];
+PoincareEnergyContinuationPlot[PoincareEnergyContinuation[p, Range[0.13, 0.16, 0.005]], PlotStyle -> Red, Mesh -> All]
+section: Applications
+@HH
+t: See an unstable family:
+i: p = First[PoincarePeriodicOrbits[hh, {{-0.15, 0.}, 1}]["Orbits"]];
+PoincareEnergyContinuationPlot[PoincareEnergyContinuation[p, Range[0.13, 0.16, 0.005]]]
+section: Properties & Relations
+@HH
+t: The curve joins the keys "Energies" and "Traces" of the result:
+i: p = First[PoincarePeriodicOrbits[hh, {{0.3, 0.}, 1}]["Orbits"]];
+c = PoincareEnergyContinuation[p, Range[0.13, 0.16, 0.01]];
+Transpose[{c["Energies"], c["Traces"]}] // N
+section: Possible Issues
+t: The argument must be the result of $PoincareEnergyContinuation$:
+i: PoincareEnergyContinuationPlot[{{0.1, 1.}, {0.2, 1.5}}]
+section: Neat Examples
+@HH
+t: The three main families of the section:
+i: families = Map[PoincareEnergyContinuation[First[PoincarePeriodicOrbits[hh, {#, 1}]["Orbits"]], Range[0.126, 0.165, 0.001]] &, {{0.3, 0.}, {-0.15, 0.}, {0., 0.25}}];
+Show[MapIndexed[PoincareEnergyContinuationPlot[#, PlotStyle -> ColorData[97][First[#2]]] &, families], PlotRange -> All]
+see: PoincareEnergyContinuation, PoincarePeriodicOrbitStability
+key: continuation, trace, stability diagram
+
+# PoincareOrbitReport
+usage: $PoincareOrbitReport[orbit]$ | shows what is known about $orbit$ on one page.
+usage: $PoincareOrbitReport[orbit,{res1,...}]$ | includes the results $resi$.
+note: The results are those of the functions of the paclet, such as $PoincareChaosIndicators$. Nothing is computed by the report, and what is missing is shown as not computed.
+note: $PoincareOrbitReport[project,orbit]$ takes the results stored in a project.
+opt: ImageSize | Automatic | width of the report
+section: Basic Examples
+@HH
+t: A report with the chaos indicators and the rotation number:
+i: orbit = PoincareOrbit[hh, {0.1, 0.02}, 500];
+PoincareOrbitReport[orbit, {PoincareChaosIndicators[orbit], PoincareRotationNumber[orbit]}]
+section: Scope
+@HH
+t: A report without results:
+i: PoincareOrbitReport[PoincareOrbit[hh, {0.1, 0.02}, 100]]
+section: Options
+sub: ImageSize
+@HH
+t: Change the width:
+i: PoincareOrbitReport[PoincareOrbit[hh, {0.1, 0.02}, 100], ImageSize -> 560]
+section: Applications
+@HH
+t: A complete report of a chaotic orbit:
+i: orbit = PoincareOrbit[hh, {-0.25, 0.}, 1500];
+PoincareOrbitReport[orbit, Map[#[orbit] &, {PoincareChaosIndicators, PoincarePeriodicOrbits, PoincareRecurrenceStatistics, PoincareRotationNumber, PoincareBoxCountingDimension, PoincareFillFraction, PoincareOrbitRevalidation}]]
+section: Properties & Relations
+@HH
+t: The integration data are those of the property "Summary":
+i: PoincareOrbit[hh, {0.1, 0.02}, 100]["Summary"]
+section: Possible Issues
+@HH
+t: The results must be given in a list:
+i: PoincareOrbitReport[PoincareOrbit[hh, {0.1, 0.02}, 50], {1, 2}]
+section: Neat Examples
+@HH
+t: Compare the reports of two orbits:
+i: Column[Map[PoincareOrbitReport[#, {PoincareRotationNumber[#], PoincareFillFraction[#]}, ImageSize -> 560] &, PoincareOrbits[hh, {{0.2, 0.}, {-0.25, 0.}}, 600]]]
+see: PoincareOrbitData, PoincareChaosPlot, PoincareSectionPlot, PoincareProject
+key: report, summary

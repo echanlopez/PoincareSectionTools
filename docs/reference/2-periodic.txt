@@ -1,0 +1,308 @@
+# PoincarePeriodicOrbitCandidates
+usage: $PoincarePeriodicOrbitCandidates[orbit]$ | finds the close returns of $orbit$.
+note: A close return of period $k$ is an iterate of the return map that comes back near itself after $k$ returns. It is a starting point to look for a periodic orbit.
+note: The distances are divided by the size of the plane range. The best candidate of each period is given.
+note: The result is an association. Its key "Candidates" is a list with the period, the point, the time and the distance of each candidate.
+opt: "CandidateTolerance" | 0.02 | largest relative distance of a close return
+opt: "MaxPeriod" | 4 | largest period to look for
+opt: "ProjectionRange" | Automatic | range that gives the scale of the distances
+section: Basic Examples
+@HH
+t: Find the close returns of an orbit:
+i: r = PoincarePeriodicOrbitCandidates[PoincareOrbit[hh, {0.1, 0.05}, 300]];
+Map[KeyTake[{"Period", "Point", "Distance"}], r["Candidates"]]
+section: Scope
+@HH
+t: Give the system to check that they belong together:
+i: orbit = PoincareOrbit[hh, {0.3, 0.1}, 300];
+Map[#["Period"] &, PoincarePeriodicOrbitCandidates[hh, orbit]["Candidates"]]
+section: Options
+sub: "MaxPeriod"
+@HH
+t: Look for longer periods:
+i: Map[#["Period"] &, PoincarePeriodicOrbitCandidates[PoincareOrbit[hh, {-0.25, 0.}, 1000], "MaxPeriod" -> 9]["Candidates"]]
+sub: "CandidateTolerance"
+@HH
+t: Accept only very close returns:
+i: Length[PoincarePeriodicOrbitCandidates[PoincareOrbit[hh, {0.1, 0.05}, 300], "CandidateTolerance" -> 10^-5]["Candidates"]]
+section: Applications
+@HH
+t: Refine the candidates to periodic orbits:
+i: r = PoincarePeriodicOrbits[PoincarePeriodicOrbitCandidates[PoincareOrbit[hh, {0.3, 0.1}, 300]]];
+Map[KeyTake[{"Period", "Time", "Classification"}], r["Orbits"]]
+section: Properties & Relations
+@HH
+t: A candidate is only a close return. After the refinement, its point moves to the periodic orbit:
+i: c = PoincarePeriodicOrbitCandidates[PoincareOrbit[hh, {0.3, 0.1}, 300]];
+{First[c["Candidates"]]["Point"], First[First[PoincarePeriodicOrbits[c]["Orbits"]]["Points"]]} // Chop
+section: Possible Issues
+@HH
+t: A short orbit can have no close returns:
+i: PoincarePeriodicOrbitCandidates[PoincareOrbit[hh, {0.1, 0.05}, 10]]["Candidates"]
+section: Neat Examples
+@HH
+t: Mark the candidates on the section of a chaotic orbit:
+i: orbit = PoincareOrbit[hh, {-0.25, 0.}, 3000];
+c = PoincarePeriodicOrbitCandidates[orbit, "MaxPeriod" -> 12]["Candidates"];
+Show[PoincareSectionPlot[orbit], Graphics[{Red, AbsolutePointSize[7], Point[Map[#["Point"] &, c]]}]]
+see: PoincarePeriodicOrbits, PoincareRecurrenceStatistics, PoincareReturnMap
+key: close returns, periodic orbit, recurrence
+
+# PoincarePeriodicOrbits
+usage: $PoincarePeriodicOrbits[orbit]$ | refines the close returns of $orbit$ to periodic orbits.
+usage: $PoincarePeriodicOrbits[sys,{{u,v},k}]$ | looks for a periodic orbit of period $k$ near the point ${u,v}$.
+note: The fixed point of the iterate $k$ of the return map is found by Newton's method, with the Jacobian matrix computed from the variational equations.
+note: Periodic orbits found from several candidates are given once, with their minimal period.
+note: The result is an association. The key "Orbits" is a list of associations with the keys:
+key2: "Period" | number of returns
+key2: "Points" | points of the orbit in the plane
+key2: "Time" | period in time
+key2: "MonodromyMatrix" | Jacobian matrix of the iterate of the return map
+key2: "Trace" | trace of that matrix
+key2: "Multipliers" | its eigenvalues
+key2: "Classification" | "Elliptic", "Hyperbolic", "InverseHyperbolic", "Parabolic" or "InverseParabolic"
+opt: "InitialBranch" | Automatic | lift of the starting point
+opt: "MaxPeriod" | 4 | largest period of the candidates
+opt: "MaxNewtonIterations" | 30 | maximum number of steps
+opt: "NewtonTolerance" | 10^-10 | tolerance of the fixed point
+opt: "PeriodTolerance" | 10^-6 | tolerance to recognize the minimal period
+opt: "ParabolicTolerance" | 10^-6 | distance of the trace to 2 or -2 below which the orbit is parabolic
+opt: "SymplecticTolerance" | 10^-6 | largest symplectic defect accepted
+opt: "TransversalityTolerance" | 10^-6 | smallest relative rate of the section function
+opt: "VariationalPrecisionGoal" | 12 | goals of the variational equations
+section: Basic Examples
+@HH
+t: Find a periodic orbit near a point:
+i: r = PoincarePeriodicOrbits[hh, {{0.3, 0.}, 1}];
+KeyTake[First[r["Orbits"]], {"Period", "Time", "Trace", "Classification"}]
+---
+@HH
+t: Find the periodic orbits near an orbit and draw both:
+i: orbit = PoincareOrbit[hh, {0.3, 0.1}, 300];
+PoincareSectionPlot[orbit, PoincarePeriodicOrbits[orbit]]
+section: Scope
+@HH
+t: Use a list of candidates:
+i: c = PoincarePeriodicOrbitCandidates[PoincareOrbit[hh, {0.3, 0.1}, 300]];
+Length[PoincarePeriodicOrbits[c]["Orbits"]]
+section: Options
+sub: "NewtonTolerance"
+@HH
+t: Use more digits:
+i: NumberForm[First[PoincarePeriodicOrbits[hh, {{0.3, 0.}, 1}, WorkingPrecision -> 30,
+    "NewtonTolerance" -> 10^-20, "VariationalPrecisionGoal" -> 20]["Orbits"]]["Time"], 18]
+section: Applications
+@HH
+t: Compare the main periodic orbits of the section:
+i: Dataset[Map[KeyTake[First[PoincarePeriodicOrbits[hh, {#, 1}]["Orbits"]], {"Time", "Trace", "Classification"}] &,
+  {{0.3, 0.}, {-0.15, 0.}, {0., 0.25}, {0., -0.25}}]]
+section: Properties & Relations
+@HH
+t: The points are fixed points of the return map:
+i: p = First[PoincarePeriodicOrbits[hh, {{0.3, 0.}, 1}]["Orbits"]];
+Norm[PoincareReturnMap[PoincareOrbit[hh, First[p["Points"]], 10]]["Points"][[2]] - First[p["Points"]]] < 10^-9
+---
+@HH
+t: The product of the multipliers is 1, since the return map preserves areas:
+i: Chop[Times @@ First[PoincarePeriodicOrbits[hh, {{-0.15, 0.}, 1}]["Orbits"]]["Multipliers"] - 1, 10^-7]
+section: Possible Issues
+@HH
+t: The method can converge to an orbit that is not the nearest one, or not converge. The status tells it:
+i: PoincarePeriodicOrbits[hh, {{-0.35, 0.2}, 1}, "MaxNewtonIterations" -> 2]["Status"]
+section: Neat Examples
+@HH
+t: Mark elliptic and hyperbolic periodic orbits on a phase portrait:
+i: orbits = PoincareOrbits[hh, Join[Table[{y0, 0.}, {y0, -0.4, 0.6, 0.05}], {{0., 0.2}, {0., -0.2}}], 600];
+ps = Join @@ Map[PoincarePeriodicOrbits[hh, {#, 1}]["Orbits"] &, {{0.3, 0.}, {-0.15, 0.}, {0., 0.25}, {0., -0.25}}];
+PoincareSectionPlot[orbits, ps, ImageSize -> 450]
+see: PoincarePeriodicOrbitCandidates, PoincareMonodromyMatrix, PoincarePeriodicOrbitStability, PoincareEnergyContinuation
+key: periodic orbit, Newton method, fixed point
+
+# PoincareMonodromyMatrix
+usage: $PoincareMonodromyMatrix[sys,{u,v},k]$ | computes the Jacobian matrix of the iterate $k$ of the return map at the point ${u,v}$.
+usage: $PoincareMonodromyMatrix[porbit]$ | gives the monodromy matrix of the periodic orbit $porbit$.
+note: The variational equations are integrated along the orbit, and their solution is projected onto the section and the energy surface.
+note: The key "Matrix" of the result is the matrix, "Image" is the image of the point and "InducedForm" is the form that the matrix preserves for a periodic orbit.
+note: The point does not have to be periodic. The matrix takes a small displacement at the point to the displacement after $k$ returns.
+opt: "InitialBranch" | Automatic | lift of the point
+opt: "TransversalityTolerance" | 10^-6 | smallest relative rate of the section function
+opt: "VariationalPrecisionGoal" | 12 | goals of the variational equations
+opt: WorkingPrecision | Automatic | precision of the integration
+section: Basic Examples
+@HH
+t: The Jacobian matrix of the return map at a point:
+i: PoincareMonodromyMatrix[hh, {0.1, 0.05}, 1]["Matrix"] // MatrixForm
+section: Scope
+@HH
+t: The matrix of the second iterate:
+i: PoincareMonodromyMatrix[hh, {0.1, 0.05}, 2]["Matrix"] // MatrixForm
+---
+@HH
+t: The matrix of a periodic orbit:
+i: p = First[PoincarePeriodicOrbits[hh, {{0.3, 0.}, 1}]["Orbits"]];
+PoincareMonodromyMatrix[p]["Matrix"] // MatrixForm
+section: Options
+sub: WorkingPrecision
+@HH
+t: Compute it with more digits:
+i: PoincareMonodromyMatrix[hh, {1/10, 1/20}, 1, WorkingPrecision -> 25, "VariationalPrecisionGoal" -> 16]["Matrix"] // N[#, 10] &
+section: Applications
+@HH
+t: See how a small circle is deformed by one return:
+i: m = PoincareMonodromyMatrix[hh, {0.1, 0.05}, 1]["Matrix"];
+ParametricPlot[{{Cos[s], Sin[s]}, m . {Cos[s], Sin[s]}}, {s, 0, 2 Pi}, AspectRatio -> Automatic, PlotRange -> All]
+section: Properties & Relations
+@HH
+t: The return map preserves areas in the coordinates $y$ and $py$, so the determinant is 1:
+i: Det[PoincareMonodromyMatrix[hh, {0.1, 0.05}, 1]["Matrix"]]
+---
+@HH
+t: Compare with finite differences of the return map:
+i: image[q_] := PoincareReturnMap[PoincareOrbit[hh, q, 12]]["Points"][[2]];
+d = 10^-4;
+Max[Abs[Transpose[Map[(image[{0.1, 0.05} + d #] - image[{0.1, 0.05} - d #])/(2 d) &, IdentityMatrix[2]]] -
+   PoincareMonodromyMatrix[hh, {0.1, 0.05}, 1]["Matrix"]]] < 10^-5
+section: Possible Issues
+@HH
+t: The point must have a lift:
+i: Lookup[PoincareMonodromyMatrix[hh, {0.1, 0.7}, 1], {"Status", "Matrix"}]
+section: Neat Examples
+@HH
+t: The logarithm of the norm of the matrix after three returns shows the regular and the chaotic regions:
+i: ListDensityPlot[Join @@ Table[With[{m = PoincareMonodromyMatrix[hh, {u, v}, 3, "VariationalPrecisionGoal" -> 6]["Matrix"]},
+    If[MatrixQ[m], {u, v, Log[Norm[m]]}, Nothing]], {u, -0.42, 0.66, 0.04}, {v, -0.48, 0.48, 0.04}], ColorFunction -> "SunsetColors", FrameLabel -> {"y", "py"}]
+see: PoincarePeriodicOrbitStability, PoincareMonodromyValidation, PoincareInducedSymplecticForm, PoincarePeriodicOrbits
+key: monodromy matrix, Jacobian matrix, variational equations
+
+# PoincarePeriodicOrbitStability
+usage: $PoincarePeriodicOrbitStability[porbit]$ | classifies the linear stability of the periodic orbit $porbit$.
+usage: $PoincarePeriodicOrbitStability[m,omega]$ | classifies the matrix $m$ that preserves the form $omega$.
+note: For a matrix with determinant 1 the class depends on the trace $T$: elliptic if $Abs[T]<2$, hyperbolic if $T>2$, inverse hyperbolic if $T<-2$, parabolic if $T==2$ and inverse parabolic if $T==-2$.
+note: The result also gives the multipliers, the rotation number of an elliptic orbit and the residue $(2-T)/4$ of Greene.
+note: The matrix is first tested against the form. If it does not preserve the form, no class is given.
+opt: "ParabolicTolerance" | 10^-6 | distance of the trace to 2 or -2 below which the class is parabolic
+opt: "SymplecticTolerance" | 10^-6 | largest symplectic defect accepted
+section: Basic Examples
+@HH
+t: Classify a periodic orbit:
+i: p = First[PoincarePeriodicOrbits[hh, {{0.3, 0.}, 1}]["Orbits"]];
+KeyTake[PoincarePeriodicOrbitStability[p], {"Classification", "LinearStability", "Trace"}]
+section: Scope
+t: Classify a matrix that preserves the standard form:
+i: PoincarePeriodicOrbitStability[{{2., 1.}, {1., 1.}}, {{0, 1}, {-1, 0}}]["Classification"]
+section: Options
+sub: "ParabolicTolerance"
+t: A trace close to 2 is parabolic or not depending on the tolerance:
+i: m = {{1.0001, 1.}, {0., 1/1.0001}};
+Map[PoincarePeriodicOrbitStability[m, {{0, 1}, {-1, 0}}, "ParabolicTolerance" -> #]["Classification"] &, {10^-6, 10^-10}]
+section: Applications
+@HH
+t: The rotation of the nearby orbits around an elliptic one is given by its matrix. Compare with the orbit of a close point:
+i: p = First[PoincarePeriodicOrbits[hh, {{0.3, 0.}, 1}]["Orbits"]];
+{PoincarePeriodicOrbitStability[p]["RotationNumber"], PoincareRotationNumber[PoincareOrbit[hh, First[p["Points"]] + {0.005, 0.}, 3000]]["RotationNumber"]}
+section: Properties & Relations
+t: The class does not depend on the coordinates of the section:
+i: m = {{2., 1.}, {1., 1.}}; omega = {{0., 1.}, {-1., 0.}}; b = {{1., 2.}, {0.5, 3.}};
+{PoincarePeriodicOrbitStability[m, omega]["Classification"],
+ PoincarePeriodicOrbitStability[Inverse[b] . m . b, Transpose[b] . omega . b]["Classification"]}
+section: Possible Issues
+t: A matrix that does not preserve the form is not classified:
+i: PoincarePeriodicOrbitStability[{{2., 0.}, {0., 1.}}, {{0, 1}, {-1, 0}}]["Classification"]
+section: Neat Examples
+t: The classes of the matrices with a given trace:
+i: classes = GroupBy[Range[-4., 4., 0.25], PoincarePeriodicOrbitStability[{{#, -1.}, {1., 0.}}, {{0, 1}, {-1, 0}}]["Classification"] &];
+NumberLinePlot[Values[classes], PlotLegends -> Placed[Keys[classes], Below], ImageSize -> 420]
+see: PoincarePeriodicOrbits, PoincareMonodromyMatrix, PoincareEnergyContinuation
+key: linear stability, elliptic, hyperbolic, parabolic
+
+# PoincareMonodromyValidation
+usage: $PoincareMonodromyValidation[porbit]$ | compares the monodromy matrix of $porbit$ with an independent computation.
+note: With the method "ToleranceRefinement", the variational equations are integrated again with stricter goals. With "FiniteDifferences", the matrix is computed from orbits that start at nearby points.
+note: The result gives both matrices, their absolute and relative difference and an estimate of the error of the reference.
+opt: Method | "ToleranceRefinement" | the independent computation
+section: Basic Examples
+@HH
+t: Validate the matrix of a periodic orbit:
+i: p = First[PoincarePeriodicOrbits[hh, {{0.3, 0.}, 1}]["Orbits"]];
+KeyTake[PoincareMonodromyValidation[p], {"Status", "AbsoluteDifference", "RelativeDifference", "EstimatedError"}]
+section: Options
+sub: Method
+@HH
+t: Use finite differences, which do not use the variational equations:
+i: p = First[PoincarePeriodicOrbits[hh, {{0.3, 0.}, 1}]["Orbits"]];
+KeyTake[PoincareMonodromyValidation[p, Method -> "FiniteDifferences"], {"Status", "AbsoluteDifference", "RelativeDifference", "EstimatedError"}]
+section: Applications
+@HH
+t: Validate an unstable orbit, where the errors grow faster:
+i: p = First[PoincarePeriodicOrbits[hh, {{-0.15, 0.}, 1}]["Orbits"]];
+PoincareMonodromyValidation[p]["RelativeDifference"]
+section: Properties & Relations
+@HH
+t: The matrix that is validated is the one of $PoincareMonodromyMatrix$:
+i: p = First[PoincarePeriodicOrbits[hh, {{0.3, 0.}, 1}]["Orbits"]];
+PoincareMonodromyMatrix[p]["Matrix"] == PoincareMonodromyValidation[p]["Matrix"]
+section: Possible Issues
+@HH
+t: Finite differences are less accurate than the variational equations, so their difference is larger:
+i: p = First[PoincarePeriodicOrbits[hh, {{0.3, 0.}, 1}]["Orbits"]];
+Map[PoincareMonodromyValidation[p, Method -> #]["AbsoluteDifference"] &, {"ToleranceRefinement", "FiniteDifferences"}]
+section: Neat Examples
+@HH
+t: The key "Levels" gives the error for each goal of the integration. With the default step the matrix of this unstable orbit is accurate to about $10^-13$ in all of them:
+i: p = First[PoincarePeriodicOrbits[hh, {{-0.15, 0.}, 1}]["Orbits"]];
+ListLogPlot[Map[{#["Parameter"], #["MatrixError"]} &, Most[PoincareMonodromyValidation[p]["Levels"]]],
+ AxesLabel -> {"goal", "error"}, Joined -> True, Mesh -> All]
+see: PoincareMonodromyMatrix, PoincarePeriodicOrbits, PoincareOrbitRevalidation
+key: validation, monodromy matrix, finite differences
+
+# PoincareEnergyContinuation
+usage: $PoincareEnergyContinuation[porbit]$ | follows the periodic orbit $porbit$ in the energy.
+usage: $PoincareEnergyContinuation[porbit,{e1,...}]$ | uses the energies $ei$.
+note: The orbit found at each energy is the starting point for the next one.
+note: The energies where the trace of the monodromy matrix takes the values 2, -2, -1 and 0 are found. At 2 and -2 the linear stability changes, and at -1 and 0 the multipliers are cubic and quartic roots of unity. Other families of periodic orbits can start there.
+note: The result has the keys "Energies", "Traces", "Points", "Times", "Classifications" and "Orbits", with one element for each energy, and "CriticalPoints", with the special energies.
+opt: "MaxNewtonIterations" | 30 | maximum number of steps at each energy
+opt: "NewtonTolerance" | 10^-10 | tolerance of the fixed point
+opt: "ParabolicTolerance" | 10^-6 | distance of the trace to 2 or -2 below which the orbit is parabolic
+opt: "SymplecticTolerance" | 10^-6 | largest symplectic defect accepted
+opt: "TransversalityTolerance" | 10^-6 | smallest relative rate of the section function
+opt: "VariationalPrecisionGoal" | 12 | goals of the variational equations
+section: Basic Examples
+@HH
+t: Follow a periodic orbit and draw the trace of its monodromy matrix:
+i: p = First[PoincarePeriodicOrbits[hh, {{0.3, 0.}, 1}]["Orbits"]];
+PoincareEnergyContinuationPlot[PoincareEnergyContinuation[p, Range[0.1, 0.16, 0.01]]]
+section: Scope
+@HH
+t: The period in time at each energy:
+i: p = First[PoincarePeriodicOrbits[hh, {{0.3, 0.}, 1}]["Orbits"]];
+PoincareEnergyContinuation[p, {0.11, 0.12, 0.13, 0.14}]["Times"]
+section: Options
+sub: "NewtonTolerance"
+@HH
+t: Ask for a smaller tolerance:
+i: p = First[PoincarePeriodicOrbits[hh, {{0.3, 0.}, 1}]["Orbits"]];
+PoincareEnergyContinuation[p, {0.125, 0.13}, "NewtonTolerance" -> 10^-12]["Status"]
+section: Applications
+@HH
+t: Find the special energies of an elliptic orbit:
+i: p = First[PoincarePeriodicOrbits[hh, {{0., 0.25}, 1}]["Orbits"]];
+c = PoincareEnergyContinuation[p, Range[0.13, 0.16, 0.005]];
+Map[KeyTake[{"Kind", "Energy"}], c["CriticalPoints"]]
+section: Properties & Relations
+@HH
+t: The first orbit of the result is the given one:
+i: p = First[PoincarePeriodicOrbits[hh, {{0.3, 0.}, 1}]["Orbits"]];
+First[PoincareEnergyContinuation[p, {0.13}]["Traces"]] == p["Trace"]
+section: Possible Issues
+@HH
+t: Large steps in the energy can lose the family. Use small steps:
+i: p = First[PoincarePeriodicOrbits[hh, {{0., 0.25}, 1}]["Orbits"]];
+Map[PoincareEnergyContinuation[p, #]["Status"] &, {Range[0.13, 0.15, 0.005], {0.6}}]
+section: Neat Examples
+@HH
+t: The trace of this family oscillates as the energy approaches the escape energy $1/6$:
+i: p = First[PoincarePeriodicOrbits[hh, {{0., 0.25}, 1}]["Orbits"]];
+PoincareEnergyContinuationPlot[PoincareEnergyContinuation[p, Range[0.126, 0.1665, 0.0005]], ImageSize -> 480]
+see: PoincareEnergyContinuationPlot, PoincarePeriodicOrbits, PoincarePeriodicOrbitStability
+key: continuation, bifurcation, family of periodic orbits

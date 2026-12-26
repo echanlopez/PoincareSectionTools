@@ -1,0 +1,11 @@
+title: PoincareSectionTools Release Notes
+p: This page records the changes between consecutive versions of the paclet. The source code and the complete change log are in the GitHub repository.
+h: Version 0.1.0
+p: First version.
+b: Systems with a general section, plane and condition, and reconstruction of the missing coordinate with a statement of its reliability.
+b: Orbits that remember their system and can be extended, return maps and parallel integration.
+b: Admissible region, discriminant, diagnostics of the reconstruction and induced symplectic form.
+b: Periodic orbits, monodromy matrices, linear stability and continuation in the energy.
+b: Lyapunov exponent, MEGNO, SALI and GALI.
+b: Recurrence, rotation number, box-counting dimension, fill fraction and revalidation of an orbit.
+b: Plots, reports, projects with recovery after an interruption, and the interactive panel ClickPoincarePlot2D.
