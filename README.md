@@ -55,12 +55,12 @@ $$
 which contains the boundary of the region. Away from it, the return map $P$ preserves the induced symplectic form, so its Jacobian matrix $M$ at a periodic point satisfies
 
 $$
-M^{\mathsf T}\,\Omega\,M=\Omega,\qquad \det M=1 ,
+M^{\mathsf T} \Omega M=\Omega,\qquad \det M=1 ,
 $$
 
-and its trace decides the linear stability: elliptic for $|\operatorname{tr}M|<2$ and hyperbolic for $|\operatorname{tr}M|>2$.
+and its trace decides the linear stability: elliptic for $|\mathrm{tr} M|<2$ and hyperbolic for $|\mathrm{tr} M|>2$.
 
-The section turns the flow into an area-preserving map of the plane. An orbit that covers an invariant torus leaves a closed curve, a periodic orbit leaves isolated points, and a chaotic orbit leaves points scattered over an area [1, 2]. Chaotic orbits are recognized by the growth of small deviations, which follow the variational equations $\dot u=A(t)\,u$: exponential for them and linear for regular ones [3–6].
+The section turns the flow into an area-preserving map of the plane. An orbit that covers an invariant torus leaves a closed curve, a periodic orbit leaves isolated points, and a chaotic orbit leaves points scattered over an area [1, 2]. Chaotic orbits are recognized by the growth of small deviations, which follow the variational equations $\dot u=A(t) u$: exponential for them and linear for regular ones [3–6].
 
 The geometry of the reconstruction of the missing coordinate is studied in [7].
 
