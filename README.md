@@ -24,6 +24,7 @@ Poincaré sections of Hamiltonian systems with two degrees of freedom in Wolfram
 - [Tests and validation](#tests-and-validation)
 - [Limitations](#limitations)
 - [Future scope](#future-scope)
+- [References](#references)
 - [Citation](#citation)
 - [Historical background](#historical-background)
 - [License](#license)
@@ -59,7 +60,9 @@ $$
 
 and its trace decides the linear stability: elliptic for $|\operatorname{tr}M|<2$ and hyperbolic for $|\operatorname{tr}M|>2$.
 
-The geometry of this reconstruction is studied in E. Chan-López, *Reconstruction through a coisotropic reduction: the missing momentum on a Poincaré section as a branched covering*, [arXiv:2609.16715](https://arxiv.org/abs/2609.16715) (2026).
+The section turns the flow into an area-preserving map of the plane. An orbit that covers an invariant torus leaves a closed curve, a periodic orbit leaves isolated points, and a chaotic orbit leaves points scattered over an area [1, 2]. Chaotic orbits are recognized by the growth of small deviations, which follow the variational equations $\dot u=A(t)\,u$: exponential for them and linear for regular ones [3–6].
+
+The geometry of the reconstruction of the missing coordinate is studied in [7].
 
 ## Requirements
 
@@ -123,7 +126,7 @@ ClickPoincarePlot2D[hh, 600]
 ```
 
 <p align="center"><img src="docs/images/panel_double_square_pendulum.png" alt="Panel with the double square pendulum" width="820"></p>
-<p align="center"><b>The double square pendulum of Rafat, Wheatland and Bedding in the panel.</b></p>
+<p align="center"><b>The double square pendulum of Rafat, Wheatland and Bedding [11] in the panel.</b></p>
 
 | Action | Effect |
 |---|---|
@@ -141,8 +144,8 @@ After the first click, the project is saved in a folder next to the notebook. Th
 
 | | |
 |---|---|
-| <img src="docs/images/henon_heiles_section.png" width="400" alt="Section of the Hénon-Heiles system"><br>Hénon-Heiles system at the energy 1/8, with its main periodic orbits | <img src="docs/images/panel_flail_triple_pendulum.png" width="400" alt="Panel with the flail triple pendulum"><br>Flail triple pendulum of Przybylska and Szumiński |
-| <img src="docs/images/energy_continuation.png" width="400" alt="Trace of a family of periodic orbits"><br>Trace of the monodromy matrix along a family of periodic orbits | <img src="docs/images/chaos_indicators.png" width="400" alt="Chaos indicators"><br>Indicators of a chaotic orbit |
+| <img src="docs/images/henon_heiles_section.png" width="400" alt="Section of the Hénon-Heiles system"><br>Hénon-Heiles system at the energy 1/8, with its main periodic orbits | <img src="docs/images/panel_flail_triple_pendulum.png" width="400" alt="Panel with the flail triple pendulum"><br>Flail triple pendulum of Przybylska and Szumiński [12] |
+| <img src="docs/images/energy_continuation.png" width="400" alt="Trace of a family of periodic orbits"><br>Trace of the monodromy matrix along a family of periodic orbits [9, 10] | <img src="docs/images/chaos_indicators.png" width="400" alt="Chaos indicators"><br>Indicators of a chaotic orbit |
 
 ## Functions
 
@@ -174,7 +177,7 @@ Each function has a reference page with evaluated examples, and the guide *Poinc
 wolfram -script PacletSource/Tests/RunTests.wl
 ```
 
-The 231 tests cover the reconstruction, the integrations, the analyses, the recovery of projects and the panel.
+The 232 tests cover the reconstruction, the integrations, the analyses, the recovery of projects and the panel.
 
 ## Limitations
 
@@ -186,6 +189,24 @@ The 231 tests cover the reconstruction, the integrations, the analyses, the reco
 ## Future scope
 
 Later versions may add further diagnostics computed from the stored crossings of an orbit, without new integrations.
+
+## References
+
+1. M. Hénon and C. Heiles, The applicability of the third integral of motion: some numerical experiments, *The Astronomical Journal* **69** (1964) 73–79. [DOI: 10.1086/109234](https://doi.org/10.1086/109234)
+2. V. I. Arnold, *Mathematical Methods of Classical Mechanics*, 2nd ed., Springer (1989). [DOI: 10.1007/978-1-4757-2063-1](https://doi.org/10.1007/978-1-4757-2063-1)
+3. G. Benettin, L. Galgani, A. Giorgilli and J.-M. Strelcyn, Lyapunov characteristic exponents for smooth dynamical systems and for Hamiltonian systems; a method for computing all of them. Part 1: Theory, *Meccanica* **15** (1980) 9–20. [DOI: 10.1007/BF02128236](https://doi.org/10.1007/BF02128236)
+4. P. M. Cincotta, C. M. Giordano and C. Simó, Phase space structure of multi-dimensional systems by means of the mean exponential growth factor of nearby orbits, *Physica D* **182** (2003) 151–178. [DOI: 10.1016/S0167-2789(03)00103-9](https://doi.org/10.1016/S0167-2789%2803%2900103-9)
+5. Ch. Skokos, Alignment indices: a new, simple method for determining the ordered or chaotic nature of orbits, *Journal of Physics A* **34** (2001) 10029–10043. [DOI: 10.1088/0305-4470/34/47/309](https://doi.org/10.1088/0305-4470/34/47/309)
+6. Ch. Skokos, T. C. Bountis and Ch. Antonopoulos, Geometrical properties of local dynamics in Hamiltonian systems: the Generalized Alignment Index (GALI) method, *Physica D* **231** (2007) 30–54. [DOI: 10.1016/j.physd.2007.04.004](https://doi.org/10.1016/j.physd.2007.04.004)
+7. E. Chan-López, Reconstruction through a coisotropic reduction: the missing momentum on a Poincaré section as a branched covering, arXiv:2609.16715 (2026). [DOI: 10.48550/arXiv.2609.16715](https://doi.org/10.48550/arXiv.2609.16715)
+8. M. Hénon, On the numerical computation of Poincaré maps, *Physica D* **5** (1982) 412–414. [DOI: 10.1016/0167-2789(82)90034-3](https://doi.org/10.1016/0167-2789%2882%2990034-3)
+9. J. M. Greene, A method for determining a stochastic transition, *Journal of Mathematical Physics* **20** (1979) 1183–1201. [DOI: 10.1063/1.524170](https://doi.org/10.1063/1.524170)
+10. K. R. Meyer, Generic bifurcation of periodic points, *Transactions of the American Mathematical Society* **149** (1970) 95–107. [DOI: 10.1090/S0002-9947-1970-0259289-X](https://doi.org/10.1090/S0002-9947-1970-0259289-X)
+11. M. Z. Rafat, M. S. Wheatland and T. R. Bedding, Dynamics of a double pendulum with distributed mass, *American Journal of Physics* **77** (2009) 216–223. [DOI: 10.1119/1.3052072](https://doi.org/10.1119/1.3052072)
+12. M. Przybylska and W. Szumiński, Non-integrability of flail triple pendulum, *Chaos, Solitons and Fractals* **53** (2013) 60–74. [DOI: 10.1016/j.chaos.2013.04.008](https://doi.org/10.1016/j.chaos.2013.04.008)
+13. J. H. Lowenstein, *Essentials of Hamiltonian Dynamics*, Cambridge University Press (2012). [DOI: 10.1017/CBO9780511793721](https://doi.org/10.1017/CBO9780511793721)
+
+The reference pages cite further works where they are used.
 
 ## Citation
 
