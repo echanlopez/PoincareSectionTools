@@ -1,6 +1,7 @@
 *.paclet
 build/
 **/build/
+internal/
 *.mx
 .DS_Store
 Thumbs.db
