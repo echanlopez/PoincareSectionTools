@@ -1,0 +1,4 @@
+* text=auto
+*.nb -text
+*.wxf binary
+*.png binary
