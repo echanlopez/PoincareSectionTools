@@ -3,7 +3,7 @@
 
 BeginPackage["EChanLopez`PoincareSectionTools`Utilities`"];
 
-{fail, catchFor, defineMessages, realQ, realVectorQ, rangeQ, phaseVariableQ, optionValues, checkOptions,
+{fail, catchFor, defineMessages, realQ, realVectorQ, rangeQ, optionValues, checkOptions,
  weakest, bounded, summaryBox, $PacletVersion};
 
 Begin["`Private`"];
@@ -28,10 +28,6 @@ realQ[x_] := NumericQ[x] && TrueQ[Im[N[x]] == 0] && ! MatchQ[N[x], _DirectedInfi
 realVectorQ[x_, n_] := VectorQ[x, realQ] && Length[x] == n;
 rangeQ[{{a_, b_}, {c_, d_}}] := AllTrue[{a, b, c, d}, realQ] && a < b && c < d;
 rangeQ[_] := False;
-
-(* a phase variable is written as x[t], with a symbol x and the time variable t *)
-phaseVariableQ[_Symbol[t_], t_] := True;
-phaseVariableQ[_, _] := False;
 
 optionValues[head_, opts_List] := Association[Join[Options[head], Flatten[opts]]];
 checkOptions[head_, opts_List] := With[{bad = Complement[Keys[Flatten[opts]], Keys[Options[head]]]},

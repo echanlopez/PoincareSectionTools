@@ -27,7 +27,7 @@ candidates[orbit_, o_] := Module[{sys = orbit["System"], range, scale, p, st, tt
   scale = Max[range[[All, 2]] - range[[All, 1]]];
   {p, st, tt} = Values[orbit[{"ReturnMapPoints", "ReturnMapStates", "ReturnMapTimes"}]];
   Do[If[Length[p] > k && ! AnyTrue[found, Divisible[k, #["Period"]] &],
-      d = Sqrt[Total[(Drop[p, k] - Drop[p, -k])^2, {2}]]; j = First[Ordering[d, 1]];
+      d = Sqrt[Total[wrap[sys, Drop[p, k] - Drop[p, -k]]^2, {2}]]; j = First[Ordering[d, 1]];
       If[d[[j]] <= o["CandidateTolerance"] scale,
         AppendTo[found, <|"Period" -> k, "Point" -> p[[j]], "LiftValue" -> st[[j, sys["LiftIndex"]]], "ReturnTime" -> tt[[j + k]] - tt[[j]], "Orientation" -> Sign[orbit["InitialSectionRate"]],
            "Distance" -> d[[j]], "RelativeDistance" -> d[[j]]/scale, "Index" -> j|>]]], {k, o["MaxPeriod"]}];

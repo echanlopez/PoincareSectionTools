@@ -8,22 +8,22 @@ BeginPackage["EChanLopez`PoincareSectionTools`Core`Reconstruction`",
   {"EChanLopez`PoincareSectionTools`", "EChanLopez`PoincareSectionTools`Utilities`",
    "EChanLopez`PoincareSectionTools`Core`System`", "EChanLopez`PoincareSectionTools`Core`Fibre`"}];
 
-{reconstruct, liftDerivative, inducedForm, orientedLift, branchQ, stateAt, defineReconstructionMessages};
+{reconstruct, liftDerivative, inducedForm, orientedLift, chartData, branchQ, stateAt, defineReconstructionMessages};
 
 Begin["`Private`"];
 
-Options[PoincareInitialState] = {"InitialBranch" -> "Forward", "ReconstructionOptions" -> Automatic};
+Options[PoincareInitialState] = {"InitialBranch" -> Automatic, "ReconstructionOptions" -> Automatic};
 
 SetAttributes[defineReconstructionMessages, HoldFirst];
 defineReconstructionMessages[head_] := defineMessages[head, {
   "sys" -> "`1` is not a valid PoincareSystem object.",
   "point" -> "`1` must be a pair {u, v} of real numbers.",
-  "branch" -> "The value of the option \"InitialBranch\" must be \"Forward\", \"Backward\", {\"Forward\", k}, {\"Backward\", k} or \"Legacy\"; `1` was given.",
+  "branch" -> "The value of the option \"InitialBranch\" must be Automatic, \"Forward\", \"Backward\", {\"Forward\", k}, {\"Backward\", k} or \"Legacy\"; `1` was given.",
   "recopt" -> "The value of the option \"ReconstructionOptions\" must be Automatic or a list of rules with keys among `2`; `1` was given.",
   "optx" -> "Unknown option `1` for `2`."}];
 defineReconstructionMessages[PoincareInitialState];
 
-branchQ[b_] := MatchQ[b, "Forward" | "Backward" | "Legacy" | {"Forward" | "Backward", _Integer?Positive}];
+branchQ[b_] := MatchQ[b, Automatic | "Forward" | "Backward" | "Legacy" | {"Forward" | "Backward", _Integer?Positive}];
 
 PoincareInitialState[sys_, uv_, opts : OptionsPattern[]] := catchFor[PoincareInitialState, Module[{o, s},
    checkOptions[PoincareInitialState, {opts}];
@@ -38,15 +38,14 @@ PoincareInitialState[sys_, uv_, opts : OptionsPattern[]] := catchFor[PoincareIni
 (* ---- one root: its state and its two margins ----
    transversality |grad g . X_H| / (|grad g| |X_H|), small where the flow is tangent to the section;
    chart |H_w| / |grad H|, small where {u, v} are not coordinates of the energy surface *)
-record[sys_, uv_, r_] := Module[{w = N[r["Value"]], s, rt = runtime[sys], x, g, rate, T, C},
+record[sys_, uv_, r_] := Module[{w = N[r["Value"]], s, rt = runtime[sys], x, g, rate, T},
   s = N[fibreState[sys, uv, w]];
   x = N[rt["Field"] @@ s]; g = N[rt["Gradient"] @@ s];
   rate = x[[sys["Section"]["Index"]]];
   T = If[Norm[x] > 0, Abs[rate]/Norm[x], Missing["Indeterminate"]];
-  C = If[Norm[g] > 0, Abs[g[[sys["LiftIndex"]]]]/Norm[g], Missing["Indeterminate"]];
   <|"Value" -> w, "State" -> s, "Multiplicity" -> r["Multiplicity"], "IsolatingInterval" -> r["IsolatingInterval"],
     "Residual" -> Abs[N[rt["Hamiltonian"] @@ s] - N[sys["Energy"]]], "SectionRate" -> rate,
-    "TransversalityMargin" -> T, "ChartMargin" -> C,
+    "TransversalityMargin" -> T, "ChartMargin" -> chartData[sys, s]["Margin"],
     "Branch" -> Which[Norm[x] <= 10^-12 (1 + Norm[s]), "Equilibrium", T <= recOption[sys, "TangencyTolerance"], "Tangent", rate > 0, "Forward", True, "Backward"],
     "SatisfiesCondition" -> conditionQ[sys, s]|>];
 
@@ -68,13 +67,19 @@ reconstruct[sys_, uv_, spec_, direction_, prec_] := Module[{fib, rs, recs, sel, 
 stateAt[sys_, uv_, fib_, w_, prec_] := If[prec === MachinePrecision, N[fibreState[sys, uv, N[w]]],
    N[fibreState[sys, Rationalize[uv, 0], refineRoot[fib, w, prec]], prec]];
 
-select[sys_, recs_, reliability_, spec_] := Module[{branch, k, comp, status, pick = Missing["NotSelected"], uniq = Missing["NotApplicable"]},
-  {branch, k} = If[ListQ[spec], spec, {spec, Automatic}];
-  comp = Flatten[Position[recs, _?(#["Branch"] === branch &), {1}, Heads -> False]];
+select[sys_, recs_, reliability_, spec_] := Module[{branch, k, comp, on, status, pick = Missing["NotSelected"], uniq = Missing["NotApplicable"]},
+  (* The section condition also selects the lift: a state that violates it is not a point of the section. With
+     Automatic the forward branch is used and, if the condition excludes it, the backward one. *)
+  on[b_] := Select[Range[Length[recs]], recs[[#, "Branch"]] === b &];
+  {branch, k} = Which[ListQ[spec], spec, spec =!= Automatic, {spec, Automatic},
+    sys["SectionCondition"] =!= True && ! AnyTrue[on["Forward"], recs[[#, "SatisfiesCondition"]] &] && AnyTrue[on["Backward"], recs[[#, "SatisfiesCondition"]] &], {"Backward", Automatic},
+    True, {"Forward", Automatic}];
+  comp = Select[on[branch], recs[[#, "SatisfiesCondition"]] &];
   status = Which[
     reliability === "Undetermined", "UndeterminedRoots",
     recs === {}, If[reliability === "Estimated", "NoRootFound", "OutsideEnergyRegion"],
     comp === {} && AnyTrue[recs, #["Branch"] === "Equilibrium" &], "EquilibriumOnSection",
+    comp === {} && on[branch] =!= {}, "NoRootWithCondition",
     k =!= Automatic, If[k <= Length[comp], pick = comp[[k]]; "Lifted", "NoRootWithDirection"],
     Length[comp] == 1, pick = First[comp]; "Lifted",
     Length[comp] >= 2, "AmbiguousLift",
@@ -109,14 +114,19 @@ orientedLift[sys_, uv_, s0_, wPrev_, prec_ : MachinePrecision] := Module[{fib = 
     With[{i = First[Ordering[Abs[w - wPrev], 1]]}, If[Abs[w[[i]] - wPrev] < Min[Abs[Delete[w, i] - w[[i]]]]/2, i, 0]]];
   If[near == 0, <|"Status" -> "AmbiguousLift"|>, <|"Status" -> "Lifted", "State" -> stateAt[sys, uv, fib, ok[[near, "Root"]], prec], "SectionRate" -> ok[[near, "SectionRate"]]|>]];
 
-(* derivative of the lift: the columns are e_u + (dw/du) e_w and e_v + (dw/dv) e_w with dw/du = -H_u/H_w. Where
-   |H_w| <= "ChartTolerance" |grad H| the pair {u, v} is not used as a chart. *)
-liftDerivative[sys_, s_] := Module[{g = runtime[sys]["Gradient"] @@ s, iu, iv, iw = sys["LiftIndex"], L},
-  {iu, iv} = sys["Projection"];
-  If[Abs[g[[iw]]] <= recOption[sys, "ChartTolerance"] Norm[g], Return[Missing["SingularLift"]]];
-  L = ConstantArray[0, {4, 2}];
-  L[[iu, 1]] = 1; L[[iv, 2]] = 1; L[[iw, 1]] = -g[[iu]]/g[[iw]]; L[[iw, 2]] = -g[[iv]]/g[[iw]];
-  N[L, Max[MachinePrecision, Precision[s]]]];
+(* derivative of the lift on the energy surface: Lambda_u + Lambda_w dw/du and Lambda_v + Lambda_w dw/dv, with
+   dw/du = -F_u/F_w. Where the margin of the chart is below "ChartTolerance" the pair {u, v} is not used as a chart. *)
+liftDerivative[sys_, s_] := Module[{c = chartData[sys, s]},
+  If[! TrueQ[c["Margin"] > recOption[sys, "ChartTolerance"]], Return[Missing["SingularLift"]]];
+  N[c["PlaneColumns"] + Outer[Times, c["FreeColumn"], c["LiftGradient"]], Max[MachinePrecision, Precision[s]]]];
+
+(* For a general projection the state is Lambda(u, v, w). With F = H(Lambda), F_w and (F_u, F_v) replace H_w and
+   (H_u, H_v), and the margin is |F_w|/(|grad H| |Lambda_w|). *)
+chartData[sys_, s_] := Module[{rt = runtime[sys], g, J, fw, fuv, n},
+  g = rt["Gradient"] @@ s; J = rt["LiftJacobian"][Sequence @@ (rt["Projection"] @@ s), s[[sys["LiftIndex"]]]];
+  fw = g . J[[All, 3]]; fuv = g . J[[All, {1, 2}]]; n = Norm[g] Norm[J[[All, 3]]];
+  <|"Fw" -> fw, "Fuv" -> fuv, "Margin" -> If[n > 0, N[Abs[fw]/n], Missing["Indeterminate"]], "LiftGradient" -> If[fw != 0, -fuv/fw, Missing["SingularChart"]],
+    "PlaneColumns" -> J[[All, {1, 2}]], "FreeColumn" -> J[[All, 3]]|>];
 
 (* induced symplectic form in the coordinates {u, v}: L^T J L *)
 inducedForm[sys_, L_] := With[{J = runtime[sys]["J"]}, If[MissingQ[J] || MissingQ[L], Missing["NotAvailable"], Transpose[L] . J . L]];

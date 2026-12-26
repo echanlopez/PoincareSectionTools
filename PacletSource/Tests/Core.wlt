@@ -18,7 +18,7 @@ VerificationTest[PoincareSystem[{x'[t] == px[t], px'[t] == -x[t], y'[t] == py[t]
   True, TestID -> "System-HamiltonianAsFunction"];
 VerificationTest[PoincareSystem[{x'[t] == px[t], px'[t] == -x[t] - px[t], y'[t] == py[t], py'[t] == -y[t]}, (x[t]^2 + px[t]^2 + y[t]^2 + py[t]^2)/2, 1, t, x[t], {y[t], py[t]}],
   _Failure, {PoincareSystem::nocons}, SameTest -> MatchQ, TestID -> "System-NotConserved"];
-VerificationTest[hh[1/8, {x[t], py[t]}], _Failure, {PoincareSystem::vars}, SameTest -> MatchQ, TestID -> "System-InvalidVariables"];
+VerificationTest[hh[1/8, {x[t], py[t]}], _Failure, {PoincareSystem::proj}, SameTest -> MatchQ, TestID -> "System-InvalidVariables"];
 VerificationTest[hh[1/8, {y[t], py[t]}, "ReconstructionOptions" -> {"LiftDomain" -> {1, -1}}], _Failure, {PoincareSystem::recopt}, SameTest -> MatchQ, TestID -> "System-InvalidReconstructionOptions"];
 
 (* ---- reconstruction ---- *)

@@ -12,7 +12,7 @@ BeginPackage["EChanLopez`PoincareSectionTools`Core`OrbitData`",
 Begin["`Private`"];
 
 $OrbitSchema = 1;
-$seedOptions = {"CrossingDirection" -> "All", "InitialBranch" -> "Forward", "ReconstructionOptions" -> Automatic};
+$seedOptions = {"CrossingDirection" -> "All", "InitialBranch" -> Automatic, "ReconstructionOptions" -> Automatic};
 Options[PoincareOrbit] = Join[$seedOptions, $integrationOptions];
 Options[PoincareOrbits] = Join[Options[PoincareOrbit], {"Parallel" -> False}];
 Options[ExtendPoincareOrbit] = Map[# -> Inherited &, DeleteCases[Keys[$integrationOptions], WorkingPrecision]];
@@ -21,6 +21,7 @@ $statusMessages = {
   "OutsideEnergyRegion" -> "The point `1` has no real lift to the energy surface.",
   "NoRootFound" -> "No lift of the point `1` was found. The search is numerical, so a lift could exist.",
   "NoRootWithDirection" -> "The point `1` has lifts, but none on the requested branch `2`.",
+  "NoRootWithCondition" -> "No lift of the point `1` on the branch `2` satisfies the condition of the section.",
   "AmbiguousLift" -> "The point `1` has several lifts on the branch `2`; choose one with \"InitialBranch\" -> {`2`, k}.",
   "TangentCrossing" -> "The flow is tangent to the section at the lift of the point `1`.",
   "EquilibriumOnSection" -> "The lift of the point `1` is an equilibrium.",
@@ -84,7 +85,7 @@ parallelOrbits[sys_, pts_, tmax_, o_] := With[{file = $main, opts = Normal[KeyTa
 newOrbit[head_, sys_, uv_, tmax_, o_] := Module[{lift, run, prec = o[WorkingPrecision], rate},
   lift = reconstruct[sys, uv, o["InitialBranch"], o["CrossingDirection"], prec];
   If[lift["Status"] =!= "Lifted",
-    fail[lift["Status"], {uv, Replace[o["InitialBranch"], {b_, _} :> b]}, <|"Reconstruction" -> lift|>]];
+    fail[lift["Status"], {uv, Replace[o["InitialBranch"], {{b_, _} :> b, Automatic -> "Forward"}]}, <|"Reconstruction" -> lift|>]];
   run = integrate[sys, lift["State"], {0, tmax}, o];
   assemble[<|"ID" -> CreateUUID[], "Revision" -> 1, "System" -> sys,
      "Seed" -> KeyTake[lift, {"ProjectionPoint", "InitialBranch", "Roots", "RootReliability", "RootMethod", "FibreType", "CompatibleCandidates", "Selected", "Uniqueness", "Reliability"}],
@@ -152,16 +153,17 @@ $derived = <|
   "ConditionValues" -> Function[d, Map[conditionQ[d["System"], #] &, d["States"]]],
   "CrossingSigns" -> Function[d, Sign[d["SectionRates"]]],
   "SectionMask" -> Function[d, MapThread[And, {get[d, "ConditionValues"], Map[directionQ[d["CrossingDirection"]], get[d, "CrossingSigns"]]}]],
-  "Section" -> Function[d, projected[d, Pick[d["States"], get[d, "SectionMask"]]]],
+  (* a packed array: the front end draws it more than four times faster *)
+  "Section" -> Function[d, Developer`ToPackedArray[projected[d["System"], Pick[d["States"], get[d, "SectionMask"]]], Real]],
   "SectionTimes" -> Function[d, Pick[d["Times"], get[d, "SectionMask"]]],
   "ReturnMask" -> Function[d, With[{s = Sign[d["InitialSectionRate"]]}, MapThread[#1 && #2 == s &, {get[d, "ConditionValues"], get[d, "CrossingSigns"]}]]],
   "ReturnMapStates" -> Function[d, Prepend[Pick[d["States"], get[d, "ReturnMask"]], d["InitialState"]]],
-  "ReturnMapPoints" -> Function[d, projected[d, get[d, "ReturnMapStates"]]],
+  "ReturnMapPoints" -> Function[d, projected[d["System"], get[d, "ReturnMapStates"]]],
   "ReturnMapTimes" -> Function[d, Prepend[Pick[d["Times"], get[d, "ReturnMask"]], 0.]],
   "ReturnTimes" -> Function[d, Differences[get[d, "ReturnMapTimes"]]],
   "ReturnTimeStatistics" -> Function[d, With[{r = get[d, "ReturnTimes"]}, If[Length[r] >= 2,
       <|"Mean" -> Mean[r], "Min" -> Min[r], "Max" -> Max[r], "StandardDeviation" -> StandardDeviation[r]|>, Missing["TooFewReturns"]]]],
-  "ConsecutiveDistances" -> Function[d, Map[Norm, Differences[get[d, "ReturnMapPoints"]]]],
+  "ConsecutiveDistances" -> Function[d, Map[Norm, wrap[d["System"], Differences[get[d, "ReturnMapPoints"]]]]],
   "ProjectionPoint" -> Function[d, d["Seed"]["ProjectionPoint"]],
   "RelativeEnergyError" -> Function[d, If[N[d["System"]["Energy"]] == 0, Missing["ZeroEnergy"], d["EnergyError"]/Abs[N[d["System"]["Energy"]]]]],
   "IntegrationQuality" -> Function[d, If[d["EnergyError"] > d["EnergyErrorTolerance"], "Poor", "Acceptable"]],
@@ -177,8 +179,6 @@ $derived = <|
 directionQ["All"] := (True &);
 directionQ["Positive"] := (# > 0 &);
 directionQ["Negative"] := (# < 0 &);
-projected[_, {}] := {};
-projected[d_, s_] := s[[All, d["System"]["Projection"]]];
 
 get[d_, p_] := Which[KeyExistsQ[d, p], d[p], KeyExistsQ[$derived, p], bounded[$cache, {d["ID"], d["Revision"], p}, 4096, $derived[p][d]], True, Message[PoincareOrbitData::prop, p]; Missing["UnknownProperty", p]];
 

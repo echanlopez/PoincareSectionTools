@@ -27,14 +27,16 @@ u = \[FormalU]; v = \[FormalV];
 $cache = <||>;
 discriminant[sys_, range_] := bounded[$cache, {sys["ID"], range}, 64, compute[sys, range]];
 
-compute[sys_, range_] := Module[{F = Simplify[fibreModel[sys]["Expression"], Element[{u, v, W}, Reals]], pieces, r},
+compute[sys_, range_] := Module[{F = fibreModel[sys]["Expression"], pieces, r},
+  F = TimeConstrained[Simplify[F, Element[{u, v, W}, Reals]], 15, F];
   pieces = piecesOf[F];
   r = Which[
-    AllTrue[pieces, PolynomialQ[#[[1]], {u, v, W}] || polynomialInLift[#[[1]]] &], algebraic[sys, pieces, range],
+    AllTrue[pieces, polynomialInLift[#[[1]]] &], algebraic[sys, pieces, range],
     fibreModel[sys]["Class"] === "ConvexCoercive", convex[sys, range],
     True, byGrid[sys, F, range]];
-  Join[<|"Type" -> "PoincareDiscriminant", "Status" -> "Computed"|>, r, summary[r], <|"Range" -> range, "Provenance" -> <|"System" -> sys["ID"], "Options" -> <|"ProjectionRange" -> range|>|>|>]];
-polynomialInLift[e_] := PolynomialQ[Numerator[Together[e]], {u, v, W}] && PolynomialQ[Denominator[Together[e]], {u, v}];
+  Join[<|"Type" -> "PoincareDiscriminant", "Status" -> "Computed"|>, r, summary[r], <|"Range" -> range, "System" -> sys, "Provenance" -> <|"System" -> sys["ID"], "Options" -> <|"ProjectionRange" -> range|>|>|>]];
+polynomialInLift[e_] := PolynomialQ[Numerator[Together[e]], W] && FreeQ[Denominator[Together[e]], W];
+algebraicQ[e_] := PolynomialQ[e, {u, v}];
 
 piecesOf[F_] := Module[{p = PiecewiseExpand[F, Element[{u, v, W}, Reals]], before = False, out},
   If[Head[p] =!= Piecewise, Return[{{F, True}}]];
@@ -57,7 +59,7 @@ algebraic[sys_, pieces_, range_] := Module[{scale = Max[range[[All, 2]] - range[
        facs = Map[<|"Factor" -> #[[1]], "Multiplicity" -> #[[2]], "Piece" -> pc[[2]]|> &, Select[FactorList[Discriminant[num, W]], ! FreeQ[#[[1]], u | v] &]];
        comps = Join[comps, Map[component[sys, num, #, range, scale] &, facs]];
        special = Join[special, intersections[sys, num, facs, range, scale]]]]], pieces];
-  Join[blank, <|"Method" -> "Elimination", "Reliability" -> "NumericallyValidated", "AlgebraicSet" -> "Exact", "Components" -> comps,
+  Join[blank, <|"Method" -> "Elimination", "Reliability" -> "NumericallyValidated", "AlgebraicSet" -> If[AllTrue[comps, algebraicQ[#["Factor"]] &], "Exact", Missing["NotAlgebraic"]], "Components" -> comps,
     "SpecialPoints" -> Join[Flatten[Lookup[comps, "SingularPoints", {}], 1], special], "DegreeDropSet" -> drop, "RemovedFactors" -> removed|>]];
 
 contour[P_, range_] := Cases[Normal[ContourPlot[Evaluate[P == 0], Evaluate[{u, Sequence @@ range[[1]]}], Evaluate[{v, Sequence @@ range[[2]]}], PlotPoints -> 40, MaxRecursion -> 2]], Line[l_] :> l, Infinity];
@@ -106,12 +108,13 @@ solutions[eqs_, range_] := Module[{s = TimeConstrained[Quiet[Solve[eqs, {u, v}, 
   If[! ListQ[s], Return[{}]];
   Select[N[{u, v} /. s], VectorQ[#, realQ] && inside[#, range] &]];
 
-singular[sys_, num_, P_, cond_, range_, scale_] := Map[Function[p, With[{h = Det[N[D[P, {{u, v}, 2}] /. Thread[{u, v} -> p]]]},
+(* singular points are found exactly, so only for algebraic factors *)
+singular[sys_, num_, P_, cond_, range_, scale_] := If[! algebraicQ[P], {}, Map[Function[p, With[{h = Det[N[D[P, {{u, v}, 2}] /. Thread[{u, v} -> p]]]},
      Join[classify[sys, num, p, scale, None], <|"SingularKind" -> Which[h > 10^-10, "IsolatedPoint", h < -10^-10, "Node", True, "CuspOrDegenerate"], "Factor" -> P|>]]],
-   solutions[P == 0 && D[P, u] == 0 && D[P, v] == 0 && cond, range]];
+   solutions[P == 0 && D[P, u] == 0 && D[P, v] == 0 && cond, range]]];
 intersections[sys_, num_, facs_, range_, scale_] := Flatten[Map[Function[pair,
      Map[Join[classify[sys, num, #, scale, None], <|"SingularKind" -> "Intersection", "Factor" -> pair[[All, "Factor"]]|>] &,
-       solutions[pair[[1, "Factor"]] == 0 && pair[[2, "Factor"]] == 0 && pair[[1, "Piece"]], range]]], Subsets[facs, {2}]], 1];
+       solutions[pair[[1, "Factor"]] == 0 && pair[[2, "Factor"]] == 0 && pair[[1, "Piece"]], range]]], Subsets[Select[facs, algebraicQ[#["Factor"]] &], {2}]], 1];
 
 (* zero level of the minimum over the fibre, by interpolation on a grid and correction along the gradient *)
 convex[sys_, range_] := Module[{n = 161, scale = Max[range[[All, 2]] - range[[All, 1]]], us, vs, z, ip, lines, pts, m, grad, h},

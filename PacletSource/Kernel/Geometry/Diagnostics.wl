@@ -12,8 +12,8 @@ BeginPackage["EChanLopez`PoincareSectionTools`Geometry`Diagnostics`",
 
 Begin["`Private`"];
 
-Options[PoincareReconstructionDiagnostics] = {"InitialBranch" -> "Forward", "FoldAsymptoticTolerance" -> 0.1};
-Options[PoincareInducedSymplecticForm] = {"InitialBranch" -> "Forward"};
+Options[PoincareReconstructionDiagnostics] = {"InitialBranch" -> Automatic, "FoldAsymptoticTolerance" -> 0.1};
+Options[PoincareInducedSymplecticForm] = {"InitialBranch" -> Automatic};
 Scan[(defineObjectMessages[#]; defineReconstructionMessages[#]) &, {PoincareReconstructionDiagnostics, PoincareInducedSymplecticForm}];
 defineMessages[PoincareInducedSymplecticForm, {"state" -> "`1` must be a point {u, v} or a state of four real numbers."}];
 
@@ -84,10 +84,8 @@ energyGroup[sys_, uv_, ext_] := With[{l = ext["LeastEnergy"], e = N[sys["Energy"
     "Admissibility" -> pointAdmissibility[sys, uv]["Status"]|>]];
 
 (* margin |H_w|/|grad H| of the chart and size |(H_u, H_v)|/|H_w| of the gradient of the lift *)
-chartGroup[sys_, s_] := Module[{g = N[runtime[sys]["Gradient"] @@ s], hw, huv},
-  hw = g[[sys["LiftIndex"]]]; huv = g[[sys["Projection"]]];
-  With[{m = If[Norm[g] > 0, Abs[hw]/Norm[g], Missing["Indeterminate"]]}, <|"Margin" -> m, "LiftGradient" -> If[hw != 0, -huv/hw, Missing["SingularChart"]], "Conditioning" -> If[hw != 0, Norm[huv]/Abs[hw], Infinity],
-    "Tolerance" -> recOption[sys, "ChartTolerance"], "ChartSingularity" -> TrueQ[m <= recOption[sys, "ChartTolerance"]]|>]];
+chartGroup[sys_, s_] := With[{c = N[chartData[sys, s]]}, <|"Margin" -> c["Margin"], "LiftGradient" -> c["LiftGradient"], "Conditioning" -> If[c["Fw"] != 0, Norm[c["Fuv"]]/Abs[c["Fw"]], Infinity],
+    "Tolerance" -> recOption[sys, "ChartTolerance"], "ChartSingularity" -> TrueQ[c["Margin"] <= recOption[sys, "ChartTolerance"]]|>];
 
 (* Near a nondegenerate minimum m of the fibre, with D = E - least energy, the roots are m +- Sqrt[2 D/h''] + O(D) and
    the slopes +- Sqrt[2 h'' D] + O(D): arXiv:2609.16715, Corollary 7.5. The expansion is exact for quadratic fibres; for
@@ -112,9 +110,10 @@ foldGroup[sys_, fib_, ext_, roots_, tol_] := Module[{m = ext["Minimizer"], f = f
 (* the density of the induced form equals sigma (section rate)/H_w; the sign sigma follows from the symplectic matrix *)
 identitySign[sys_] := Module[{J = runtime[sys]["J"], c = sys["Section"]["Index"], q, u, v, w = sys["LiftIndex"]},
   If[MissingQ[J], Return[Missing["NotHamiltonian"]]];
-  q = First[Flatten[Position[J[[c]], _?(# != 0 &), {1}, Heads -> False]]]; {u, v} = sys["Projection"];
+  If[! coordinateProjectionQ[sys], Return[Missing["NotACoordinateProjection"]]];
+  q = First[Flatten[Position[J[[c]], _?(# != 0 &), {1}, Heads -> False]]]; {u, v} = runtime[sys]["ProjectionIndices"];
   Which[w == q, J[[u, v]], u == q, -J[[w, v]], True, -J[[u, w]]]/J[[c, q]]];
-symplecticGroup[sys_, s_, rate_] := Module[{form = inducedForm[sys, liftDerivative[sys, s]], sg = identitySign[sys], hw = N[runtime[sys]["Gradient"] @@ s][[sys["LiftIndex"]]], rho, pred},
+symplecticGroup[sys_, s_, rate_] := Module[{form = inducedForm[sys, liftDerivative[sys, s]], sg = identitySign[sys], hw = N[chartData[sys, s]["Fw"]], rho, pred},
   rho = If[MatrixQ[form], form[[1, 2]], Missing["SingularChart"]];
   pred = If[NumericQ[sg] && hw != 0, sg rate/hw, Missing["NotApplicable"]];
   <|"Form" -> form, "Density" -> rho, "IdentitySign" -> sg, "PredictedDensity" -> pred, "IdentityResidual" -> If[NumericQ[rho] && NumericQ[pred], Abs[rho - pred]/Max[Abs[rho], Abs[pred], 10^-300], Missing["NotApplicable"]]|>];

@@ -40,6 +40,7 @@ numericModel[sys_] := bounded[$numeric, sys["ID"], 64, Module[{m = fibreModel[sy
    <|"Class" -> m["Class"], "Domain" -> liftDomain[sys], "Expression" -> f,
      "F" -> function3[N[f]], "DF" -> function3[N[D[f, W]]],
      "Coefficients" -> If[PolynomialQ[f, W], c = CoefficientList[f, W]; function2[N[c]], None],
+     "Quadratic" -> (PolynomialQ[f, W] && Exponent[f, W] == 2 && liftDomain[sys] === {-Infinity, Infinity}),
      "Margin" -> If[m["Class"] === "CoerciveQuadratic", function2[N[c[[1]] - c[[2]]^2/(4 c[[3]])]], None]|>]];
 function3[e_] := With[{b = e /. {\[FormalU] -> #1, \[FormalV] -> #2, W -> #3}}, Function[b]];
 function2[e_] := With[{b = e /. {\[FormalU] -> #1, \[FormalV] -> #2}}, Function[b]];
@@ -53,7 +54,11 @@ convexMinimum[sys_, u_, v_] := Module[{n = numericModel[sys], a = -1. + 0. u, b 
 
 sign[x_] := If[realQ[x], If[x <= 0, 1, 0], -1];
 
+(* a0 + a1 w + a2 w^2 has a real zero *)
+quadratic[a0_, a1_, a2_] := Which[! AllTrue[{a0, a1, a2}, realQ], -1, a2 == 0, Boole[a1 != 0 || a0 == 0], True, UnitStep[a1^2 - 4 a2 a0]];
+
 admissibility[sys_, {u_, v_}] := Module[{n = numericModel[sys], r},
+  If[n["Quadratic"] && n["Class"] =!= "CoerciveQuadratic", Return[quadratic @@ n["Coefficients"][u, v]]];
   Switch[n["Class"],
     "OddDegree", 1,
     "CoerciveQuadratic", sign[n["Margin"][u, v]],
@@ -86,6 +91,7 @@ general[f_, {a_, b_}] := Module[{s, vals, k, r},
 
 admissibilityGrid[sys_, {{u1_, u2_}, {v1_, v2_}}, k_] := Module[{n = numericModel[sys], us = Subdivide[N[u1], N[u2], k - 1], vs = Subdivide[N[v1], N[v2], k - 1], U, V},
   U = ConstantArray[us, k]; V = Transpose[ConstantArray[vs, k]];
+  If[n["Quadratic"] && n["Class"] =!= "CoerciveQuadratic", Return[With[{c = Map[# + 0. U &, n["Coefficients"][U, V]]}, MapThread[quadratic, c, 2]]]];
   Switch[n["Class"],
     "OddDegree", ConstantArray[1, {k, k}],
     "ConvexCoercive", Map[sign, convexMinimum[sys, U, V][[2]], {2}],
@@ -99,32 +105,35 @@ admissibilityGrid[sys_, {{u1_, u2_}, {v1_, v2_}}, k_] := Module[{n = numericMode
 $regions = <||>;
 admissibleRegion[sys_, grid_ : Automatic] := bounded[$regions, {sys["ID"], grid}, 64, computeRegion[sys, grid]];
 
-computeRegion[sys_, grid_] := Module[{cls = numericModel[sys]["Class"], n, res, R = 0.5, g, comps, boxes = {}, since = 0, touching, any = False, count = 0, box, range, fine, out},
+computeRegion[sys_, grid_] := Module[{cls = numericModel[sys]["Class"], per = periodsOf[sys], window, n, res, R = 0.5, g, comps, boxes = {}, since = 0, touching, any = False, count = 0, box, range, fine, out},
   {n, res} = If[grid === Automatic, {96, 160}, {grid, Ceiling[5 grid/3]}];
   out[status_, rel_, a_] := Join[<|"Type" -> "PoincareAdmissibleRegion", "Status" -> status, "Reliability" -> rel, "Bounded" -> Missing["Unknown"], "Components" -> Missing["Unknown"],
      "ComponentBoxes" -> {}, "Range" -> Missing["NotAvailable"], "UndeterminedFraction" -> 0., "FibreClass" -> cls, "BoxUncertainty" -> Missing["NotAvailable"], "SearchRadius" -> R|>, a];
   If[cls === "OddDegree", Return[out["EveryPoint", "Exact", <|"Bounded" -> False, "Components" -> 1, "SearchRadius" -> Infinity|>]]];
+  (* a periodic coordinate has a fixed window of one period, and its ends are not a border *)
+  window[r_] := Map[If[# === None, {-r, r}, {-#, #}/2.] &, per];
   While[True,
-    g = admissibilityGrid[sys, {{-R, R}, {-R, R}}, n]; count++;
+    g = admissibilityGrid[sys, window[R], n]; count++;
     any = any || MemberQ[g, 1, 2];
     comps = MorphologicalComponents[UnitStep[g - 1], CornerNeighbors -> True];
     touching = False;
-    Do[box = componentBox[comps, k, {{-R, R}, {-R, R}}, n];
-      If[box[[2]], touching = True, If[! AnyTrue[boxes, overlapQ[#, box[[1]], 8 R/n] &], AppendTo[boxes, box[[1]]]; since = -1]], {k, Max[comps, 0]}];
+    Do[box = componentBox[comps, k, window[R], n, per];
+      If[box[[2]], touching = True, If[! AnyTrue[boxes, overlapQ[#, box[[1]], 4 (window[R][[All, 2]] - window[R][[All, 1]])/n] &], AppendTo[boxes, box[[1]]]; since = -1]], {k, Max[comps, 0]}];
     If[boxes =!= {}, since++];
     If[since >= 3 || R >= 1024, Break[]];
     R = 2 R];
   If[! any, Return[out["NoPointFound", "Estimated", <|"Components" -> 0, "UndeterminedFraction" -> N[Count[g, -1, 2]/n^2]|>]]];
   If[boxes === {}, Return[out["Unbounded", "Estimated", <|"Bounded" -> False, "UndeterminedFraction" -> N[Count[g, -1, 2]/n^2]|>]]];
   range = Map[{#[[1]] - 0.08 (#[[2]] - #[[1]]), #[[2]] + 0.08 (#[[2]] - #[[1]])} &, {MinMax[boxes[[All, 1]]], MinMax[boxes[[All, 2]]]}];
+  range = MapThread[If[#2 === None, #1, {Max[#1[[1]], -#2/2.], Min[#1[[2]], #2/2.]}] &, {range, per}];
   fine = admissibilityGrid[sys, range, res];
   comps = MorphologicalComponents[UnitStep[fine - 1], CornerNeighbors -> True];
-  out["BoundedComponents", "Estimated", <|"Bounded" -> ! touching, "Components" -> Max[comps], "ComponentBoxes" -> Table[componentBox[comps, k, range, res][[1]], {k, Max[comps]}],
+  out["BoundedComponents", "Estimated", <|"Bounded" -> ! touching, "Components" -> Max[comps], "ComponentBoxes" -> Table[componentBox[comps, k, range, res, per][[1]], {k, Max[comps]}],
     "Range" -> range, "UndeterminedFraction" -> N[Count[fine, -1, 2]/res^2], "BoxUncertainty" -> Map[(#[[2]] - #[[1]])/(res - 1) &, range]|>]];
 
-componentBox[comps_, k_, {{u1_, u2_}, {v1_, v2_}}, n_] := With[{p = Position[comps, k]},
-   {{u1 + (MinMax[p[[All, 2]]] - 1) (u2 - u1)/(n - 1), v1 + (MinMax[p[[All, 1]]] - 1) (v2 - v1)/(n - 1)}, MemberQ[Flatten[p], 1 | n]}];
-overlapQ[a_, b_, tol_] := And @@ MapThread[#1[[1]] - tol <= #2[[2]] && #2[[1]] - tol <= #1[[2]] &, {a, b}];
+componentBox[comps_, k_, {{u1_, u2_}, {v1_, v2_}}, n_, per_] := With[{p = Position[comps, k]},
+   {{u1 + (MinMax[p[[All, 2]]] - 1) (u2 - u1)/(n - 1), v1 + (MinMax[p[[All, 1]]] - 1) (v2 - v1)/(n - 1)}, (per[[1]] === None && MemberQ[p[[All, 2]], 1 | n]) || (per[[2]] === None && MemberQ[p[[All, 1]], 1 | n])}];
+overlapQ[a_, b_, tol_] := And @@ MapThread[#1[[1]] - #3 <= #2[[2]] && #2[[1]] - #3 <= #1[[2]] &, {a, b, tol}];
 
 (* range used by the analyses: the one given to the call, the one of the system, or the box of the region *)
 projectionRange[sys_, given_ : Automatic] := Which[

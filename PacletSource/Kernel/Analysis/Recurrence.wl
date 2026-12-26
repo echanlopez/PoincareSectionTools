@@ -31,7 +31,7 @@ analyse[h : PoincareRecurrenceStatistics, orbit_, o_] := Module[{p = orbit["Retu
   pairs = (n - m) (n - m - 1)/2;
   If[n < 3 || n - m < 2, Return[Join[result[h, "TooFewPoints", "Undetermined", <|"Points" -> n, "Radius" -> eps|>], missing[{"RecurrenceRate", "ReturnTimeStatistics"}]]]];
   p = N[p];
-  close = Sum[Total[UnitStep[eps^2 - Total[(Drop[p, k] - Drop[p, -k])^2, {2}]]], {k, m + 1, n - 1}];
+  close = Sum[Total[UnitStep[eps^2 - Total[wrap[orbit["System"], Drop[p, k] - Drop[p, -k]]^2, {2}]]], {k, m + 1, n - 1}];
   result[h, "Computed", "Estimated", <|"Points" -> n, "Radius" -> eps, "RecurrenceRate" -> N[close/pairs], "ReturnTimeStatistics" -> orbit["ReturnTimeStatistics"]|>]];
 
 (* mean increment of the angle around a centre, over 2 Pi; it is a rotation number when all increments have one sign *)

@@ -15,22 +15,24 @@ BeginPackage["EChanLopez`PoincareSectionTools`Core`Fibre`",
 Begin["`Private`"];
 
 (* state over {u, v} with lift value w; the section variable has its section value *)
-fibreState[sys_, {u_, v_}, w_] := ReplacePart[ConstantArray[0, 4],
-   {sys["Section"]["Index"] -> sys["Section"]["Value"], sys["Projection"][[1]] -> u, sys["Projection"][[2]] -> v, sys["LiftIndex"] -> w}];
+fibreState[sys_, {u_, v_}, w_] := sys["Lift"] /. {\[FormalU] -> u, \[FormalV] -> v, \[FormalW] -> w};
 
 liftDomain[sys_] := Replace[recOption[sys, "LiftDomain"], Automatic | All -> {-Infinity, Infinity}];
 boundedQ[{a_, b_}] := a =!= -Infinity && b =!= Infinity;
 domainCondition[{a_, b_}] := And @@ {If[a === -Infinity, True, W > Rationalize[a, 0]], If[b === Infinity, True, W < Rationalize[b, 0]]};
 
 (* approximate numbers become exact, so every statement refers to one definite problem *)
-fibre[sys_, {u_, v_}] := Module[{f, pieces, type},
-  f = Rationalize[(sys["Hamiltonian"] /. Thread[zs -> fibreState[sys, {u, v}, W]]) - sys["Energy"], 0];
+fibre[sys_, {u_, v_}] := Module[{f, pieces, type, exact = True},
+  f = Rationalize[(sys["Hamiltonian"] /. Thread[zs -> fibreState[sys, Rationalize[{u, v}, 0], W]]) - sys["Energy"], 0];
+  (* coefficients such as Cos[1/3] are replaced by rational numbers with 50 digits, and the result is not called exact *)
+  If[PolynomialQ[f, W] && ! FreeQ[f, $transcendental], exact = False; f = FromDigits[Reverse[Rationalize[N[CoefficientList[f, W], 60], 10^-50]], W]];
   type = Which[PolynomialQ[f, W], "Polynomial",
     Head[pieces = PiecewiseExpand[f]] === Piecewise && piecewisePolynomialQ[pieces], "PiecewisePolynomial",
     True, "General"];
-  <|"Expression" -> f, "Type" -> type, "BasePoint" -> {u, v}, "Domain" -> liftDomain[sys],
+  <|"Expression" -> f, "Type" -> type, "Exact" -> exact, "BasePoint" -> {u, v}, "Domain" -> liftDomain[sys],
     "Pieces" -> If[type === "PiecewisePolynomial", disjointPieces[pieces], Missing["NotApplicable"]]|>];
 
+$transcendental = Pi | E | Degree | GoldenRatio | EulerGamma | Catalan | _Sin | _Cos | _Tan | _Cot | _Sec | _Csc | _Sinh | _Cosh | _Tanh | _Log | _ArcSin | _ArcCos | _ArcTan | _ArcSinh | _ArcCosh | _ArcTanh;
 piecewisePolynomialQ[p_] := AllTrue[Append[p[[1, All, 1]], p[[2]]], PolynomialQ[#, W] &] &&
    AllTrue[p[[1, All, 2]], Complement[Variables[# /. {Less | LessEqual | Greater | GreaterEqual | Equal | Unequal | Inequality -> List, And | Or | Not -> List}],
         {W, List, Less, LessEqual, Greater, GreaterEqual}] === {} &];
@@ -44,7 +46,7 @@ result[roots_, reliability_, method_, reason_ : None] :=
 root[w_, mult_, iv_] := <|"Value" -> w, "Multiplicity" -> mult, "IsolatingInterval" -> iv|>;
 
 fibreRoots[sys_, fib_] := Switch[fib["Type"],
-  "Polynomial", polynomialRoots[fib["Expression"], domainCondition[fib["Domain"]]],
+  "Polynomial", With[{r = polynomialRoots[fib["Expression"], domainCondition[fib["Domain"]]]}, If[fib["Exact"] || r["Reliability"] =!= "Exact", r, Append[r, "Reliability" -> "NumericallyValidated"]]],
   "PiecewisePolynomial", piecewiseRoots[fib["Pieces"], domainCondition[fib["Domain"]]],
   _, Which[
     boundedQ[fib["Domain"]], enclosedRoots[fib["Expression"], fib["Domain"], recOption[sys, "IntervalDepth"]],
@@ -216,7 +218,8 @@ fibreModel[sys_] := bounded[$models, sys["ID"], 64, computeModel[sys]];
 computeModel[sys_] := Module[{f, u = \[FormalU], v = \[FormalV], poly, deg, lead, whole = ! boundedQ[liftDomain[sys]] && liftDomain[sys] === {-Infinity, Infinity}, convex = False},
   f = Rationalize[(sys["Hamiltonian"] /. Thread[zs -> fibreState[sys, {u, v}, W]]) - sys["Energy"], 0];
   poly = PolynomialQ[f, W];
-  If[poly, deg = Exponent[f, W]; lead = Coefficient[f, W, deg]; lead = If[NumericQ[lead], Sign[lead], Missing["Variable"]],
+  If[poly, deg = Exponent[f, W]; lead = Coefficient[f, W, deg];
+    lead = Which[NumericQ[lead], Sign[lead], deg == 2 && TrueQ[Quiet[TimeConstrained[Simplify[lead > 0, Element[{u, v}, Reals]], 5, False]]], 1, True, Missing["Variable"]],
     deg = lead = Missing["NotPolynomial"];
     If[whole, convex = convexQ[f, u, v] && limitQ[f, u, v, Infinity] && limitQ[f, u, v, -Infinity]]];
   <|"Expression" -> f, "BaseVariables" -> {u, v}, "Degree" -> deg, "LeadingSign" -> lead, "DomainRestricted" -> ! whole,

@@ -40,7 +40,7 @@ revalidate[opts_][orbit_] := Module[{o, sys = orbit["System"], T = orbit["Reques
   n = Min[Length[p], Length[q]];
   size = Max[Map[Max[#] - Min[#] &, Transpose[N[p]]]];
   out["Computed", <|"Verdict" -> Which[! NumericQ[shift], "Inconclusive", shift > o["RotationTolerance"], "ToleranceSensitive", True, "Stable"], "Settings" -> s, "RotationNumbers" -> w, "RotationShift" -> shift,
-     "EnergyErrors" -> {orbit["EnergyError"], new["EnergyError"]}, "ReturnsCompared" -> n, "ReturnsStayingClose" -> LengthWhile[Range[n], Norm[p[[#]] - q[[#]]] <= 0.01 size &], "Orbit" -> new|>]];
+     "EnergyErrors" -> {orbit["EnergyError"], new["EnergyError"]}, "ReturnsCompared" -> n, "ReturnsStayingClose" -> LengthWhile[Range[n], Norm[wrap[sys, p[[#]] - q[[#]]]] <= 0.01 size &], "Orbit" -> new|>]];
 
 (* more digits, half the maximal step, and a higher working precision for goals above 13: with machine numbers the
    crossings can no longer be located to that accuracy *)

@@ -15,8 +15,8 @@ Begin["`Private`"];
 
 $integration = {"IntegrationMethod" -> Automatic, MaxStepSize -> Automatic, WorkingPrecision -> Automatic};
 $refinementOptions = Join[{"NewtonTolerance" -> 10^-10, "MaxNewtonIterations" -> 30, "PeriodTolerance" -> 10^-6, "TransversalityTolerance" -> 10^-6, "VariationalPrecisionGoal" -> 12}, $stabilityOptions, $integration];
-Options[PoincarePeriodicOrbits] = Join[$candidateOptions, {"InitialBranch" -> "Forward"}, $refinementOptions];
-Options[PoincareMonodromyMatrix] = Join[{"InitialBranch" -> "Forward", "VariationalPrecisionGoal" -> 12, "TransversalityTolerance" -> 10^-6}, $integration];
+Options[PoincarePeriodicOrbits] = Join[$candidateOptions, {"InitialBranch" -> Automatic}, $refinementOptions];
+Options[PoincareMonodromyMatrix] = Join[{"InitialBranch" -> Automatic, "VariationalPrecisionGoal" -> 12, "TransversalityTolerance" -> 10^-6}, $integration];
 Options[PoincareMonodromyValidation] = {Method -> "ToleranceRefinement"};
 Scan[Function[h, defineObjectMessages[h]; defineReconstructionMessages[h]], {PoincarePeriodicOrbits, PoincareMonodromyMatrix, PoincareMonodromyValidation}];
 Scan[defineMessages[#, {"period" -> "The period `1` must be a positive integer.", "porbit" -> "`1` is not a verified periodic orbit."}] &, {PoincarePeriodicOrbits, PoincareMonodromyMatrix, PoincareMonodromyValidation}];
@@ -29,7 +29,7 @@ refinementSettings[o_, base_] := (
 prec[o_] := o["Settings"][WorkingPrecision];
 
 (* ---- the first k returns of a point ---- *)
-returns[sys_, b_, k_, s0_, w0_, guess_, o_] := Module[{lift, x0, L, T, run, sel, F = runtime[sys]["Field"], c = sys["Section"]["Index"], proj = sys["Projection"], xs, phi, X, margin, tries = 0, stop},
+returns[sys_, b_, k_, s0_, w0_, guess_, o_] := Module[{lift, x0, L, T, run, sel, F = runtime[sys]["Field"], c = sys["Section"]["Index"], DP = runtime[sys]["ProjectionJacobian"], xs, phi, X, margin, tries = 0, stop},
   stop[s_] := Return[<|"Status" -> s, "Point" -> b|>, Module];
   lift = orientedLift[sys, b, s0, w0, prec[o]];
   If[lift["Status"] =!= "Lifted", stop[lift["Status"]]];
@@ -46,15 +46,15 @@ returns[sys_, b_, k_, s0_, w0_, guess_, o_] := Module[{lift, x0, L, T, run, sel,
   sel = Take[sel, k]; xs = run["States"][[sel]]; phi = run["Jacobians"][[sel]]; X = Map[F @@ # &, xs];
   margin = Min[Map[Abs[#[[c]]]/Norm[#] &, Prepend[X, F @@ x0]]];
   If[margin < o["TransversalityTolerance"], stop["LostTransversality"]];
-  <|"Status" -> "Returned", "Point" -> b, "Orientation" -> s0, "InitialState" -> x0, "LiftDerivative" -> L, "Times" -> run["Times"][[sel]], "States" -> xs, "Points" -> xs[[All, proj]], "FlowJacobians" -> phi,
-    "MapJacobians" -> MapThread[((IdentityMatrix[4] - Outer[Times, #2, UnitVector[4, c]]/#2[[c]]) . #1 . L)[[proj]] &, {phi, X}], "Transversality" -> margin|>];
+  <|"Status" -> "Returned", "Point" -> b, "Orientation" -> s0, "InitialState" -> x0, "LiftDerivative" -> L, "Times" -> run["Times"][[sel]], "States" -> xs, "Points" -> projected[sys, xs], "FlowJacobians" -> phi,
+    "MapJacobians" -> MapThread[(DP @@ #3) . (IdentityMatrix[4] - Outer[Times, #2, UnitVector[4, c]]/#2[[c]]) . #1 . L &, {phi, X, xs}], "Transversality" -> margin|>];
 
 (* ---- damped Newton iterations for P^k(z) = z ---- *)
 refine[sys_, z0_, k_, s0_, w0_, guess_, o_, source_] := Module[{z = If[prec[o] === MachinePrecision, N[z0], SetPrecision[z0, prec[o]]], r, r2, F, res, hist = {}, A, sv, step, lam, ok, status, it = 0, last = None},
   r = returns[sys, z, k, s0, w0, guess, o];
   If[r["Status"] =!= "Returned", Return[rejected[r["Status"], z, k, hist, it, source]]];
   While[True,
-    F = r["Points"][[k]] - z; res = Norm[F]; AppendTo[hist, res];
+    F = wrap[sys, r["Points"][[k]] - z]; res = Norm[F]; AppendTo[hist, res];
     If[res < o["NewtonTolerance"], status = "Converged"; Break[]];
     If[it >= o["MaxNewtonIterations"], status = "NotConverged"; Break[]];
     A = r["MapJacobians"][[k]] - IdentityMatrix[2];
@@ -62,7 +62,7 @@ refine[sys_, z0_, k_, s0_, w0_, guess_, o_, source_] := Module[{z = If[prec[o] =
     If[Length[sv] < 2 || Min[sv] <= 10^-12 Max[1, Max[sv]], status = "SingularNewtonMatrix"; Break[]];
     step = -LinearSolve[A, F]; lam = 1; ok = False;
     Do[r2 = returns[sys, z + lam step, k, s0, r["InitialState"][[sys["LiftIndex"]]], r["Times"][[k]], o];
-      If[r2["Status"] === "Returned", If[Norm[r2["Points"][[k]] - (z + lam step)] < res, ok = True; Break[]], last = r2["Status"]];
+      If[r2["Status"] === "Returned", If[Norm[wrap[sys, r2["Points"][[k]] - (z + lam step)]] < res, ok = True; Break[]], last = r2["Status"]];
       lam = lam/2, {10}];
     If[! ok, status = If[last === None, "NoDescent", last]; Break[]];
     z = z + lam step; r = r2; it++];
@@ -72,7 +72,7 @@ rejected[status_, z_, k_, hist_, it_, source_] := <|"Type" -> "PoincarePeriodicO
 
 (* the intermediate returns give the minimal period; a smaller one is refined again, so the matrix always belongs to it *)
 assemble[sys_, r_, k_, hist_, it_, o_, source_] := Module[{z = r["Point"], d, m, M, Phi, form, st, flow},
-  d = Table[Norm[r["Points"][[j]] - z], {j, k - 1}];
+  d = Table[Norm[wrap[sys, r["Points"][[j]] - z]], {j, k - 1}];
   m = SelectFirst[Range[k - 1], d[[#]] < o["PeriodTolerance"] &, k];
   If[m < k, Return[If[Divisible[k, m], refine[sys, z, m, r["Orientation"], r["InitialState"][[sys["LiftIndex"]]], r["Times"][[m]], o, source], rejected["PeriodInconsistent", z, k, hist, it, source]]]];
   M = r["MapJacobians"][[k]]; Phi = r["FlowJacobians"][[k]]; form = inducedForm[sys, r["LiftDerivative"]];
@@ -85,7 +85,7 @@ assemble[sys_, r_, k_, hist_, it_, o_, source_] := Module[{z = r["Point"], d, m,
       "System" -> sys, "Options" -> o, "Source" -> source, "Provenance" -> <|"System" -> sys["ID"], "Options" -> KeyDrop[o, "Settings"]|>|>]];
 
 (* two orbits are the same cycle if the period agrees and a point of one lies on the other *)
-sameQ[a_, b_, tol_] := a["Period"] == b["Period"] && a["Orientation"] == b["Orientation"] && Min[Map[Norm[# - First[a["Points"]]] &, b["Points"]]] < tol;
+sameQ[a_, b_, tol_] := a["Period"] == b["Period"] && a["Orientation"] == b["Orientation"] && Min[Map[Norm[wrap[a["System"], # - First[a["Points"]]]] &, b["Points"]]] < tol;
 distinctOrbits[l_, tol_] := DeleteDuplicates[l, sameQ[#1, #2, tol] &];
 collect[tries_, prov_, o_] := With[{ok = Select[tries, periodicOrbitQ]}, <|"Type" -> "PoincarePeriodicOrbits", "Status" -> If[ok === {}, "NoneFound", "Found"], "Reliability" -> If[ok === {}, "Undetermined", "NumericallyValidated"],
     "Orbits" -> distinctOrbits[ok, 100 o["PeriodTolerance"]], "Rejected" -> Select[tries, ! periodicOrbitQ[#] &], "Provenance" -> prov|>];
@@ -122,7 +122,7 @@ PoincareMonodromyMatrix[sys_, b_, k_, opts : OptionsPattern[]] := catchFor[Poinc
    r = returns[sys, If[prec[s] === MachinePrecision, N[b], SetPrecision[b, prec[s]]], k, Sign[l["SectionRate"]], l["State"][[sys["LiftIndex"]]], None, s];
    If[r["Status"] =!= "Returned", Return[matrixResult[r["Status"], <|"Point" -> b|>, prov], Module]];
    matrixResult["Computed", <|"Matrix" -> r["MapJacobians"][[k]], "FlowMatrix" -> r["FlowJacobians"][[k]], "InducedForm" -> inducedForm[sys, r["LiftDerivative"]], "Point" -> b, "Image" -> r["Points"][[k]],
-      "Time" -> r["Times"][[k]], "ClosingDistance" -> Norm[r["Points"][[k]] - b], "Transversality" -> r["Transversality"]|>, prov]]];
+      "Time" -> r["Times"][[k]], "ClosingDistance" -> Norm[wrap[sys, r["Points"][[k]] - b]], "Transversality" -> r["Transversality"]|>, prov]]];
 PoincareMonodromyMatrix[p_, OptionsPattern[]] := catchFor[PoincareMonodromyMatrix,
    If[! periodicOrbitQ[p], fail["porbit", {Short[p]}]];
    Append[matrixResult["Computed", <|"Matrix" -> p["MonodromyMatrix"], "FlowMatrix" -> p["FlowMonodromyMatrix"], "InducedForm" -> p["InducedForm"], "Point" -> First[p["Points"]], "Image" -> First[p["Points"]], "Time" -> p["Time"],
@@ -154,8 +154,8 @@ differences[p_] := Module[{sys = p["System"], k = p["Period"], z = First[p["Poin
     If[l["Status"] =!= "Lifted", Return[$Failed, Module]];
     run = integrate[sys, l["State"], {0, 1.25 p["Time"] + 1}, s];
     sel = Select[Range[Length[run["Times"]]], Sign[run["SectionRates"][[#]]] == p["Orientation"] && conditionQ[sys, run["States"][[#]]] &];
-    If[Length[sel] < k, $Failed, run["States"][[sel[[k]], sys["Projection"]]]]];
-  jac[h_] := With[{c = Map[{img[z + h #], img[z - h #]} &, IdentityMatrix[2]]}, If[FreeQ[c, $Failed], Transpose[Map[(#[[1]] - #[[2]])/(2 h) &, c]], $Failed]];
+    If[Length[sel] < k, $Failed, projected[sys, run["States"][[sel[[k]]]]]]];
+  jac[h_] := With[{c = Map[{img[z + h #], img[z - h #]} &, IdentityMatrix[2]]}, If[FreeQ[c, $Failed], Transpose[Map[wrap[sys, #[[1]] - #[[2]]]/(2 h) &, c]], $Failed]];
   {d1, d2} = {jac[$step], jac[$step/2]};
   If[! FreeQ[{d1, d2}, $Failed], Return[<|"Status" -> "NoReturn", "Reference" -> Missing["NoReturn"], "Error" -> Missing["NoReturn"], "Levels" -> {}|>]];
   R = (4 d2 - d1)/3;

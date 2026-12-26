@@ -1,5 +1,6 @@
 (* ::Package:: *)
-(* System: specification of a Hamiltonian system with a coordinate section. The phase variables are stored as the
+(* System: specification of a Hamiltonian system, a section g(x) = 0 in one phase variable x, and a projection plane
+   given by two expressions in the phase variables. The phase variables are stored as the
    formal variables z[1], ..., z[4], in the order of the equations, so a stored system does not depend on the
    names used by its author. *)
 
@@ -7,7 +8,7 @@ BeginPackage["EChanLopez`PoincareSectionTools`Core`System`",
   {"EChanLopez`PoincareSectionTools`", "EChanLopez`PoincareSectionTools`Utilities`"}];
 
 {zs, systemQ, systemData, runtime, conditionQ, recOption, withReconstructionOptions, systemRelation,
- requireCompatible, systemFromData, atEnergy, fieldJacobian, $SystemSchema, coordinateLabels};
+ requireCompatible, systemFromData, atEnergy, fieldJacobian, $SystemSchema, projected, wrap, coordinateProjectionQ, periodsOf};
 
 Begin["`Private`"];
 
@@ -17,11 +18,14 @@ zs = Array[\[FormalZ], 4];
 $reconstructionDefaults = <|"LiftDomain" -> Automatic, "TangencyTolerance" -> 10^-8, "ChartTolerance" -> 10^-6,
    "DiscriminantTolerance" -> 10^-3, "RequireCertifiedUniqueness" -> False, "IntervalDepth" -> 40|>;
 
-Options[PoincareSystem] = {"SectionCondition" -> True, "ProjectionRange" -> Automatic, "ReconstructionOptions" -> {}};
+Options[PoincareSystem] = {"SectionCondition" -> True, "ProjectionPeriods" -> None, "ProjectionRange" -> Automatic, "ReconstructionOptions" -> {}};
 
 defineMessages[PoincareSystem, {
   "odes" -> "`1` must be a list of four first-order autonomous differential equations, one for each phase variable.",
-  "vars" -> "The section variable `1` and the projection variables `2` must be three different phase variables of the system, written as x[`3`].",
+  "vars" -> "The section `1` must depend on exactly one phase variable of the system, written as x[`2`].",
+  "root" -> "No real solution of the section `1` was found.",
+  "proj" -> "The projection `1` does not determine a state of the section up to one free phase variable.",
+  "periods" -> "The value of the option \"ProjectionPeriods\" must be None or a pair whose elements are None or positive numbers; `1` was given.",
   "ham" -> "The Hamiltonian `1` does not give a real number on the phase variables.",
   "nocons" -> "The Hamiltonian is not conserved by the equations, so the energy does not determine the missing variable.",
   "energy" -> "The energy `1` must be a real number.",
@@ -42,34 +46,64 @@ PoincareSystem[sys_PoincareSystem?systemQ, "ProjectionRange" -> r_] := catchFor[
    PoincareSystem[$SystemSchema, KeyTake[Append[systemData[sys], "ProjectionRange" -> r], $required]]];
 
 buildSystem[odes_, h_, energy_, t_, cross_, recover_, o_] := Module[
-  {heads, rules, rhs, ham, ic, iu, iv, cond, rec, pairs},
+  {heads, rules, rhs, ham, cond, rec, pairs, all, section, plane, lift, periods},
   If[! (Length[odes] == 4 && AllTrue[odes, MatchQ[#, Derivative[1][_Symbol][t] == _] &]), fail["odes", {Short[odes]}]];
   heads = odes[[All, 1, 0, 1]];
   If[! DuplicateFreeQ[heads], fail["odes", {Short[odes]}]];
   rules = Thread[Map[#[t] &, heads] -> zs];
   rhs = odes[[All, 2]] /. rules;
   If[! FreeQ[rhs, t] || ! FreeQ[rhs, Alternatives @@ heads], fail["odes", {Short[odes]}]];
-  If[! AllTrue[Join[{cross}, recover], phaseVariableQ[#, t] &], fail["vars", {cross, recover, t}]];
-  {ic, iu, iv} = Map[FirstPosition[heads, Head[#], {0}, {1}][[1]] &, Join[{cross}, recover]];
-  If[MemberQ[{ic, iu, iv}, 0] || ! DuplicateFreeQ[{ic, iu, iv}], fail["vars", {cross, recover, t}]];
+  (* derivatives in the projection and in the condition stand for the right-hand sides, so velocities can be used *)
+  all = Join[Thread[odes[[All, 1]] -> rhs], rules];
+  section = sectionOf[cross, all, t];
+  plane = recover /. all;
+  lift = liftOf[plane, section, recover];
+  periods = Replace[o["ProjectionPeriods"], None -> {None, None}];
+  If[! MatchQ[periods, {_, _}] || ! AllTrue[periods, # === None || (realQ[#] && # > 0) &], fail["periods", {o["ProjectionPeriods"]}]];
   If[! realQ[energy], fail["energy", {energy}]];
   (* the Hamiltonian is a function of the list of phase variables, or an expression in them *)
   ham = If[FreeQ[h, Alternatives @@ Keys[rules]], h[zs], h /. rules];
-  cond = o["SectionCondition"] /. Join[rules, Thread[heads -> zs]];
+  cond = o["SectionCondition"] /. Join[all, Thread[heads -> zs]];
   rec = checkReconstruction[o["ReconstructionOptions"]];
   If[o["ProjectionRange"] =!= Automatic && ! rangeQ[o["ProjectionRange"]], fail["range", {o["ProjectionRange"]}]];
   checkHamiltonian[rhs, ham, h];
   If[! (cond === True || AnyTrue[$samples, BooleanQ[Quiet[cond /. Thread[zs -> #]]] &]), fail["cond", {o["SectionCondition"]}]];
   pairs = canonicalPairs[rhs, ham];
   assemble[<|"VectorField" -> rhs, "Hamiltonian" -> ham, "Variables" -> Map[SymbolName, heads], "Time" -> SymbolName[t],
-    "Energy" -> energy, "Section" -> <|"Index" -> ic, "Value" -> 0|>, "Projection" -> {iu, iv},
-    "LiftIndex" -> First[Complement[Range[4], {ic, iu, iv}]], "SectionCondition" -> cond,
+    "Energy" -> energy, "Section" -> section, "Projection" -> plane, "ProjectionPeriods" -> periods,
+    "Lift" -> lift[[1]], "LiftIndex" -> lift[[2]], "Labels" -> Map[label[#, t] &, Append[recover, If[Head[cross] === Equal, cross, cross == 0]]], "SectionCondition" -> cond,
     "CanonicalPairs" -> pairs[[1]], "CanonicalPairsReliability" -> pairs[[2]],
     "ProjectionRange" -> o["ProjectionRange"], "ReconstructionOptions" -> rec|>]];
 
+(* the section: the phase variable, the value nearest to zero where it is met, and the function whose zeros are the
+   crossings. A linear function is written as x - value; another one, such as Sin[x], can have more zeros. *)
+sectionOf[cross_, all_, t_] := Module[{g = Replace[cross, Equal[a_, b_] :> a - b] /. all, i, x, roots, value},
+  i = Select[Range[4], ! FreeQ[g, zs[[#]]] &];
+  If[Length[i] =!= 1 || ! FreeQ[g, t], fail["vars", {cross, t}]];
+  x = zs[[First[i]]];
+  roots = Quiet[TimeConstrained[x /. Solve[g == 0 && -100 < x < 100, x, Reals], 5, $Failed]];
+  If[! (ListQ[roots] && roots =!= {} && AllTrue[roots, realQ]), roots = Quiet[Check[{x /. FindRoot[g, {x, 0.}]}, {}]]];
+  roots = Select[roots, realQ[#] && Abs[N[g /. x -> #]] < 10^-9 &];
+  If[roots === {}, fail["root", {cross}]];
+  value = First[SortBy[roots, {Abs[N[#]] &, -N[#] &}]];
+  <|"Index" -> First[i], "Value" -> value, "Event" -> If[PolynomialQ[g, x] && Exponent[g, x] == 1, x - value, g]|>];
+
+(* The lift gives the state over a point (u, v) as a function of one free phase variable w: the section fixes one
+   variable and the projection is solved for two others. The first choice with exactly one solution is used. *)
+$plane = {\[FormalU], \[FormalV]};
+liftOf[plane_, section_, recover_] := Module[{rest = Complement[Range[4], {section["Index"]}], fixed = zs[[section["Index"]]] -> section["Value"], try, out},
+  try[pair_] := Module[{free = First[Complement[rest, pair]], eqs, s},
+    eqs = Thread[(plane /. fixed /. zs[[free]] -> \[FormalW]) == $plane];
+    s = Quiet[TimeConstrained[Check[Solve[eqs, zs[[pair]]], $Failed, {Solve::ifun, Solve::nsmet}], 10, $Failed]];
+    If[MatchQ[s, {{__Rule}}] && Length[First[s]] == 2 && FreeQ[s, ConditionalExpression | C | Solve], {zs /. fixed /. zs[[free]] -> \[FormalW] /. First[s], free}, None]];
+  out = SelectFirst[Map[try, Subsets[rest, {2}]], # =!= None &, None];
+  If[out === None || ! FreeQ[out[[1]], Alternatives @@ zs], fail["proj", {recover}]];
+  out];
+label[e_, t_] := StringReplace[ToString[e, InputForm, PageWidth -> Infinity], {RegularExpression["Derivative\\[1\\]\\[(\\w+)\\]"] -> "$1'", "[" <> SymbolName[t] <> "]" -> "", "/Degree" -> " (deg)"}];
+
 (* identity of the mathematical problem: names, range and tolerances are not part of it *)
 identity[d_] := Hash[BinarySerialize[{"PoincareSystem", d["VectorField"], d["Hamiltonian"], d["Energy"],
-     d["Section"]["Index"], d["Section"]["Value"], d["Projection"], d["SectionCondition"],
+     d["Section"], d["Projection"], d["ProjectionPeriods"], d["LiftIndex"], d["SectionCondition"],
      Lookup[d["ReconstructionOptions"], "LiftDomain", Automatic]}], "SHA256", "HexString"];
 assemble[d_] := PoincareSystem[$SystemSchema, KeyTake[Join[<|"ID" -> identity[d]|>, d], $required]];
 
@@ -114,13 +148,14 @@ PoincareSystem[s_Integer, d_Association]["Properties"] := Sort[Join[Keys[d], $de
    KeyExistsQ[d, p], d[p],
    p === "SymplecticMatrix", runtime[sys]["J"],
    p === "SectionDerivative", d["VectorField"][[d["Section"]["Index"]]],
-   p === "AreaPreservingProjection", If[ListQ[d["CanonicalPairs"]], MemberQ[Map[Sort, d["CanonicalPairs"]], Sort[d["Projection"]]], Missing["NotHamiltonian"]],
+   p === "AreaPreservingProjection", Which[! ListQ[d["CanonicalPairs"]], Missing["NotHamiltonian"], ! coordinateProjectionQ[sys], Missing["NotACoordinateProjection"],
+     True, MemberQ[Map[Sort, d["CanonicalPairs"]], Sort[runtime[sys]["ProjectionIndices"]]]],
    True, Message[PoincareSystem::prop, p]; Missing["UnknownProperty", p]];
 
 PoincareSystem /: Normal[PoincareSystem[s_Integer, d_Association]] := Join[<|"Type" -> "PoincareSystem", "SchemaVersion" -> s|>, d];
 PoincareSystem[a_Association] := catchFor[PoincareSystem, systemFromData[a]];
 
-$required = {"ID", "VectorField", "Hamiltonian", "Variables", "Time", "Energy", "Section", "Projection", "LiftIndex",
+$required = {"ID", "VectorField", "Hamiltonian", "Variables", "Time", "Energy", "Section", "Projection", "ProjectionPeriods", "Lift", "LiftIndex", "Labels",
    "SectionCondition", "CanonicalPairs", "CanonicalPairsReliability", "ProjectionRange", "ReconstructionOptions"};
 systemFromData[a_Association] := Module[{d = KeyDrop[a, {"Type", "SchemaVersion"}]},
   If[! (Lookup[a, "SchemaVersion", 0] === $SystemSchema && Sort[Keys[d]] === Sort[$required] &&
@@ -133,10 +168,14 @@ runtime[sys_] := bounded[$runtime, sys["ID"], 64, compile[systemData[sys]]];
 (* the same system at another energy, and the Jacobian matrix of the field *)
 atEnergy[sys_, e_] := assemble[KeyDrop[Append[systemData[sys], "Energy" -> e], "ID"]];
 fieldJacobian[sys_] := D[sys["VectorField"], {zs}];
+liftFunction[e_] := With[{b = e /. {\[FormalU] -> #1, \[FormalV] -> #2, \[FormalW] -> #3}}, Function[b]];
 asFunction[e_] := With[{b = e /. Thread[zs -> Array[Slot, 4]]}, Function[b]];
 compile[d_] := With[{f = d["VectorField"], g = D[d["Hamiltonian"], {zs}], pr = d["CanonicalPairs"]},
   <|"Field" -> asFunction[f], "Gradient" -> asFunction[g], "Hamiltonian" -> asFunction[d["Hamiltonian"]],
     "Rate" -> asFunction[f[[d["Section"]["Index"]]]], "Condition" -> asFunction[d["SectionCondition"]],
+    "Projection" -> asFunction[d["Projection"]], "ProjectionJacobian" -> asFunction[D[d["Projection"], {zs}]],
+    "ProjectionIndices" -> If[SubsetQ[zs, d["Projection"]], Flatten[Map[Position[zs, #, {1}] &, d["Projection"]]], None],
+    "LiftJacobian" -> liftFunction[D[d["Lift"], {{\[FormalU], \[FormalV], \[FormalW]}}]],
     "J" -> If[ListQ[pr], Normal[SparseArray[Flatten[Map[{# -> 1, Reverse[#] -> -1} &, pr]], {4, 4}]], Missing["NotHamiltonian"]]|>];
 
 conditionQ[sys_, s_] := If[sys["SectionCondition"] === True, True, TrueQ[runtime[sys]["Condition"] @@ s]];
@@ -148,12 +187,22 @@ withReconstructionOptions[sys_, Automatic | {}] := sys;
 withReconstructionOptions[sys_, r_] := assemble[KeyDrop[Append[systemData[sys],
      "ReconstructionOptions" -> KeySort[Join[sys["ReconstructionOptions"], checkReconstruction[r]]]], "ID"]];
 
-coordinateLabels[sys_, i_List] := sys["Variables"][[i]];
+(* ---- points of the plane ---- *)
+coordinateProjectionQ[sys_] := ListQ[runtime[sys]["ProjectionIndices"]];
+periodsOf[sys_] := sys["ProjectionPeriods"];
+(* a coordinate with period T is reduced to [-T/2, T/2); the same reduction applies to differences of points *)
+wrap[sys_, p_] := If[periodsOf[sys] === {None, None} || p === {}, p,
+   If[MatrixQ[p], Transpose[MapThread[reduce, {Transpose[p], periodsOf[sys]}]], MapThread[reduce, {p, periodsOf[sys]}]]];
+reduce[x_, None] := x;
+reduce[x_, T_] := Mod[x, T, -T/2];
+projected[_, {}] := {};
+projected[sys_, s_?MatrixQ] := With[{i = runtime[sys]["ProjectionIndices"]}, wrap[sys, If[i === None, Map[runtime[sys]["Projection"] @@ # &, s], s[[All, i]]]]];
+projected[sys_, s_] := First[projected[sys, {s}]];
 
 (* ---- compatibility of two systems ---- *)
 systemRelation[a_, b_] := Module[{da = systemData[a], db = systemData[b], same, dif, zero},
   If[da["ID"] === db["ID"], Return["Identical"]];
-  same = AllTrue[{"Section", "Projection", "SectionCondition"}, da[#] === db[#] &] &&
+  same = AllTrue[{"Section", "Projection", "ProjectionPeriods", "SectionCondition"}, da[#] === db[#] &] &&
     Lookup[da["ReconstructionOptions"], "LiftDomain", Automatic] === Lookup[db["ReconstructionOptions"], "LiftDomain", Automatic];
   If[! same, Return["Incompatible"]];
   dif = Append[da["VectorField"] - db["VectorField"], da["Hamiltonian"] - db["Hamiltonian"]];
@@ -172,7 +221,7 @@ requireCompatible[sys_, other_] := Switch[systemRelation[sys, other],
 (* ---- display ---- *)
 PoincareSystem /: MakeBoxes[sys : PoincareSystem[_Integer, d_Association], form : (StandardForm | TraditionalForm)] /; systemQ[sys] :=
   summaryBox[PoincareSystem, sys, None,
-   {{"Variables", Row[d["Variables"], ", "]}, {"Energy", d["Energy"]}, {"Section", Row[{d["Variables"][[d["Section"]["Index"]]], " = 0"}]}, {"Projection", Row[{"(", Row[coordinateLabels[sys, d["Projection"]], ", "], ")"}]}},
+   {{"Variables", Row[d["Variables"], ", "]}, {"Energy", d["Energy"]}, {"Section", StringReplace[d["Labels"][[3]], "==" -> "="]}, {"Projection", Row[{"(", Row[Most[d["Labels"]], ", "], ")"}]}},
    {{"Canonical pairs", If[ListQ[d["CanonicalPairs"]], Row[Map[Row[{"(", Row[d["Variables"][[#]], ", "], ")"}] &, d["CanonicalPairs"]], " "], "none"]}, {"Identifier", StringTake[d["ID"], 12]}}, form];
 
 End[];
