@@ -3,18 +3,19 @@
      wolfram -script BuildReference.wl                 all pages
      wolfram -script BuildReference.wl PoincareOrbit   some pages
    Lines of the text files:
-     # name      usage: template | text      note: text      key2: name | meaning      opt: name | default | meaning
-     section: title     sub: title     t: text     i: input     ---  new group     see: names     key: words
-   $...$ in a text is an expression in template style. *)
+     # name      usage: template | text      note: text      key2: name | meaning      row: text | text      opt: name | default | meaning
+     section: title     sub: title     t: text     i: input     ---  new group     see: names     cite: keys of references.wl     key: words
+   $...$ in a text is an expression in template style, where sub[a,b], dot[x], root[x], frac[a,b] and abs[x] are a subscript, a
+   derivative with respect to the time, a square root, a fraction and an absolute value. {@key} is a reference with its link. *)
 $here = DirectoryName[$InputFileName]; $root = ParentDirectory[$here, 2];
 $paclet = "EChanLopez/PoincareSectionTools"; $context = "EChanLopez`PoincareSectionTools`";
 Get[FileNameJoin[{$root, "PacletSource", "Kernel", "PoincareSectionTools.wl"}]];
 $symbols = Select[Names[$context <> "*"], StringFreeQ[#, "`"] || StringStartsQ[#, $context] &] // Map[Last[StringSplit[#, "`"]] &];
 $panels = FileNameJoin[{$root, "build", "panels"}];
-macros = Get[FileNameJoin[{$here, "macros.wl"}]];
+macros = Get[FileNameJoin[{$here, "macros.wl"}]]; references = Get[FileNameJoin[{$here, "references.wl"}]];
 
 (* ---- reading ---- *)
-prefixes = "# " | "usage: " | "note: " | "key2: " | "opt: " | "section: " | "sub: " | "t: " | "i: " | "see: " | "key: " | "---";
+prefixes = "# " | "usage: " | "note: " | "key2: " | "row: " | "opt: " | "section: " | "sub: " | "t: " | "i: " | "see: " | "cite: " | "key: " | "---";
 expand[s_] := StringRiffle[Map[Lookup[macros, #, #] &, StringSplit[s, "\n"]], "\n"];
 items[s_] := Module[{out = {}}, Scan[Function[l, If[StringStartsQ[l, prefixes], AppendTo[out, l], If[StringTrim[l] =!= "", out[[-1]] = out[[-1]] <> "\n" <> l]]], StringSplit[expand[s], "\n"]];
    Map[If[StringStartsQ[#, "---"], {"---", ""}, With[{k = First[StringCases[#, StartOfString ~~ Shortest[p__] ~~ " " :> p]]}, {k, StringDrop[#, StringLength[k] + 1]}]] &, out]];
@@ -27,21 +28,27 @@ fields[s_] := StringTrim[StringSplit[s, " | "]];
 (* ---- boxes ---- *)
 cid[] := CellID -> RandomInteger[{10^6, 10^9 - 1}];
 (* powers of numbers in the texts are written as superscripts *)
-powers[b_] := b //. RowBox[{x___, RowBox[{a_String, "^", e_}], y___}] :> RowBox[{x, SuperscriptBox[a, e], y}] /. RowBox[{a_String, "^", e_}] :> SuperscriptBox[a, e];
+powers[b_] := b //. RowBox[{a_, "^", e_}] :> SuperscriptBox[a, e];
+(* the notation of the texts *)
+notation[b_] := b //. {RowBox[{"sub", "[", RowBox[{a_, ",", c_}], "]"}] :> SubscriptBox[a, c], RowBox[{"dot", "[", a_, "]"}] :> OverscriptBox[a, "."], RowBox[{"root", "[", a_, "]"}] :> SqrtBox[a],
+    RowBox[{"frac", "[", RowBox[{a_, ",", c_}], "]"}] :> FractionBox[a, c], RowBox[{"abs", "[", a_, "]"}] :> RowBox[{"\[LeftBracketingBar]", a, "\[RightBracketingBar]"}]};
+signs = <|"<=" -> "\[LessEqual]", ">=" -> "\[GreaterEqual]", "!=" -> "\[NotEqual]"|>;
 parse[code_] := With[{b = MathLink`CallFrontEnd[FrontEnd`UndocumentedTestFEParserPacket[code, True]]}, b[[1, 1]] //. RowBox[{x_String}] :> x];
 link[s_] := ButtonBox[s, BaseStyle -> "Link", ButtonData -> "paclet:" <> If[MemberQ[$symbols, s], $paclet <> "/", ""] <> "ref/" <> s];
 italic[s_] := StyleBox[s, "TI"];
-subscripts = <|"tmax" -> {"t", "max"}, "umin" -> {"u", "min"}, "umax" -> {"u", "max"}, "vmin" -> {"v", "min"}, "vmax" -> {"v", "max"}, "u1" -> {"u", "1"}, "v1" -> {"v", "1"}, "e1" -> {"e", "1"}, "ui" -> {"u", "i"}, "vi" -> {"v", "i"},
+subscripts = <|"px" -> {"p", "x"}, "py" -> {"p", "y"}, "pz" -> {"p", "z"}, "tmax" -> {"t", "max"}, "umin" -> {"u", "min"}, "umax" -> {"u", "max"}, "vmin" -> {"v", "min"}, "vmax" -> {"v", "max"}, "u1" -> {"u", "1"}, "v1" -> {"v", "1"}, "e1" -> {"e", "1"}, "ui" -> {"u", "i"}, "vi" -> {"v", "i"},
    "ei" -> {"e", "i"}, "ind1" -> {"ind", "1"}, "indi" -> {"ind", "i"}, "res1" -> {"res", "1"}, "resi" -> {"res", "i"}|>;
 greek = <|"omega" -> "\[Omega]"|>;
 indexed[s_] := StringCases[s, StartOfString ~~ a : (LetterCharacter ..) ~~ n : (DigitCharacter ..) ~~ EndOfString :> SubscriptBox[italic[a], StyleBox[n, "TR"]]];
-token[s_] := Which[KeyExistsQ[subscripts, s], With[{p = subscripts[s]}, SubscriptBox[italic[p[[1]]], If[p[[2]] === "i" , italic["i"], StyleBox[p[[2]], "TR"]]]], KeyExistsQ[greek, s], italic[greek[s]], indexed[s] =!= {}, First[indexed[s]],
+token[s_] := Which[KeyExistsQ[signs, s], signs[s], StringMatchQ[s, LetterCharacter], italic[s], KeyExistsQ[subscripts, s], With[{p = subscripts[s]}, SubscriptBox[italic[p[[1]]], If[StringLength[p[[2]]] === 1 && LetterQ[p[[2]]], italic[p[[2]]], StyleBox[p[[2]], "TR"]]]], KeyExistsQ[greek, s], italic[greek[s]], indexed[s] =!= {}, First[indexed[s]],
    MemberQ[$symbols, s], link[s], StringMatchQ[s, LetterCharacter ~~ WordCharacter ...] && NameQ["System`" <> s] && UpperCaseQ[StringTake[s, 1]], link[s], StringMatchQ[s, LetterCharacter ~~ WordCharacter ...], italic[s], s === "...", "\[Ellipsis]", True, s];
 template[code_] := Replace[parse[code] /. {s_String :> token[s]} /. (ButtonData -> x_) :> (ButtonData -> x), x_ :> x];
-templateBoxes[code_] := Module[{f}, f[RowBox[l_List]] := RowBox[Map[f, l]]; f[SuperscriptBox[a_, b_]] := SuperscriptBox[f[a], f[b]]; f[s_String] := token[s]; f[x_] := x; f[powers[parse[code]]]];
+templateBoxes[code_] := Module[{f}, f[RowBox[l_List]] := RowBox[Map[f, l]]; f[(h : SuperscriptBox | SubscriptBox | FractionBox)[a_, b_]] := h[f[a], f[b]]; f[OverscriptBox[a_, b_]] := OverscriptBox[f[a], b]; f[SqrtBox[a_]] := SqrtBox[f[a]]; f[s_String] := token[s]; f[x_] := x; f[notation[powers[parse[code]]]] //. SuperscriptBox[SubscriptBox[a_, b_], c_] :> SubsuperscriptBox[a, b, c]];
 inline[code_] := Cell[BoxData[templateBoxes[code]], "InlineFormula"];
 (* quoted names are code too *)
-text[s_] := With[{l = DeleteCases[StringSplit[s, {"$" ~~ Shortest[c__] ~~ "$" :> inline[c], "\"" ~~ c : (LetterCharacter ~~ WordCharacter ...) ~~ "\"" :> Cell[BoxData["\"\<" <> c <> "\>\""], "InlineFormula"]}], ""]}, If[MatchQ[l, {_String}], First[l], TextData[l]]];
+web[s_, u_] := ButtonBox[s, BaseStyle -> "Hyperlink", ButtonData -> {URL[u], None}];
+citation[k_] := If[KeyExistsQ[references, k], web[references[k][[1]], references[k][[3]]], AppendTo[$bad, {"reference", k}]; k];
+text[s_] := With[{l = DeleteCases[StringSplit[s, {"$" ~~ Shortest[c__] ~~ "$" :> inline[c], "{@" ~~ k : (WordCharacter ..) ~~ "}" :> citation[k], "\"" ~~ c : (LetterCharacter ~~ WordCharacter ...) ~~ "\"" :> Cell[BoxData["\"\<" <> c <> "\>\""], "InlineFormula"]}], ""]}, If[MatchQ[l, {_String}], First[l], TextData[l]]];
 
 (* ---- evaluation ---- *)
 messageCell[name_, tag_, txt_] := Cell[BoxData[TemplateBox[{name, tag, "\"" <> StringReplace[txt, {"\\" -> "\\\\", "\"" -> "\\\""}] <> "\"", 2, 1, 1, RandomInteger[10^18], "Local"}, "MessageTemplate"]], "Message", "MSG", cid[]];
@@ -80,18 +87,20 @@ more[id_, hint_] := Cell[BoxData[TemplateBox[{id, Cell[BoxData[FrameBox[Cell[hin
 open[cells_] := Cell[CellGroupData[cells, Open]]; closed[cells_] := Cell[CellGroupData[cells, Closed]];
 $sections = {"Scope", "Generalizations & Extensions", "Options", "Applications", "Properties & Relations", "Possible Issues", "Interactive Examples", "Neat Examples"};
 seeLink[s_] := Cell[BoxData[link[s]], "InlineSeeAlsoFunction", TaggingRules -> {"PageType" -> "Function"}];
-web[s_, u_] := Cell[TextData[ButtonBox[s, BaseStyle -> "Hyperlink", ButtonData -> {URL[u], None}]], "RelatedLinks", cid[]];
-related[name_] := Join[{web["E. Chan-L\[OAcute]pez, Reconstruction through a coisotropic reduction, arXiv:2609.16715", "https://arxiv.org/abs/2609.16715"]},
-   If[name === "ClickPoincarePlot2D", {web["ClickPoincarePlot2D in the Wolfram Function Repository (2025)", "https://resources.wolframcloud.com/FunctionRepository/resources/ClickPoincarePlot2D/"]}, {}]];
+(* the reference, with its DOI as a link *)
+address[u_] := StringReplace[u, "https://doi.org/" -> "DOI: "];
+fullReference[k_, style_] := With[{r = references[k]}, If[style === "RelatedLinks", Cell[TextData[web[r[[2]] <> If[StringContainsQ[r[[3]], "doi.org"], ". " <> address[r[[3]]], ""], r[[3]]]], style, cid[]], Cell[TextData[{r[[2]] <> ". ", web[address[r[[3]]], r[[3]]]}], style, cid[]]]];
+related[name_] := Map[fullReference[#, "RelatedLinks"] &, cited[name]];
+cited[name_] := If[KeyExistsQ[pages, name], StringTrim[StringSplit[First[Cases[pages[name], {"cite:", c_} :> c], "chan2026"], ","]], {"chan2026", "wfr2025"}];
 optionName[s_] := If[StringStartsQ[s, "\""], Cell[BoxData["\"\<" <> StringTrim[s, "\""] <> "\>\""], "TableText", LineBreakWithin -> False], link[s]];
 cellText[s_] := Cell[text[s], "TableText"];
 page[name_] := Module[{l = pages[name], head, ex, secs, usage, notes, opts, keys},
-  head = TakeWhile[l, First[#] =!= "section:" &]; ex = Select[Drop[l, Length[head]], ! MemberQ[{"see:", "key:"}, First[#]] &];
+  head = TakeWhile[l, First[#] =!= "section:" &]; ex = Select[Drop[l, Length[head]], ! MemberQ[{"see:", "cite:", "key:"}, First[#]] &];
   secs = Association[Map[#[[1, 2]] -> Rest[#] &, Split[ex, #2[[1]] =!= "section:" &]]];
   usage = Riffle[Map[With[{f = fields[#]}, {Cell["   ", "ModInfo"], Cell[BoxData[templateBoxes[StringTrim[f[[1]], "$"]]], "InlineFormula"], " \[LineSeparator]", Replace[text[f[[2]]], {TextData[x_] :> Sequence @@ x}]}] &, Cases[head, {"usage:", u_} :> u]], "\n"] // Flatten[#, 1] &;
   opts = Map[fields, Cases[head, {"opt:", o_} :> o]];
-  notes = Join @@ Map[If[#[[1, 1]] === "key2:", {Cell[BoxData[GridBox[Map[With[{f = fields[#[[2]]]}, {Cell["      ", "ModInfo"], Cell[BoxData["\"\<" <> StringTrim[f[[1]], "\""] <> "\>\""], "TableText"], cellText[f[[2]]]}] &, #]]], "2ColumnTableMod", cid[]]}, Map[Cell[text[#[[2]]], "Notes", cid[]] &, #]] &,
-     SplitBy[Select[head, MemberQ[{"note:", "key2:"}, First[#]] &], First]];
+  notes = Join @@ Map[If[#[[1, 1]] === "key2:", {Cell[BoxData[GridBox[Map[With[{f = fields[#[[2]]]}, {Cell["      ", "ModInfo"], Cell[BoxData["\"\<" <> StringTrim[f[[1]], "\""] <> "\>\""], "TableText"], cellText[f[[2]]]}] &, #]]], "2ColumnTableMod", cid[]]}, If[#[[1, 1]] === "row:", {Cell[BoxData[GridBox[Map[With[{f = fields[#[[2]]]}, {Cell["      ", "ModInfo"], cellText[f[[1]]], cellText[f[[2]]]}] &, #]]], "2ColumnTableMod", cid[]]}, Map[Cell[text[#[[2]]], "Notes", cid[]] &, #]]] &,
+     SplitBy[Select[head, MemberQ[{"note:", "key2:", "row:"}, First[#]] &], First]];
   If[opts =!= {}, notes = Join[notes, {Cell["The following options can be given:", "Notes", cid[]], Cell[BoxData[GridBox[Map[{Cell["      ", "ModInfo"], optionName[#[[1]]], templateBoxes[#[[2]]], cellText[#[[3]]]} &, opts]]], "3ColumnTableMod", cid[]]}]];
   Notebook[{
     open[Join[{Cell[name, "ObjectName", cid[]], Cell[TextData[usage], "Usage", cid[]]}, notes]],

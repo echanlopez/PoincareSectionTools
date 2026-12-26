@@ -4,69 +4,79 @@ author: E. Chan-López
 p: Load the paclet:
 i: Needs["EChanLopez`PoincareSectionTools`"]
 h: The Hénon-Heiles System
-p: The system of Hénon and Heiles (1964) models the motion of a star in the plane of symmetry of a galaxy. Its orbits are bounded near the origin up to the energy $1/6$. Define it at the energy $1/8$, with the section $x==0$:
+p: {@henonheiles1964} asked if the motion of a star in a galaxy with an axis of symmetry has a further integral besides the energy and the angular momentum. After the reduction by the symmetry, the star moves in a plane, and they chose the potential $V=frac[x^2+y^2,2]+x^2 y-frac[y^3,3]$ as a simple model.
+p: The potential has a minimum at the origin and three saddle points of energy $1/6$. Below that energy an orbit near the origin is bounded. Define the system at the energy $1/8$, with the section $x=0$:
 i: hh = PoincareSystem[{x'[t] == px[t], px'[t] == -x[t] - 2 x[t] y[t],
     y'[t] == py[t], py'[t] == -y[t] - x[t]^2 + y[t]^2},
    (px[t]^2 + py[t]^2 + x[t]^2 + y[t]^2)/2 + x[t]^2 y[t] - y[t]^3/3,
    1/8, t, x[t], {y[t], py[t]}];
-p: Open the panel. Each click adds an orbit:
+p: The energy relation over a point is $frac[px^2,2]=E-frac[y^2+py^2,2]+frac[y^3,3]$, so the admissible region is where the right side is not negative. Open the panel. Each click inside the dashed curve adds an orbit:
 i: ClickPoincarePlot2D[hh, 600, "Autosave" -> False,
  "InitialPoints" -> Join[Table[{y0, 0.}, {y0, -0.4, 0.6, 0.1}], Table[{0., v}, {v, -0.4, 0.4, 0.1}]]]
+p: With a further integral all the crossings would lie on curves. Some orbits do so: they cover invariant tori, and their curves surround elliptic periodic orbits. Others are scattered over an area, which is numerical evidence that no further integral exists.
 p: The same section without the panel, with its main periodic orbits:
 i: orbits = PoincareOrbits[hh, Join[Table[{y0, 0.}, {y0, -0.4, 0.6, 0.05}], Table[{0., v}, {v, -0.4, 0.4, 0.1}]], 1000];
 main = Map[First[PoincarePeriodicOrbits[hh, {#, 1}]["Orbits"]] &, {{0.3, 0.}, {0., 0.25}, {0., -0.25}, {-0.15, 0.}}];
 PoincareSectionPlot[orbits, main, ImageSize -> 440]
-p: Distinguish a regular and a chaotic orbit with the chaos indicators:
+p: The chaos indicators measure how fast two close states separate, exponentially for a chaotic orbit and linearly for a regular one ({@benettin1980}, {@skokos2007}). Classify an orbit of each kind:
 i: Map[PoincareChaosIndicators[PoincareOrbit[hh, #, 1500]]["Classification"] &, {{0.1, 0.}, {-0.25, 0.}}]
 h: The Swing-Spring
-p: The swing-spring is an elastic pendulum with a resonance 1:2 between its swinging and its springing modes. Its distance to the point of suspension appears with a square root, and the relation for the missing momentum is still quadratic:
+p: The swing-spring is a mass that hangs from a spring and moves in a vertical plane ({@lowenstein2012}, {@vanderweele1996}). The mass and the gravity are $1$, the stiffness is $4$ and the natural length is $3/4$. The point of suspension is at $z=1$, and the weight stretches the spring to the length $1$, so the equilibrium is at the origin, with energy $0$.
+p: Near the equilibrium the swinging mode has the frequency $1$, that of a pendulum of unit length, and the springing mode has the frequency $root[4]=2$. The spring oscillates twice in each swing, and this resonance $1:2$ transfers energy from one mode to the other. The section $x=0$ is the passage through the vertical line of the suspension:
 i: r = Sqrt[x[t]^2 + (z[t] - 1)^2];
 swing = PoincareSystem[{x'[t] == px[t], px'[t] == x[t] (-4 + 3/r),
     z'[t] == pz[t], pz'[t] == 3 - 3/r + (-4 + 3/r) z[t]},
    (px[t]^2 + pz[t]^2)/2 + z[t] + 2 (3/4 - r)^2 - 1/8, 0.84, t, x[t], {z[t], pz[t]}];
 i: ClickPoincarePlot2D[swing, 600, "Autosave" -> False,
  "InitialPoints" -> Join[Table[{z0, 0.}, {z0, -0.5, 0.6, 0.1}], Table[{0.2, v}, {v, -1., 1., 0.25}]]]
-p: The admissible region and its discriminant:
+p: Over this section the potential energy is $2 z^2$ below the point of suspension, so the region is the ellipse $frac[pz^2,2]+2 z^2<=E$. Draw it with its discriminant:
 i: PoincareDiscriminantPlot[swing]
 h: The Double Square Pendulum
-p: The double square pendulum of Rafat, Wheatland and Bedding (2009) is made of two square plates joined at their corners. With unit sides and masses and $g==1$, its Hamiltonian in the angles $\[Theta]1$ and $\[Theta]2$ and their momenta is:
+p: The double square pendulum of {@rafat2009} is made of two square plates. The upper one turns about an axle at one of its corners, and the lower one hangs from an axle at an adjacent corner. The mass is distributed over the plates, so their moments of inertia appear in the kinetic energy, and the pendulum has no symmetry between left and right.
+p: The angles $\[Theta]1$ and $\[Theta]2$ give the directions of the diagonals from each axle to the center of its plate, measured from the vertical line. With unit sides, masses and gravity, the Hamiltonian in these angles and their momenta is:
 i: coupling = (Cos[\[Theta]1[t] - \[Theta]2[t]] + Sin[\[Theta]1[t] - \[Theta]2[t]])/2;
 potential = -(2 Cos[\[Theta]1[t]] + Cos[\[Theta]2[t]] + Sin[\[Theta]1[t]])/Sqrt[2];
 square = (2/3 p1[t]^2 - 2 coupling p1[t] p2[t] + 5/3 p2[t]^2)/(2 (10/9 - coupling^2)) + potential;
 squareEquations = {\[Theta]1'[t] == D[square, p1[t]], \[Theta]2'[t] == D[square, p2[t]],
    p1'[t] == -D[square, \[Theta]1[t]], p2'[t] == -D[square, \[Theta]2[t]]};
-p: The energy is measured above the stable equilibrium, in units of $1/12$:
+p: The stable equilibrium is at $\[Theta]1=ArcTan[1/2]$ and $\[Theta]2=0$: the weight of the lower plate turns the upper one to a side. The energy is measured above it, in units of $1/12$ as in the original paper:
 i: level[e_] := N[(potential /. {\[Theta]1[t] -> ArcTan[1/2], \[Theta]2[t] -> 0}) + e/12];
 level[8]
-p: Take the section $\[Theta]2==0$ with $p2>0$, in the plane of the first angle and its velocity in degrees. Both roots for the missing momentum give opposite signs of $p2$, so the condition selects one state over each point:
+p: Take the section $\[Theta]2=0$ with $p2>0$, in the plane of the first angle and its velocity in degrees. Both roots for the missing momentum give opposite signs of $p2$, so the condition selects one state over each point:
 i: doubleSquare = PoincareSystem[squareEquations, square, level[8], t, \[Theta]2[t],
    {\[Theta]1[t]/Degree, \[Theta]1'[t]/Degree}, "SectionCondition" -> p2[t] > 0,
    "ProjectionRange" -> {{-35, 90}, {-75, 75}}];
 i: ClickPoincarePlot2D[doubleSquare, 1400, "Autosave" -> False, AxesLabel -> {"\[Theta]1 (deg)", "\[Theta]1' (deg)"},
  "InitialPoints" -> Join[Table[{ArcTan[1/2]/Degree, w0}, {w0, -66, 66, 12}], Table[{a0, 0}, {a0, -25, 80, 10}]]]
-p: The regular islands lie in a chaotic region. Compare an orbit of each kind:
+p: At this energy most tori have been destroyed. The regular islands that remain lie in a chaotic region. Compare an orbit of each kind:
 i: Map[PoincareChaosIndicators[PoincareOrbit[doubleSquare, #, 1400]]["Classification"] &, {{0., 5.}, {60., 0.}}]
 h: The Flail Triple Pendulum
-p: The flail triple pendulum of Przybylska and Szumiński (2013) is a pendulum that carries two other pendula at its end, without gravity. Its Lagrangian in the relative angles does not depend on one of them. Take the masses 1, 3 and 2 and the lengths 1, 2 and 3:
+p: The flail triple pendulum of {@przybylska2013} is a pendulum that carries two other pendula at its end. Without gravity, all the energy is kinetic, and the motion does not change if the whole flail is turned about its fixed point. The Lagrangian in the relative angles $\[Gamma]1$ and $\[Gamma]2$ does therefore not depend on the third angle. Take the masses $1$, $3$ and $2$ and the lengths $1$, $2$ and $3$:
 i: {m1, m2, m3} = {1, 3, 2}; {l1, l2, l3} = {1, 2, 3};
 rates = {d3, d1 + d3, d1 + d2 + d3};
 lagrangian = (l1^2 (m1 + m2 + m3) rates[[1]]^2 + l2^2 m2 rates[[2]]^2 + l3^2 m3 rates[[3]]^2)/2 +
    l1 l2 m2 Cos[\[Gamma]1[t]] rates[[1]] rates[[2]] + l1 l3 m3 Cos[\[Gamma]1[t] + \[Gamma]2[t]] rates[[1]] rates[[3]];
-p: The momentum of the cyclic angle is conserved. Give it the value 1 to obtain a system with two degrees of freedom:
+p: The momentum of the cyclic angle is the total angular momentum, which is conserved. Give it the value $1$ to obtain a system with two degrees of freedom. The rotation acts on it as an effective potential:
 i: mass = D[lagrangian, {{d1, d2, d3}, 2}];
 flail = Simplify[{\[Pi]1[t], \[Pi]2[t], 1} . Inverse[mass] . {\[Pi]1[t], \[Pi]2[t], 1}/2];
 flailEquations = {\[Gamma]1'[t] == D[flail, \[Pi]1[t]], \[Gamma]2'[t] == D[flail, \[Pi]2[t]],
    \[Pi]1'[t] == -D[flail, \[Gamma]1[t]], \[Pi]2'[t] == -D[flail, \[Gamma]2[t]]};
-p: The angle $\[Gamma]1$ can turn over, so the section is the zero level of its sine, with a positive cosine and a positive velocity. The motion is slow, and long steps are allowed:
+p: The angle $\[Gamma]1$ between the first two arms can make complete turns, so the section is the zero level of its sine, with a positive cosine and a positive velocity. The motion is slow, and long steps are allowed:
 i: flailSystem = PoincareSystem[flailEquations, flail, 0.011, t, Sin[\[Gamma]1[t]], {\[Gamma]2[t], \[Pi]2[t]},
    "SectionCondition" -> Cos[\[Gamma]1[t]] > 0 && \[Gamma]1'[t] > 0, "ProjectionPeriods" -> {2 Pi, None},
    "ProjectionRange" -> {{-0.6 Pi, 0.6 Pi}, {0.15, 0.65}}];
 i: ClickPoincarePlot2D[flailSystem, 24000, MaxStepSize -> Infinity, "Autosave" -> False,
  "InitialPoints" -> Join[Table[{0., q0}, {q0, 0.19, 0.61, 0.03}], Table[{a0, 0.43}, {a0, -0.5 Pi, 0.5 Pi, 0.1 Pi}]]]
-p: The large island surrounds a stable relative equilibrium of the reduced system. Its center is a periodic orbit of the return map:
+p: The center of the large island is an elliptic periodic orbit ({@greene1979}, {@arnold1989}), in which the arms repeat their relative motion while the flail turns. Find it:
 i: KeyTake[First[PoincarePeriodicOrbits[flailSystem, {{0., 0.44}, 1}, MaxStepSize -> Infinity]["Orbits"]], {"Points", "Time", "Trace", "Classification"}]
 h: References
-r: E. Chan-López, Reconstruction through a coisotropic reduction: the missing momentum on a Poincaré section as a branched covering, arXiv:2609.16715 (2026).
-r: M. Hénon and C. Heiles, The applicability of the third integral of motion: some numerical experiments, Astronomical Journal 69 (1964) 73-79.
-r: M. Z. Rafat, M. S. Wheatland and T. R. Bedding, Dynamics of a double pendulum with distributed mass, American Journal of Physics 77 (2009) 216-223.
-r: M. Przybylska and W. Szumiński, Non-integrability of flail triple pendulum, Chaos, Solitons and Fractals 53 (2013) 60-74.
+r: arnold1989
+r: benettin1980
+r: chan2026
+r: greene1979
+r: henonheiles1964
+r: lowenstein2012
+r: przybylska2013
+r: rafat2009
+r: skokos2007
+r: vanderweele1996

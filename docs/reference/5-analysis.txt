@@ -1,6 +1,7 @@
 # PoincareRecurrenceStatistics
 usage: $PoincareRecurrenceStatistics[orbit]$ | gives the recurrence rate and the return times of $orbit$.
 note: The recurrence rate is the fraction of the pairs of iterates of the return map that are closer than a radius.
+note: The returns of an orbit to the neighbourhood of a previous state were used by {@eckmann1987} to describe a dynamical system with a picture. Consecutive iterates can be close only because little time has passed, and the option "TheilerWindow" excludes them, as proposed by {@theiler1986}.
 note: The function uses the crossings stored in $orbit$, so nothing is integrated.
 opt: "ProjectionRange" | Automatic | range that gives the scale of the radius
 opt: "RecurrenceRadius" | 0.02 | radius divided by the longer side of the range
@@ -38,12 +39,14 @@ t: The recurrence plot of an orbit:
 i: p = PoincareReturnMap[PoincareOrbit[hh, {0.1, 0.02}, 1000]]["Points"];
 ArrayPlot[UnitStep[0.06 - DistanceMatrix[N[p]]], ImageSize -> 300]
 see: PoincareRotationNumber, PoincareFillFraction, PoincarePeriodicOrbitCandidates
+cite: eckmann1987, theiler1986
 key: recurrence, return time, recurrence plot
 
 # PoincareRotationNumber
 usage: $PoincareRotationNumber[orbit]$ | gives the mean rotation of the return map around the centroid of $orbit$.
 usage: $PoincareRotationNumber[orbit,{u,v}]$ | uses the centre ${u,v}$.
 note: The result is the mean increment of the angle in each return, divided by $2 Pi$.
+note: A torus has two frequencies, and the rotation number of its curve in the section is their quotient, up to an integer. Curves with a rational number break into chains of islands under a perturbation, and those with a number far from the rationals resist, which is the content of the theorem of Kolmogorov, Arnold and Moser ({@arnold1989}).
 note: It is a rotation number if the angle always moves in the same direction. The key "Monotone" tells it, and the reliability is "Undetermined" if it does not.
 section: Basic Examples
 @HH
@@ -73,13 +76,14 @@ t: The angle of each iterate against the previous one, for an invariant curve:
 i: p = PoincareReturnMap[PoincareOrbit[hh, {0.1, 0.02}, 2000]]["Points"]; c = PoincareRotationNumber[PoincareOrbit[hh, {0.1, 0.02}, 2000]]["Center"];
 ListPlot[Partition[Map[ArcTan @@ (# - c) &, p], 2, 1], AspectRatio -> 1]
 see: PoincareReturnMap, PoincarePeriodicOrbitStability, PoincareOrbitRevalidation
+cite: arnold1989, greene1979
 key: rotation number, invariant curve, winding number
 
 # PoincareBoxCountingDimension
 usage: $PoincareBoxCountingDimension[orbit]$ | estimates the box-counting dimension of the section of $orbit$.
 note: The estimate is the slope of the logarithm of the number of occupied boxes against the logarithm of the inverse of their size.
-note: An invariant curve has dimension 1, and a region has dimension 2. With few crossings the estimate for a chaotic orbit is lower.
-note: The estimate needs many crossings. The reliability is "Undetermined" with less than 4096.
+note: An invariant curve has dimension $1$, and a region has dimension $2$. With few crossings the estimate for a chaotic orbit is lower.
+note: The estimate needs many crossings. The reliability is "Undetermined" with less than $4096$.
 opt: "BoxScales" | Automatic | integers $k$ of the box sizes, which are the longer side of the range divided by $2^k$
 opt: "ProjectionRange" | Automatic | range covered by the boxes
 section: Basic Examples
@@ -115,11 +119,13 @@ t: The boxes occupied by a chaotic orbit:
 i: orbit = PoincareOrbit[hh, {-0.25, 0.}, 3000]; h = 0.04;
 Graphics[{EdgeForm[White], FaceForm[LightBlue], Map[Rectangle[h #, h # + h] &, DeleteDuplicates[Floor[orbit["Section"]/h]]], AbsolutePointSize[1.5], Point[orbit["Section"]]}, Frame -> True]
 see: PoincareFillFraction, PoincareRecurrenceStatistics, PoincareChaosIndicators
+cite: theiler1986, henonheiles1964
 key: box counting, fractal dimension
 
 # PoincareFillFraction
 usage: $PoincareFillFraction[orbit]$ | gives the fraction of the admissible region that $orbit$ visits.
 note: The plane is divided in square boxes. The fraction is the number of boxes visited divided by the number of boxes of the admissible region.
+note: The fraction measures how much of the section an orbit explores. {@henonheiles1964} used a similar number, the part of the area covered by curves, to describe the transition from order to chaos as the energy grows.
 note: Both numbers use the same boxes, so the result does not depend on the shape of the range.
 opt: "BoxScale" | Automatic | integer $k$ of the box size, which is the longer side of the range divided by $2^k$
 opt: "ProjectionRange" | Automatic | range covered by the boxes
@@ -157,11 +163,13 @@ t: The fraction filled by each orbit of a phase portrait:
 i: orbits = PoincareOrbits[hh, Table[{y0, 0.}, {y0, -0.4, 0.6, 0.05}], 1000];
 Graphics[{AbsolutePointSize[1.5], Map[{ColorData["Rainbow"][PoincareFillFraction[#, "BoxScale" -> 4]["FillFraction"]], Point[#["Section"]]} &, orbits]}, Frame -> True, AspectRatio -> 1]
 see: PoincareBoxCountingDimension, PoincareAdmissibleRegion, PoincareChaosIndicators
+cite: henonheiles1964
 key: fill fraction, admissible region, chaotic region
 
 # PoincareOrbitRevalidation
 usage: $PoincareOrbitRevalidation[orbit]$ | integrates $orbit$ again with stricter settings and compares the results.
 note: The verdict compares the rotation numbers of both orbits. It is "Stable" if their difference is below a tolerance, "ToleranceSensitive" if it is not, and "Inconclusive" if they cannot be compared.
+note: An error $\[Epsilon]$ in a chaotic orbit grows as $\[Epsilon] Exp[\[Lambda] t]$, where $\[Lambda]$ is the maximal exponent. With sixteen digits, two integrations separate completely after a time of about $frac[37,\[Lambda]]$, whatever the method. The section of the orbit is still meaningful, but not the position of each point.
 note: The result also counts how many returns stay close, and gives both energy errors.
 note: A chaotic orbit amplifies the errors, so its crossings separate even if the integration is good.
 opt: "RevalidationDigits" | 4 | digits added to the goals
@@ -203,4 +211,5 @@ t: Draw both versions of a chaotic orbit. The points differ, but the region is t
 i: orbit = PoincareOrbit[hh, {-0.25, 0.}, 1500];
 ListPlot[{orbit["Section"], PoincareOrbitRevalidation[orbit]["Orbit"]["Section"]}, AspectRatio -> 1, PlotLegends -> {"orbit", "revalidation"}, Frame -> True, Axes -> False]
 see: PoincareOrbit, PoincareRotationNumber, PoincareMonodromyValidation
+cite: henon1982, benettin1980
 key: validation, integration error, symplectic integrator

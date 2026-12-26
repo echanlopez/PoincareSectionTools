@@ -2,6 +2,7 @@
 usage: $PoincareAdmissibleRegion[sys]$ | finds the points of the projection plane that lift to the energy surface.
 usage: $PoincareAdmissibleRegion[sys,{u,v}]$ | decides whether the point ${u,v}$ lifts.
 note: The admissible region is the projection of the section. Orbits can only start inside it, and all their crossings stay there.
+note: In a mechanical system the region is where the kinetic energy that is left for the missing momentum is not negative. For $H=frac[sub[p,1]^2+sub[p,2]^2,2]+V$ it is $frac[sub[p,2]^2,2]+V<=E$, and its boundary is made of the states that have $sub[p,1]=0$, which do not cross the section but touch it.
 note: For the whole region the result gives the number of components, their boxes and the plot range, estimated on a grid.
 note: For one point the result is found from the roots of the energy relation, and its reliability tells how it was decided.
 opt: "GridPoints" | Automatic | number of grid points in each direction
@@ -47,11 +48,13 @@ i: s[e_] := PoincareSystem[{x'[t] == px[t], px'[t] == -x[t] - 2 x[t] y[t],
   (px[t]^2 + py[t]^2 + x[t]^2 + y[t]^2)/2 + x[t]^2 y[t] - y[t]^3/3, e, t, x[t], {y[t], py[t]}];
 Graphics[{FaceForm[], Table[{EdgeForm[ColorData["Rainbow"][6 e]], Map[Rectangle @@ Transpose[#] &, PoincareAdmissibleRegion[s[e]]["ComponentBoxes"]]}, {e, 0.02, 0.16, 0.02}]}, Frame -> True]
 see: PoincareDiscriminant, PoincareInitialState, PoincareFillFraction
+cite: chan2026, dullin1995
 key: admissible region, Hill region, energy surface
 
 # PoincareDiscriminant
 usage: $PoincareDiscriminant[sys]$ | finds and classifies the points of the projection plane where two lifts coincide.
 note: Over a point of the discriminant, the energy relation has a double root. The discriminant contains the boundary of the admissible region, where two lifts meet and disappear.
+note: The curve is the solution of $H(b,w)=E$ and $frac[\[PartialD]H,\[PartialD]w]=0$ without $w$. Its regular points are folds: near them the two lifts are separated by a distance proportional to the square root of the distance to the curve ({@chan2026}).
 note: For a polynomial relation the curve is computed by elimination. For a strictly convex one that is not polynomial, it is the zero level of the minimum over the fibre.
 note: The key "Components" of the result is a list with the factor, the kind and the classified samples of each curve. The role of a sample is "AdmissibilityBoundary" or "InteriorDiscriminant".
 opt: "ProjectionRange" | Automatic | range of the plane
@@ -96,11 +99,13 @@ i: hhp = PoincareSystem[{x'[t] == px[t], px'[t] == -x[t] - 2 x[t] y[t],
    1/8, t, x[t], {px[t], py[t]}];
 PoincareDiscriminantPlot[PoincareDiscriminant[hhp, "ProjectionRange" -> {{-1, 1}, {-1, 1}}]]
 see: PoincareDiscriminantPlot, PoincareAdmissibleRegion, PoincareReconstructionDiagnostics
+cite: chan2026, dullin1995
 key: discriminant, fold, elimination, branched covering
 
 # PoincareReconstructionDiagnostics
 usage: $PoincareReconstructionDiagnostics[sys,{u,v}]$ | describes the reconstruction of the point ${u,v}$: roots, transversality, chart, fibre energy, fold and induced form.
 note: An orbit or a list of orbits can be given instead of the system and the point.
+note: Two different things can fail at a point. The flow can be tangent to the section, $\[Del]g \[CenterDot] X=0$, which is a property of the dynamics, or the plane can fail to be a chart of the section, $frac[\[PartialD]H,\[PartialD]w]=0$, which depends on the variables chosen to draw it. They coincide only if the missing variable is the momentum conjugate to the section variable ({@chan2026}).
 note: The result is an association with a group for each aspect:
 key2: "Reconstruction" | the result of the reconstruction, with all the lifts
 key2: "Transversality" | margin of the flow with respect to the section
@@ -142,13 +147,15 @@ t: The margin of the chart over the plane, which vanishes at the boundary:
 i: ListDensityPlot[Join @@ Table[With[{c = PoincareReconstructionDiagnostics[hh, {u, v}]["Chart"]},
     If[AssociationQ[c], {u, v, c["Margin"]}, Nothing]], {u, -0.44, 0.66, 0.05}, {v, -0.5, 0.5, 0.05}], ColorFunction -> "SunsetColors", FrameLabel -> {"y", "py"}, PlotLegends -> Automatic]
 see: PoincareInitialState, PoincareDiscriminant, PoincareInducedSymplecticForm
+cite: chan2026, dullin1995
 key: diagnostics, transversality, chart, reconstruction
 
 # PoincareInducedSymplecticForm
 usage: $PoincareInducedSymplecticForm[sys,{u,v}]$ | gives the symplectic form induced on the section in the coordinates $u$ and $v$.
-note: The return map preserves this form. If its density is 1, the map preserves the area of the plane.
+note: The return map preserves this form. If its density is $1$, the map preserves the area of the plane.
+note: The form is $\[CapitalOmega]=L^T J L=\[Rho] \[DifferentialD]u \[Wedge] \[DifferentialD]v$, where $J$ is the standard symplectic matrix and $L$ is the derivative of the lift. The return map $P$ satisfies $\[Rho](P(z)) det(DP(z))=\[Rho](z)$. If $u$ and $v$ are a coordinate and its conjugate momentum, then $\[Rho]=1$ and equal areas of the picture are equal amounts of phase space ({@arnold1989}).
 note: A state of four numbers can be given instead of the point.
-note: The key "Form" of the result is an antisymmetric matrix, and "Density" is its element of row 1 and column 2.
+note: The key "Form" of the result is an antisymmetric matrix, and "Density" is its element of row $1$ and column $2$.
 opt: "InitialBranch" | Automatic | lift of the point
 section: Basic Examples
 @HH
@@ -186,4 +193,5 @@ i: mass = PoincareSystem[{x'[t] == px[t], px'[t] == -x[t],
    px[t]^2/2 + py[t]^2/(2 (1 + y[t]^2)) + (x[t]^2 + y[t]^2)/2, 1, t, x[t], {y[t], y'[t]}];
 ListLinePlot[Table[{y0, PoincareInducedSymplecticForm[mass, {y0, 0.1}]["Density"]}, {y0, -1.2, 1.2, 0.1}], AxesLabel -> {"y", "density"}]
 see: PoincareMonodromyMatrix, PoincareReconstructionDiagnostics, PoincarePeriodicOrbitStability
+cite: chan2026, arnold1989
 key: symplectic form, area preservation, induced form

@@ -1,32 +1,32 @@
 title: Exploring a Poincaré Section
 p: This note follows one system from its equations to its periodic orbits and its chaotic region. Each step uses the result of the previous one, so no orbit is integrated twice.
 h: Define the system
-p: The Hénon-Heiles system is a particle in a plane with a cubic potential. The section is $x==0$, and the coordinates of the section are $y$ and $py$:
+p: {@henonheiles1964} studied a particle of unit mass in the potential $V=frac[x^2+y^2,2]+x^2 y-frac[y^3,3]$, a model of the motion of a star in a galaxy with an axis of symmetry. Near the origin it is a pair of equal oscillators, and the cubic terms couple them. The potential has three saddle points of energy $1/6$, and below it the orbits near the origin are bounded. The section is $x=0$, and its coordinates are $y$ and $py$:
 i: hh = PoincareSystem[{x'[t] == px[t], px'[t] == -x[t] - 2 x[t] y[t],
     y'[t] == py[t], py'[t] == -y[t] - x[t]^2 + y[t]^2},
    (px[t]^2 + py[t]^2 + x[t]^2 + y[t]^2)/2 + x[t]^2 y[t] - y[t]^3/3,
    1/8, t, x[t], {y[t], py[t]}];
 h: Recover the missing momentum
-p: A point of the plane does not determine a state, because $px$ is missing. The energy gives two values of it, and the one that crosses the section forward is taken by default:
+p: A point of the plane does not determine a state, because $px$ is missing. With $x=0$ the energy relation is $frac[px^2,2]=E-frac[y^2+py^2,2]+frac[y^3,3]$, which gives two opposite values. They are the two senses in which the particle can cross the line $x=0$, and the forward one is taken by default:
 i: Lookup[PoincareInitialState[hh, {0.1, 0.05}], {"Roots", "RootReliability", "State"}]
-p: Both values coincide on the discriminant, which here is the boundary of the admissible region:
+p: Both values coincide where $px=0$. This curve is the discriminant, and here it is the boundary of the admissible region: outside it, the potential energy and the kinetic energy of the motion along $y$ already exceed $E$. The geometry of this step is studied in {@chan2026}. Draw the region:
 i: PoincareDiscriminantPlot[hh]
 h: Draw a phase portrait
 p: Integrate a family of orbits and draw their sections:
 i: orbits = PoincareOrbits[hh, Join[Table[{y0, 0.}, {y0, -0.4, 0.6, 0.05}], Table[{0., v}, {v, -0.4, 0.4, 0.1}]], 800];
 PoincareSectionPlot[orbits, ImageSize -> 420]
-p: The closed curves belong to regular orbits and the scattered points to a chaotic one. The panel of $ClickPoincarePlot2D$ makes the same portrait with the mouse.
+p: The closed curves are quasiperiodic orbits, each of which covers a torus of the energy surface. The torus is a barrier in dimension $3$, so an orbit cannot cross it. The scattered points belong to chaotic orbits, which move in the space that the tori leave free. The panel of $ClickPoincarePlot2D$ makes the same portrait with the mouse.
 h: Find periodic orbits
-p: The centers of the islands are periodic orbits. Refine three of them and a hyperbolic one from approximate points:
+p: The centers of the islands are elliptic periodic orbits, and between the islands there are hyperbolic ones, from which the chaotic region grows. Refine three elliptic orbits and a hyperbolic one from approximate points:
 i: found = Map[First[PoincarePeriodicOrbits[hh, {#, 1}]["Orbits"]] &, {{0.3, 0.}, {0., 0.25}, {0., -0.25}, {-0.15, 0.}}];
 Dataset[Map[KeyTake[{"Time", "Trace", "Classification"}], found]]
 i: PoincareSectionPlot[orbits, found, ImageSize -> 420]
 h: Follow a periodic orbit in the energy
-p: The trace of the monodromy matrix decides the linear stability. Follow it as the energy grows:
+p: The monodromy matrix takes a small displacement from the periodic orbit to the displacement after one period. Its determinant is $1$, so its trace $T$ decides the linear stability. Follow it as the energy grows:
 i: PoincareEnergyContinuationPlot[PoincareEnergyContinuation[found[[2]], Range[0.126, 0.165, 0.001]]]
-p: The orbit is elliptic while the trace is between $-2$ and $2$. It loses its stability in an interval of energies and recovers it.
+p: The orbit is elliptic while $abs[T]<2$. It loses its stability in an interval of energies and recovers it. At the ends of the interval other periodic orbits meet this one, according to the classification of {@meyer1970}.
 h: Measure the chaos
-p: Choose an orbit of each kind and compare their indicators:
+p: In a chaotic orbit two close states separate exponentially, at a rate given by the maximal Lyapunov exponent. In a regular one they separate linearly. Choose an orbit of each kind and compare their indicators, computed as in {@benettin1980}, {@cincotta2003}, {@skokos2001} and {@skokos2007}:
 i: {regular, chaotic} = PoincareOrbits[hh, {{0.1, 0.}, {-0.25, 0.}}, 1500];
 Map[PoincareChaosIndicators[#]["Classification"] &, {regular, chaotic}]
 i: PoincareChaosPlot[PoincareChaosIndicators[chaotic]]
@@ -39,3 +39,11 @@ p: A project keeps the system and the orbits, and opening it does not integrate 
 i: file = FileNameJoin[{$TemporaryDirectory, "tutorial.pst.wxf"}];
 PoincareProjectSave[PoincareProject[hh, orbits, "Name" -> "Tutorial"], file];
 Length[PoincareProjectOpen[file]["Orbits"]]
+h: References
+r: benettin1980
+r: chan2026
+r: cincotta2003
+r: henonheiles1964
+r: meyer1970
+r: skokos2001
+r: skokos2007

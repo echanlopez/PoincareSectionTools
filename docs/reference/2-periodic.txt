@@ -46,12 +46,15 @@ i: orbit = PoincareOrbit[hh, {-0.25, 0.}, 3000];
 c = PoincarePeriodicOrbitCandidates[orbit, "MaxPeriod" -> 12]["Candidates"];
 Show[PoincareSectionPlot[orbit], Graphics[{Red, AbsolutePointSize[7], Point[Map[#["Point"] &, c]]}]]
 see: PoincarePeriodicOrbits, PoincareRecurrenceStatistics, PoincareReturnMap
+cite: chan2026, greene1979
 key: close returns, periodic orbit, recurrence
 
 # PoincarePeriodicOrbits
 usage: $PoincarePeriodicOrbits[orbit]$ | refines the close returns of $orbit$ to periodic orbits.
 usage: $PoincarePeriodicOrbits[sys,{{u,v},k}]$ | looks for a periodic orbit of period $k$ near the point ${u,v}$.
 note: The fixed point of the iterate $k$ of the return map is found by Newton's method, with the Jacobian matrix computed from the variational equations.
+note: Periodic orbits organize the section. Around an elliptic one there are invariant curves and islands, and the chaotic regions grow from the hyperbolic ones and their invariant manifolds. {@greene1979} relates the breaking of an invariant curve to the stability of the periodic orbits near it.
+note: The equation solved is $P^k(z)=z$, with the correction $\[Delta]z=-(M-1)^-1 (P^k(z)-z)$, where $M$ is the matrix of $PoincareMonodromyMatrix$.
 note: Periodic orbits found from several candidates are given once, with their minimal period.
 note: The result is an association. The key "Orbits" is a list of associations with the keys:
 key2: "Period" | number of returns
@@ -66,7 +69,7 @@ opt: "MaxPeriod" | 4 | largest period of the candidates
 opt: "MaxNewtonIterations" | 30 | maximum number of steps
 opt: "NewtonTolerance" | 10^-10 | tolerance of the fixed point
 opt: "PeriodTolerance" | 10^-6 | tolerance to recognize the minimal period
-opt: "ParabolicTolerance" | 10^-6 | distance of the trace to 2 or -2 below which the orbit is parabolic
+opt: "ParabolicTolerance" | 10^-6 | distance of the trace to $2$ or $-2$ below which the orbit is parabolic
 opt: "SymplecticTolerance" | 10^-6 | largest symplectic defect accepted
 opt: "TransversalityTolerance" | 10^-6 | smallest relative rate of the section function
 opt: "VariationalPrecisionGoal" | 12 | goals of the variational equations
@@ -103,7 +106,7 @@ i: p = First[PoincarePeriodicOrbits[hh, {{0.3, 0.}, 1}]["Orbits"]];
 Norm[PoincareReturnMap[PoincareOrbit[hh, First[p["Points"]], 10]]["Points"][[2]] - First[p["Points"]]] < 10^-9
 ---
 @HH
-t: The product of the multipliers is 1, since the return map preserves areas:
+t: The product of the multipliers is $1$, since the return map preserves areas:
 i: Chop[Times @@ First[PoincarePeriodicOrbits[hh, {{-0.15, 0.}, 1}]["Orbits"]]["Multipliers"] - 1, 10^-7]
 section: Possible Issues
 @HH
@@ -116,12 +119,15 @@ i: orbits = PoincareOrbits[hh, Join[Table[{y0, 0.}, {y0, -0.4, 0.6, 0.05}], {{0.
 ps = Join @@ Map[PoincarePeriodicOrbits[hh, {#, 1}]["Orbits"] &, {{0.3, 0.}, {-0.15, 0.}, {0., 0.25}, {0., -0.25}}];
 PoincareSectionPlot[orbits, ps, ImageSize -> 450]
 see: PoincarePeriodicOrbitCandidates, PoincareMonodromyMatrix, PoincarePeriodicOrbitStability, PoincareEnergyContinuation
+cite: chan2026, greene1979, meyer1970, arnold1989
 key: periodic orbit, Newton method, fixed point
 
 # PoincareMonodromyMatrix
 usage: $PoincareMonodromyMatrix[sys,{u,v},k]$ | computes the Jacobian matrix of the iterate $k$ of the return map at the point ${u,v}$.
 usage: $PoincareMonodromyMatrix[porbit]$ | gives the monodromy matrix of the periodic orbit $porbit$.
 note: The variational equations are integrated along the orbit, and their solution is projected onto the section and the energy surface.
+note: Let $\[CapitalPhi]$ be the solution of the variational equations $dot[\[CapitalPhi]]=A \[CapitalPhi]$, where $A$ is the Jacobian matrix of the Hamiltonian vector field $X$ along the orbit. The matrix is $M=\[Pi] (1-frac[X \[Del]g^T,\[Del]g \[CenterDot] X]) \[CapitalPhi](T) L$, where $L$ is the derivative of the lift, the parenthesis moves each displacement along the flow until it is on the section $g=0$, and $\[Pi]$ is the projection on the plane.
+note: The denominator $\[Del]g \[CenterDot] X$ is the rate at which the orbit crosses the section. Near a tangency it vanishes and the matrix does not exist.
 note: The key "Matrix" of the result is the matrix, "Image" is the image of the point and "InducedForm" is the form that the matrix preserves for a periodic orbit.
 note: The point does not have to be periodic. The matrix takes a small displacement at the point to the displacement after $k$ returns.
 opt: "InitialBranch" | Automatic | lift of the point
@@ -153,7 +159,7 @@ i: m = PoincareMonodromyMatrix[hh, {0.1, 0.05}, 1]["Matrix"];
 ParametricPlot[{{Cos[s], Sin[s]}, m . {Cos[s], Sin[s]}}, {s, 0, 2 Pi}, AspectRatio -> Automatic, PlotRange -> All]
 section: Properties & Relations
 @HH
-t: The return map preserves areas in the coordinates $y$ and $py$, so the determinant is 1:
+t: The return map preserves areas in the coordinates $y$ and $py$, so the determinant is $1$:
 i: Det[PoincareMonodromyMatrix[hh, {0.1, 0.05}, 1]["Matrix"]]
 ---
 @HH
@@ -172,15 +178,18 @@ t: The logarithm of the norm of the matrix after three returns shows the regular
 i: ListDensityPlot[Join @@ Table[With[{m = PoincareMonodromyMatrix[hh, {u, v}, 3, "VariationalPrecisionGoal" -> 6]["Matrix"]},
     If[MatrixQ[m], {u, v, Log[Norm[m]]}, Nothing]], {u, -0.42, 0.66, 0.04}, {v, -0.48, 0.48, 0.04}], ColorFunction -> "SunsetColors", FrameLabel -> {"y", "py"}]
 see: PoincarePeriodicOrbitStability, PoincareMonodromyValidation, PoincareInducedSymplecticForm, PoincarePeriodicOrbits
+cite: chan2026, arnold1989, greene1979
 key: monodromy matrix, Jacobian matrix, variational equations
 
 # PoincarePeriodicOrbitStability
 usage: $PoincarePeriodicOrbitStability[porbit]$ | classifies the linear stability of the periodic orbit $porbit$.
 usage: $PoincarePeriodicOrbitStability[m,omega]$ | classifies the matrix $m$ that preserves the form $omega$.
-note: For a matrix with determinant 1 the class depends on the trace $T$: elliptic if $Abs[T]<2$, hyperbolic if $T>2$, inverse hyperbolic if $T<-2$, parabolic if $T==2$ and inverse parabolic if $T==-2$.
+note: For a matrix with determinant $1$ the class depends on the trace $T$: elliptic if $abs[T]<2$, hyperbolic if $T>2$, inverse hyperbolic if $T<-2$, parabolic if $T=2$ and inverse parabolic if $T=-2$.
+note: The multipliers are the roots of $\[Mu]^2-T \[Mu]+1=0$. If $abs[T]<2$ they are $Exp[\[PlusMinus]I \[Alpha]]$ and the nearby points turn by an angle $\[Alpha]$ in each return. If $abs[T]>2$ they are real, and the nearby points move away along the direction of the larger one.
+note: The residue of {@greene1979} is $R=frac[2-T,4]$, and the orbit is elliptic for $0<R<1$.
 note: The result also gives the multipliers, the rotation number of an elliptic orbit and the residue $(2-T)/4$ of Greene.
 note: The matrix is first tested against the form. If it does not preserve the form, no class is given.
-opt: "ParabolicTolerance" | 10^-6 | distance of the trace to 2 or -2 below which the class is parabolic
+opt: "ParabolicTolerance" | 10^-6 | distance of the trace to $2$ or $-2$ below which the class is parabolic
 opt: "SymplecticTolerance" | 10^-6 | largest symplectic defect accepted
 section: Basic Examples
 @HH
@@ -192,7 +201,7 @@ t: Classify a matrix that preserves the standard form:
 i: PoincarePeriodicOrbitStability[{{2., 1.}, {1., 1.}}, {{0, 1}, {-1, 0}}]["Classification"]
 section: Options
 sub: "ParabolicTolerance"
-t: A trace close to 2 is parabolic or not depending on the tolerance:
+t: A trace close to $2$ is parabolic or not depending on the tolerance:
 i: m = {{1.0001, 1.}, {0., 1/1.0001}};
 Map[PoincarePeriodicOrbitStability[m, {{0, 1}, {-1, 0}}, "ParabolicTolerance" -> #]["Classification"] &, {10^-6, 10^-10}]
 section: Applications
@@ -213,6 +222,7 @@ t: The classes of the matrices with a given trace:
 i: classes = GroupBy[Range[-4., 4., 0.25], PoincarePeriodicOrbitStability[{{#, -1.}, {1., 0.}}, {{0, 1}, {-1, 0}}]["Classification"] &];
 NumberLinePlot[Values[classes], PlotLegends -> Placed[Keys[classes], Below], ImageSize -> 420]
 see: PoincarePeriodicOrbits, PoincareMonodromyMatrix, PoincareEnergyContinuation
+cite: chan2026, greene1979, meyer1970, arnold1989
 key: linear stability, elliptic, hyperbolic, parabolic
 
 # PoincareMonodromyValidation
@@ -253,17 +263,19 @@ i: p = First[PoincarePeriodicOrbits[hh, {{-0.15, 0.}, 1}]["Orbits"]];
 ListLogPlot[Map[{#["Parameter"], #["MatrixError"]} &, Most[PoincareMonodromyValidation[p]["Levels"]]],
  AxesLabel -> {"goal", "error"}, Joined -> True, Mesh -> All]
 see: PoincareMonodromyMatrix, PoincarePeriodicOrbits, PoincareOrbitRevalidation
+cite: chan2026, greene1979
 key: validation, monodromy matrix, finite differences
 
 # PoincareEnergyContinuation
 usage: $PoincareEnergyContinuation[porbit]$ | follows the periodic orbit $porbit$ in the energy.
 usage: $PoincareEnergyContinuation[porbit,{e1,...}]$ | uses the energies $ei$.
 note: The orbit found at each energy is the starting point for the next one.
-note: The energies where the trace of the monodromy matrix takes the values 2, -2, -1 and 0 are found. At 2 and -2 the linear stability changes, and at -1 and 0 the multipliers are cubic and quartic roots of unity. Other families of periodic orbits can start there.
+note: The energy is the natural parameter of a family of periodic orbits. {@meyer1970} classified the generic bifurcations of such families: at the trace $2$ two orbits meet and disappear, at $-2$ an orbit of double period starts or ends, and at $-1$ and $0$, the resonances $1:3$ and $1:4$, orbits of period $3$ and $4$ meet the main one.
+note: The energies where the trace of the monodromy matrix takes the values $2$, $-2$, $-1$ and $0$ are found. At $2$ and $-2$ the linear stability changes, and at $-1$ and $0$ the multipliers are cubic and quartic roots of unity. Other families of periodic orbits can start there.
 note: The result has the keys "Energies", "Traces", "Points", "Times", "Classifications" and "Orbits", with one element for each energy, and "CriticalPoints", with the special energies.
 opt: "MaxNewtonIterations" | 30 | maximum number of steps at each energy
 opt: "NewtonTolerance" | 10^-10 | tolerance of the fixed point
-opt: "ParabolicTolerance" | 10^-6 | distance of the trace to 2 or -2 below which the orbit is parabolic
+opt: "ParabolicTolerance" | 10^-6 | distance of the trace to $2$ or $-2$ below which the orbit is parabolic
 opt: "SymplecticTolerance" | 10^-6 | largest symplectic defect accepted
 opt: "TransversalityTolerance" | 10^-6 | smallest relative rate of the section function
 opt: "VariationalPrecisionGoal" | 12 | goals of the variational equations
@@ -305,4 +317,5 @@ t: The trace of this family oscillates as the energy approaches the escape energ
 i: p = First[PoincarePeriodicOrbits[hh, {{0., 0.25}, 1}]["Orbits"]];
 PoincareEnergyContinuationPlot[PoincareEnergyContinuation[p, Range[0.126, 0.1665, 0.0005]], ImageSize -> 480]
 see: PoincareEnergyContinuationPlot, PoincarePeriodicOrbits, PoincarePeriodicOrbitStability
+cite: chan2026, meyer1970, greene1979
 key: continuation, bifurcation, family of periodic orbits

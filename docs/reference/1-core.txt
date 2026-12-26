@@ -1,6 +1,7 @@
 # PoincareSystem
 usage: $PoincareSystem[odes,h,energy,t,cross,{u,v}]$ | represents the Hamiltonian system $odes$ with Hamiltonian $h$ at the given $energy$, with the section $cross==0$ and the projection variables $u$ and $v$.
-note: A Poincaré section of a system with two degrees of freedom is the set of states with $h==energy$ and $cross==0$. It has dimension two, so a state is described by two coordinates $u$ and $v$, and the missing coordinate is recovered from the energy.
+note: A Poincaré section of a system with two degrees of freedom is the set of states with $h=energy$ and $cross=0$. It has dimension two, so a state is described by two coordinates $u$ and $v$, and the missing coordinate is recovered from the energy.
+note: A system with two degrees of freedom has a phase space of dimension $4$, and its orbits are curves on the energy surface $H=E$, of dimension $3$. The section replaces each orbit by the points where it crosses a surface, so an orbit in dimension $4$ becomes a set of points in a plane. A periodic orbit gives a few points, a quasiperiodic one a closed curve, and a chaotic one a set of points scattered over an area ({@henonheiles1964}, {@arnold1989}).
 note: The equations must have the form $x'[t]==f$, one for each of the four variables, and must conserve $h$. This is checked symbolically or numerically when the system is created.
 note: The section can be a variable such as $x[t]$, an equation such as $r[t]==1$, or a function of one variable such as $Sin[q[t]]$.
 note: The projection variables can be phase variables, their derivatives or expressions of them.
@@ -19,7 +20,7 @@ i: hh /@ {"Variables", "Energy", "Labels"}
 t: Draw the section of several orbits:
 i: PoincareSectionPlot[PoincareOrbits[hh, Table[{y0, 0.}, {y0, -0.4, 0.6, 0.1}], 300]]
 section: Scope
-t: The section can be an equation. This is the harmonic oscillator with the section $x==1/2$:
+t: The section can be an equation. This is the harmonic oscillator with the section $x=1/2$:
 i: osc = PoincareSystem[{x'[t] == px[t], px'[t] == -x[t],
    y'[t] == py[t], py'[t] == -2 y[t]},
   (px[t]^2 + py[t]^2 + x[t]^2 + 2 y[t]^2)/2, 1, t, x[t] == 1/2, {y[t], py[t]}]
@@ -50,7 +51,7 @@ i: pendulum = PoincareSystem[{a'[t] == p[t], p'[t] == -Sin[a[t]] - q[t] Sin[a[t]
    2, t, q[t], {a[t], p[t]}, "ProjectionPeriods" -> {2 Pi, None}];
 PoincareSectionPlot[PoincareOrbits[pendulum, {{0., 1.}, {0., 2.2}, {1., 0.5}}, 300], AspectRatio -> 1/2]
 section: Applications
-t: Define the elastic pendulum, or swing-spring, and draw a section:
+t: The swing-spring is a mass that hangs from a spring in a vertical plane ({@lowenstein2012}). With these values the springing mode has twice the frequency of the swinging one, and both exchange energy. Define it and draw a section:
 @SSCODE
 i: PoincareSectionPlot[PoincareOrbits[swing, {{0.1, 0.2}, {0.4, 0.1}, {0.05, 0.9}, {-0.3, 0.}}, 400]]
 section: Properties & Relations
@@ -67,7 +68,7 @@ i: PoincareSystem[{x'[t] == px[t], px'[t] == -x[t] - px[t]/10,
   y'[t] == py[t], py'[t] == -y[t]},
  (px[t]^2 + py[t]^2 + x[t]^2 + y[t]^2)/2, 1, t, x[t], {y[t], py[t]}]
 section: Neat Examples
-t: The Toda lattice is integrable, and all its orbits lie on curves:
+t: The Toda lattice with three particles on a ring has two degrees of freedom once the motion of the center of mass is removed. {@henon1974} found that it has a further integral, so it is integrable and all its orbits lie on curves, at every energy:
 i: toda = PoincareSystem[{x'[t] == px[t], y'[t] == py[t],
     px'[t] == -(2 Sqrt[3] Exp[2 y[t] + 2 Sqrt[3] x[t]] - 2 Sqrt[3] Exp[2 y[t] - 2 Sqrt[3] x[t]])/24,
     py'[t] == -(2 Exp[2 y[t] + 2 Sqrt[3] x[t]] + 2 Exp[2 y[t] - 2 Sqrt[3] x[t]] - 4 Exp[-4 y[t]])/24},
@@ -75,11 +76,14 @@ i: toda = PoincareSystem[{x'[t] == px[t], y'[t] == py[t],
    1, t, x[t], {y[t], py[t]}];
 PoincareSectionPlot[PoincareOrbits[toda, Join[Table[{y0, 0.}, {y0, -0.5, 1.2, 0.17}], {{0., 0.8}, {0., -0.8}}], 400]]
 see: PoincareOrbit, PoincareInitialState, PoincareAdmissibleRegion, ClickPoincarePlot2D
+cite: chan2026, henonheiles1964, arnold1989, lowenstein2012, henon1974
 key: Hamiltonian system, Poincaré section, surface of section
 
 # PoincareInitialState
 usage: $PoincareInitialState[sys,{u,v}]$ | reconstructs the states of the section of $sys$ that project onto the point ${u,v}$.
 note: The missing coordinate is a root of the energy relation over the point. Each real root is a lift of the point.
+note: Let $b$ be the point of the plane and $w$ the missing variable. The lifts are the roots of the function $sub[h,b](w)=H(b,w)-E$. For a mechanical system with $H=frac[sub[p,1]^2+sub[p,2]^2,2]+V$ and the section $sub[q,1]=0$ they are $sub[p,1]=\[PlusMinus]root[2 (E-V)-sub[p,2]^2]$: the two senses in which the particle can cross the section with the same energy.
+note: The number of roots changes only over the discriminant, so the section is a branched covering of the plane. This is the subject of {@chan2026}.
 note: The lift that crosses the section forward, with a positive rate of the section function, is taken by default.
 note: The result is an association. Its most used keys are:
 key2: "Status" | "Lifted", "OutsideEnergyRegion", "NoRootWithCondition", "TangentCrossing", "AmbiguousLift" or "Undetermined"
@@ -102,7 +106,7 @@ section: Scope
 t: Describe the two lifts of a point:
 i: Dataset[Map[KeyTake[{"Value", "Branch", "Residual", "ChartMargin"}], PoincareInitialState[hh, {0.1, 0.05}]["Candidates"]]]
 ---
-t: Use a Hamiltonian that is not polynomial in the missing momentum:
+t: Use a Hamiltonian that is not polynomial in the missing momentum, an oscillator with relativistic kinetic energy:
 i: rel = PoincareSystem[{x'[t] == px[t]/Sqrt[1 + px[t]^2 + py[t]^2], px'[t] == -x[t],
     y'[t] == py[t]/Sqrt[1 + px[t]^2 + py[t]^2], py'[t] == -2 y[t]},
    Sqrt[1 + px[t]^2 + py[t]^2] + x[t]^2/2 + y[t]^2, 2, t, x[t], {y[t], py[t]}];
@@ -137,12 +141,14 @@ i: ListPointPlot3D[Join @@ Table[With[{r = PoincareInitialState[hh, {u, v}]["Roo
     Map[{u, v, #} &, r]], {u, -0.44, 0.66, 0.05}, {v, -0.5, 0.5, 0.05}] // Flatten[#, 1] &,
  AxesLabel -> {"y", "py", "px"}, ColorFunction -> "Rainbow", BoxRatios -> 1]
 see: PoincareReconstructionDiagnostics, PoincareAdmissibleRegion, PoincareOrbit
+cite: chan2026, dullin1995, arnold1989
 key: missing momentum, state reconstruction, energy surface
 
 # PoincareOrbit
 usage: $PoincareOrbit[sys,{u,v},tmax]$ | integrates the orbit of $sys$ that starts at the point ${u,v}$ of the section up to time $tmax$.
 note: The state over the point is reconstructed as in $PoincareInitialState$, and the result is a $PoincareOrbitData$ object with the crossings of the section.
-note: By default, the equations are integrated with an explicit Runge-Kutta method of order 8 with the accuracy and precision goals equal to 12. The crossings are located by the event locator of $NDSolve$.
+note: The crossing has to be located with the accuracy of the integration, and not interpolated between steps. {@henon1982} does it by taking the section variable as the independent one in the last step; the event locator solves the same problem with a root search on the step.
+note: By default, the equations are integrated with an explicit Runge-Kutta method of order $8$ with the accuracy and precision goals equal to $12$. The crossings are located by the event locator of $NDSolve$.
 note: The object keeps the states at the crossings, not the solution between them.
 opt: AccuracyGoal | 12 | digits of absolute accuracy
 opt: "CrossingDirection" | "All" | crossings to show: "All", "Positive" or "Negative"
@@ -204,11 +210,13 @@ section: Neat Examples
 t: A chain of islands around a periodic orbit:
 i: PoincareSectionPlot[Table[PoincareOrbit[hh, {0., v}, 1500], {v, 0.2, 0.32, 0.03}], AspectRatio -> 1]
 see: PoincareOrbits, ExtendPoincareOrbit, PoincareOrbitData, PoincareSectionPlot
+cite: chan2026, henon1982, henonheiles1964
 key: orbit, crossings, Poincaré section, event location
 
 # PoincareOrbits
 usage: $PoincareOrbits[sys,{{u1,v1},...},tmax]$ | integrates the orbits of $sys$ that start at the points ${ui,vi}$ up to time $tmax$.
 note: The result is a list with an orbit or a failure for each point, in the same order.
+note: A phase portrait needs orbits of the same energy. All the points of the list belong to the same section, so their orbits share the energy of $sys$ and can be drawn together.
 note: The options are those of $PoincareOrbit$ and "Parallel".
 opt: "Parallel" | False | whether to distribute the orbits among parallel kernels
 section: Basic Examples
@@ -248,11 +256,13 @@ section: Neat Examples
 t: A phase portrait at the energy $1/8$:
 i: PoincareSectionPlot[PoincareOrbits[hh, Join[Table[{y0, 0.}, {y0, -0.42, 0.66, 0.045}], Table[{0., v}, {v, -0.45, 0.45, 0.075}]], 1000], ImageSize -> 450]
 see: PoincareOrbit, PoincareSectionPlot, ClickPoincarePlot2D
+cite: chan2026, henonheiles1964
 key: orbits, phase portrait, parallel computation
 
 # ExtendPoincareOrbit
 usage: $ExtendPoincareOrbit[orbit,dt]$ | continues the integration of $orbit$ for another $dt$ units of time.
 note: The integration starts at the final state of $orbit$, so the crossings already found are not computed again.
+note: A longer orbit shows more of its region. The curve of a quasiperiodic orbit is filled more densely, and a chaotic orbit that seemed confined can leave the neighbourhood of an island after a long time.
 note: The result is a new object with the same identifier and the next revision. The object given is not changed.
 note: A list of orbits can be given instead of one.
 note: By default, the settings of the last integration are used again.
@@ -299,11 +309,14 @@ t: Follow the number of returns as an orbit grows:
 i: ListStepPlot[Map[{#["FinalTime"], Length[#["ReturnMapPoints"]]} &,
   NestList[ExtendPoincareOrbit[#, 10] &, PoincareOrbit[hh, {0.1, 0.02}, 10], 12]], AxesLabel -> {"t", "returns"}]
 see: PoincareOrbit, PoincareOrbitData, PoincareOrbitRevalidation
+cite: chan2026, henonheiles1964
 key: orbit, continuation of the integration
 
 # PoincareReturnMap
 usage: $PoincareReturnMap[orbit]$ | gives the iterates of the return map stored in $orbit$.
 note: The return map takes a point of the section to the next crossing in the direction of the initial one.
+note: The return map $P$ turns the flow, with a continuous time, into a map of the section with a discrete one. Its fixed points are periodic orbits, its invariant curves are tori, and it preserves the area form of $PoincareInducedSymplecticForm$ ({@arnold1989}).
+note: The flow can be tangent to a section at some points, and there the return map is not smooth. {@dullin1995} study when this can be avoided.
 note: The first point is the initial one. No integration is made.
 note: The result is an association. Its most used keys are:
 key2: "Points" | iterates in the projection plane
@@ -343,6 +356,7 @@ section: Neat Examples
 t: Join the consecutive iterates of an orbit:
 i: Graphics[{Opacity[0.3], Line[PoincareReturnMap[PoincareOrbit[hh, {0.1, 0.02}, 600]]["Points"]]}, Frame -> True, AspectRatio -> 1]
 see: PoincareReturnMapPlot, PoincareOrbit, PoincareRotationNumber
+cite: chan2026, arnold1989, dullin1995
 key: return map, Poincaré map, iterates
 
 # PoincareOrbitData
@@ -389,4 +403,5 @@ i: orbit = PoincareOrbit[hh, {0.1, 0.02}, 600];
 Graphics3D[{AbsolutePointSize[3], Point[MapThread[Append, {orbit["Section"], orbit["SectionTimes"]/600}],
    VertexColors -> Map[ColorData["Rainbow"], orbit["SectionTimes"]/600]]}, BoxRatios -> 1, Axes -> True]
 see: PoincareOrbit, ExtendPoincareOrbit, PoincareOrbitReport
+cite: chan2026, henon1982
 key: orbit object, crossings

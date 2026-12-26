@@ -10,10 +10,10 @@
 NotebookFileLineBreakTest
 NotebookFileLineBreakTest
 NotebookDataPosition[       154,          7]
-NotebookDataLength[    138539,       2937]
-NotebookOptionsPosition[    126611,       2689]
-NotebookOutlinePosition[    127406,       2715]
-CellTagsIndexPosition[    127325,       2710]
+NotebookDataLength[    142093,       3034]
+NotebookOptionsPosition[    129921,       2782]
+NotebookOutlinePosition[    130716,       2808]
+CellTagsIndexPosition[    130635,       2803]
 WindowFrame->Normal*)
 
 (* Beginning of Notebook Content *)
@@ -21,10 +21,10 @@ Notebook[{
 
 Cell[CellGroupData[{
 Cell["PoincareGALI", "ObjectName",
- CellID->62012587,ExpressionUUID->"5e6a1b83-2388-b444-a33f-2079217d30eb"],
+ CellID->795955486,ExpressionUUID->"3ced58e0-8828-2442-87bf-dc00289c74c3"],
 
 Cell[TextData[{
- Cell["   ", "ModInfo",ExpressionUUID->"f91e10a5-cf37-f749-ae99-7b10e406ebb1"],
+ Cell["   ", "ModInfo",ExpressionUUID->"13ffcc05-7ee2-c44c-9a46-25af658f040d"],
  Cell[BoxData[
   RowBox[{
    ButtonBox["PoincareGALI",
@@ -33,73 +33,133 @@ Cell[TextData[{
    RowBox[{
     StyleBox["orbit", "TI"], ",", 
     StyleBox["k", "TI"]}], "]"}]], "InlineFormula",ExpressionUUID->
-  "6ea507d6-3e30-ae4f-9f2d-d6518aec37eb"],
+  "f3146c96-c901-6c48-9c97-959230461b75"],
  " \[LineSeparator]",
  "computes the generalized alignment index of order ",
  Cell[BoxData[
   StyleBox["k", "TI"]], "InlineFormula",ExpressionUUID->
-  "5ab2e6ae-db3f-3142-9b92-027f24b892de"],
+  "9d7a23f1-df90-0442-98c9-17dc48fac3a6"],
  " of ",
  Cell[BoxData[
   StyleBox["orbit", "TI"]], "InlineFormula",ExpressionUUID->
-  "0905e1b7-2423-cc4d-865d-9d486303a494"],
+  "110145d5-d337-1f41-9346-a6efd55bf25f"],
  "."
 }], "Usage",
- CellID->795955486,ExpressionUUID->"07bb295e-4893-8743-9360-1f59bc5ed674"],
+ CellID->21282668,ExpressionUUID->"2f7defbf-07b6-e046-9a4e-dbe809d8268c"],
 
 Cell[TextData[{
  "The index is the volume of the parallelepiped of ",
  Cell[BoxData[
   StyleBox["k", "TI"]], "InlineFormula",ExpressionUUID->
-  "e5bfdc3b-6e08-2f45-bd01-8b23fd9f6efe"],
+  "db70dc17-b734-4341-9734-0620de7082e9"],
  " normalized deviations, with ",
  Cell[BoxData[
   StyleBox["k", "TI"]], "InlineFormula",ExpressionUUID->
-  "dee19bb3-fe9c-d143-b624-c929c969e4a1"],
- " equal to 2, 3 or 4."
+  "537feec5-9b00-e34d-8988-fd48b3cdffdc"],
+ " equal to ",
+ Cell[BoxData[
+ "2"], "InlineFormula",ExpressionUUID->"9c211d5b-41f0-a94f-a026-ae9c1557aa90"],
+ ", ",
+ Cell[BoxData[
+ "3"], "InlineFormula",ExpressionUUID->"6919df4e-fd98-6244-a6e8-5ac407be3460"],
+ " or ",
+ Cell[BoxData[
+ "4"], "InlineFormula",ExpressionUUID->"5a498785-e8c3-de40-bffb-0fef0d9b6c39"],
+ "."
 }], "Notes",
- CellID->438580223,ExpressionUUID->"b321046d-b21b-da46-adad-bcb84ea3b4b1"],
+ CellID->438580223,ExpressionUUID->"d59468a1-cbb0-e54d-917e-c1c8a5e88a40"],
 
-Cell["\<\
-It tends exponentially to 0 for a chaotic orbit. For a regular one with two \
-degrees of freedom, the index of order 2 stays away from 0, and those of \
-orders 3 and 4 decrease as powers of the time.\
-\>", "Notes",
- CellID->274913363,ExpressionUUID->"32a33b09-f98e-c145-bdb0-1a958b469d32"],
+Cell[TextData[{
+ "The index was introduced by ",
+ ButtonBox["Skokos, Bountis and Antonopoulos (2007)",
+  BaseStyle->"Hyperlink",
+  ButtonData->{
+    URL["https://doi.org/10.1016/j.physd.2007.04.004"], None}],
+ ". It is computed as the product of the singular values of the matrix of the \
+",
+ Cell[BoxData[
+  StyleBox["k", "TI"]], "InlineFormula",ExpressionUUID->
+  "b5631f2f-e95c-d849-bdf3-923a62c8749c"],
+ " deviations. The deviations of a regular orbit fall on the tangent plane of \
+a torus of dimension ",
+ Cell[BoxData[
+ "2"], "InlineFormula",ExpressionUUID->"e051e2ac-8ea7-b24a-bece-4ba784cdf8ae"],
+ ", so a volume of order ",
+ Cell[BoxData[
+ "3"], "InlineFormula",ExpressionUUID->"95e119df-3f20-9c44-9e72-1ac41e68b76e"],
+ " or ",
+ Cell[BoxData[
+ "4"], "InlineFormula",ExpressionUUID->"687544c3-cc63-9f46-a829-fe6e0ef0e7fa"],
+ " has to vanish: the decay is as ",
+ Cell[BoxData[
+  SuperscriptBox[
+   StyleBox["t", "TI"], 
+   RowBox[{"-", "2"}]]], "InlineFormula",ExpressionUUID->
+  "74234453-5abd-0949-8783-c8c6ddac9537"],
+ " and ",
+ Cell[BoxData[
+  SuperscriptBox[
+   StyleBox["t", "TI"], 
+   RowBox[{"-", "4"}]]], "InlineFormula",ExpressionUUID->
+  "4731a6a8-fbe1-e847-8098-cf9c7a51623e"],
+ "."
+}], "Notes",
+ CellID->274913363,ExpressionUUID->"1a6e32d7-8ca0-d242-b9a0-010bd785b9b1"],
+
+Cell[TextData[{
+ "It tends exponentially to ",
+ Cell[BoxData[
+ "0"], "InlineFormula",ExpressionUUID->"d9b1ce87-d072-b441-bd97-6038860bc49c"],
+ " for a chaotic orbit. For a regular one with two degrees of freedom, the \
+index of order ",
+ Cell[BoxData[
+ "2"], "InlineFormula",ExpressionUUID->"690bb111-8727-6a40-b6e2-176d0a7732b4"],
+ " stays away from ",
+ Cell[BoxData[
+ "0"], "InlineFormula",ExpressionUUID->"73ab5950-fb45-4e4a-bf1e-9d27d0324173"],
+ ", and those of orders ",
+ Cell[BoxData[
+ "3"], "InlineFormula",ExpressionUUID->"7deeac21-9e7d-3741-a7d5-ae22a7422a79"],
+ " and ",
+ Cell[BoxData[
+ "4"], "InlineFormula",ExpressionUUID->"79c14a15-f2d3-9a45-97fe-c1cccbafd44c"],
+ " decrease as powers of the time."
+}], "Notes",
+ CellID->148036001,ExpressionUUID->"0fa83cbb-f9f9-1a4d-bb0b-9710d8287ab3"],
 
 Cell["The following options can be given:", "Notes",
- CellID->148036001,ExpressionUUID->"46c4021c-7445-8540-aaa1-f7eaa9036486"],
+ CellID->375251967,ExpressionUUID->"0b244dbf-9798-db4a-8ce3-77945212a5e2"],
 
 Cell[BoxData[GridBox[{
    {Cell["      ", "ModInfo",ExpressionUUID->
-     "a1a16380-c9aa-9b4f-8680-1cc3c9516e4f"], Cell[
+     "5ef21e9d-14c9-a048-9afa-9a8a285538b3"], Cell[
     BoxData["\"\<IndicatorPrecisionGoal\>\""], "TableText",
      LineBreakWithin->False,ExpressionUUID->
-     "f08a1129-c4eb-8548-bdea-2999281928dd"], "10", Cell[
+     "cdf9f47d-dcc7-514f-9ccb-8cdf35ea1779"], "10", Cell[
     "goals of the integration", "TableText",ExpressionUUID->
-     "3aa8a976-2307-d74e-a037-866e0f0f1696"]},
+     "590d7ad1-cca9-d647-b0f3-c5dfda3ca92c"]},
    {Cell["      ", "ModInfo",ExpressionUUID->
-     "3af15a41-8f8c-c143-8a4c-bbe4a3a44655"], Cell[
+     "976ca614-78ef-f443-a478-c7aebef3a29a"], Cell[
     BoxData["\"\<IndicatorTime\>\""], "TableText",
      LineBreakWithin->False,ExpressionUUID->
-     "b6163c85-c3bc-3d40-80fe-aad1eac50386"], 
+     "9e51d693-8dd9-6341-9109-d476c2b8f6b3"], 
     ButtonBox["Automatic",
      BaseStyle->"Link",
      ButtonData->"paclet:ref/Automatic"], Cell["\<\
 time of the integration; the final time of the orbit by default\
-\>", "TableText",ExpressionUUID->"efaeef79-dc43-fb41-bd22-6ec9a1113069"]},
+\>", "TableText",ExpressionUUID->"276698ff-89f1-3e4c-8c60-9621ff0f9c7c"]},
    {Cell["      ", "ModInfo",ExpressionUUID->
-     "0693f153-5875-1d4a-a956-d79e767ca980"], Cell[
+     "b7222913-f44a-a94e-b80a-77c58adf1d30"], Cell[
     BoxData["\"\<IntegrationMethod\>\""], "TableText",
      LineBreakWithin->False,ExpressionUUID->
-     "998307a9-4f3b-a646-8277-4e9b68f7f0e4"], 
+     "10509b43-f57d-da49-9989-7665240ddffb"], 
     ButtonBox["Automatic",
      BaseStyle->"Link",
      ButtonData->"paclet:ref/Automatic"], Cell[
     "method given to NDSolve", "TableText",ExpressionUUID->
-     "01417274-2ddc-394f-8c62-79470c4aeabb"]},
+     "ab7edc3e-ac8e-9844-a057-d6bd937f2e3a"]},
    {Cell["      ", "ModInfo",ExpressionUUID->
-     "b9db8011-82a9-5041-a37c-e170e3de2e52"], 
+     "d6f00414-2d39-7b4d-a96a-198480470509"], 
     ButtonBox["MaxStepSize",
      BaseStyle->"Link",
      ButtonData->"paclet:ref/MaxStepSize"], 
@@ -107,9 +167,9 @@ time of the integration; the final time of the orbit by default\
      BaseStyle->"Link",
      ButtonData->"paclet:ref/Automatic"], Cell[
     "maximum size of each step", "TableText",ExpressionUUID->
-     "c7183974-ae4d-164f-8b55-1aa4eeac6112"]},
+     "8c06783a-cb34-3147-9a44-7c175d14e3dd"]},
    {Cell["      ", "ModInfo",ExpressionUUID->
-     "770a449a-8ac5-9445-b384-4cc104fdafb0"], 
+     "9e0ead15-4cd8-d846-b6f9-6b77c8fbc179"], 
     ButtonBox["WorkingPrecision",
      BaseStyle->"Link",
      ButtonData->"paclet:ref/WorkingPrecision"], 
@@ -117,9 +177,9 @@ time of the integration; the final time of the orbit by default\
      BaseStyle->"Link",
      ButtonData->"paclet:ref/Automatic"], Cell[
     "precision of the integration", "TableText",ExpressionUUID->
-     "4fd33ddc-e2db-b845-a395-52bf704c679f"]}
+     "fbf9cf19-8f2b-ff47-9915-c79a3f938b86"]}
   }]], "3ColumnTableMod",
- CellID->375251967,ExpressionUUID->"c5fca0c7-fd89-1749-b508-33e3feeb58eb"]
+ CellID->62012587,ExpressionUUID->"a3ffd8b2-bf7c-1641-82e6-02e941796302"]
 }, Open  ]],
 
 Cell[CellGroupData[{
@@ -135,9 +195,9 @@ Cell[TextData[{
        "Insert links to any related reference (function) pages.", 
         "MoreInfoText"], BaseStyle -> "IFrameBox"]], "MoreInfoTextOuter"]},
    "MoreInfoOpenerButtonTemplate"]],ExpressionUUID->
-  "0da0f820-c4eb-3545-a650-ae73a5fc05a7"]
+  "9a38a312-6c95-4a4e-9fd4-e4a988e103d1"]
 }], "SeeAlsoSection",
- CellID->21282668,ExpressionUUID->"4bbaa2b1-11e0-9741-9520-5e8c3d6601ac"],
+ CellID->903864497,ExpressionUUID->"10b41014-19e9-544d-857f-3ac857da63dc"],
 
 Cell[TextData[{
  Cell[BoxData[
@@ -146,7 +206,7 @@ Cell[TextData[{
    ButtonData->"paclet:EChanLopez/PoincareSectionTools/ref/PoincareSALI"]], 
   "InlineSeeAlsoFunction",
   TaggingRules->{"PageType" -> "Function"},ExpressionUUID->
-  "2a35d107-e4fd-5d4a-b04e-5aa40a5f3374"],
+  "adfd3eb8-b615-5f4e-abb3-0fbb25f96078"],
  StyleBox[" \[FilledVerySmallSquare] ", "InlineSeparator"],
  Cell[BoxData[
   ButtonBox["PoincareChaosIndicators",
@@ -155,7 +215,7 @@ Cell[TextData[{
     "paclet:EChanLopez/PoincareSectionTools/ref/PoincareChaosIndicators"]], 
   "InlineSeeAlsoFunction",
   TaggingRules->{"PageType" -> "Function"},ExpressionUUID->
-  "e6992c86-33c1-3944-82b0-fd90a827da80"],
+  "1377664e-6f5c-1f41-8d40-85afb59aec01"],
  StyleBox[" \[FilledVerySmallSquare] ", "InlineSeparator"],
  Cell[BoxData[
   ButtonBox["PoincareChaosPlot",
@@ -164,9 +224,9 @@ Cell[TextData[{
     "paclet:EChanLopez/PoincareSectionTools/ref/PoincareChaosPlot"]], 
   "InlineSeeAlsoFunction",
   TaggingRules->{"PageType" -> "Function"},ExpressionUUID->
-  "d1e32f1f-9c1f-014d-ab73-eaccaff08481"]
+  "887fd92b-3e32-e14c-bdc4-de448785b75c"]
 }], "SeeAlso",
- CellID->903864497,ExpressionUUID->"bd82adc3-406b-a04f-9b5c-513e8a9de03c"]
+ CellID->995624363,ExpressionUUID->"e4f9367b-a11a-204a-919b-0c13476c583c"]
 }, Open  ]],
 
 Cell[CellGroupData[{
@@ -181,29 +241,29 @@ Cell[TextData[{
        Cell["Insert links to related tech notes.", "MoreInfoText"], BaseStyle -> 
        "IFrameBox"]], "MoreInfoTextOuter"]},
    "MoreInfoOpenerButtonTemplate"]],ExpressionUUID->
-  "2c60d911-7fbe-2a4f-aed8-066b07957f9d"]
+  "f3b0db22-3c40-924d-9b05-fc685fbed661"]
 }], "TechNotesSection",
- CellID->995624363,ExpressionUUID->"2ed5bff6-fad4-4a44-9ad6-143831094df7"],
+ CellID->157685688,ExpressionUUID->"9f90c65f-3d78-804a-bdca-d3a9f1888683"],
 
 Cell[TextData[ButtonBox["Exploring a Poincar\[EAcute] Section",
  BaseStyle->"Link",
  ButtonData->
   "paclet:EChanLopez/PoincareSectionTools/tutorial/ExploringAPoincareSection"]\
 ], "Tutorials",
- CellID->157685688,ExpressionUUID->"b04b0810-f8bf-e249-bb79-8b8385ee62d0"]
+ CellID->784422060,ExpressionUUID->"531caa38-6609-7f40-8bf4-b68f8e1b4c24"]
 }, Open  ]],
 
 Cell[CellGroupData[{
 
 Cell["Related Guides", "MoreAboutSection",
- CellID->784422060,ExpressionUUID->"71f47da5-0207-894a-8c86-a282626524e1"],
+ CellID->769367288,ExpressionUUID->"66127fc9-7375-2543-b6fb-1f9a19138b95"],
 
 Cell[TextData[ButtonBox["Poincar\[EAcute] Section Tools",
  BaseStyle->"Link",
  ButtonData->
   "paclet:EChanLopez/PoincareSectionTools/guide/PoincareSectionTools"]], \
 "MoreAbout",
- CellID->769367288,ExpressionUUID->"47dc890c-793c-b84f-beb4-c9664059c9f2"]
+ CellID->659054211,ExpressionUUID->"8256fafc-1ffe-bb49-8f3d-89c3f0e035f6"]
 }, Open  ]],
 
 Cell[CellGroupData[{
@@ -219,16 +279,27 @@ Cell[TextData[{
        "Insert links to any related page, including web pages.", 
         "MoreInfoText"], BaseStyle -> "IFrameBox"]], "MoreInfoTextOuter"]},
    "MoreInfoOpenerButtonTemplate"]],ExpressionUUID->
-  "cdf6d65c-bc9c-5247-ada0-4f58a6d4030a"]
+  "fca48fad-d388-cb4e-8947-dc790ca0f258"]
 }], "RelatedLinksSection",
- CellID->513795024,ExpressionUUID->"59327b22-50a3-6e40-8cf1-72f94aea0170"],
+ CellID->328292561,ExpressionUUID->"07e61dea-c482-774d-b3e2-50375166231b"],
 
-Cell[TextData[ButtonBox["E. Chan-L\[OAcute]pez, Reconstruction through a \
-coisotropic reduction, arXiv:2609.16715",
+Cell[TextData[ButtonBox["Ch. Skokos, T. C. Bountis and Ch. Antonopoulos, \
+Geometrical properties of local dynamics in Hamiltonian systems: the \
+Generalized Alignment Index (GALI) method, Physica D 231 (2007) 30-54. DOI: \
+10.1016/j.physd.2007.04.004",
  BaseStyle->"Hyperlink",
  ButtonData->{
-   URL["https://arxiv.org/abs/2609.16715"], None}]], "RelatedLinks",
- CellID->659054211,ExpressionUUID->"1d52dfd0-e65d-e043-933d-39234da2b346"]
+   URL["https://doi.org/10.1016/j.physd.2007.04.004"], None}]], "RelatedLinks",
+ CellID->513795024,ExpressionUUID->"0f6d90a8-0e4e-6646-856f-ed8f97a9047c"],
+
+Cell[TextData[ButtonBox["Ch. Skokos, Alignment indices: a new, simple method \
+for determining the ordered or chaotic nature of orbits, Journal of Physics \
+A: Mathematical and General 34 (2001) 10029-10043. DOI: \
+10.1088/0305-4470/34/47/309",
+ BaseStyle->"Hyperlink",
+ ButtonData->{
+   URL["https://doi.org/10.1088/0305-4470/34/47/309"], None}]], "RelatedLinks",
+ CellID->273265298,ExpressionUUID->"520a2821-ca5b-6748-94aa-0eb5f4bde999"]
 }, Open  ]],
 
 Cell[CellGroupData[{
@@ -245,14 +316,14 @@ Cell[TextData[{
 Needs[\[Ellipsis]].", "MoreInfoText"], BaseStyle -> "IFrameBox"]], 
      "MoreInfoTextOuter"]},
    "MoreInfoOpenerButtonTemplate"]],ExpressionUUID->
-  "995a2eef-515b-844b-b8bd-dbb0a4331602"]
+  "ac7ff105-43b3-ea41-8534-56e707f80bc7"]
 }], "ExamplesInitializationSection",
- CellID->273265298,ExpressionUUID->"d46fe92d-e9bb-3b4a-86cf-b9e638c1d65b"],
+ CellID->640696776,ExpressionUUID->"8c2271ae-26bf-274c-9610-1c03a5cf713d"],
 
 Cell[BoxData[
  RowBox[{"Needs", "[", "\"\<EChanLopez`PoincareSectionTools`\>\"", 
   "]"}]], "ExampleInitialization",
- CellID->328292561,ExpressionUUID->"541d36ea-2dd4-4449-8794-9f5b85926218"]
+ CellID->746968364,ExpressionUUID->"cbc06efb-0816-d740-9e03-e90f8de08dab"]
 }, Open  ]],
 
 Cell[CellGroupData[{
@@ -269,16 +340,16 @@ Cell[BoxData[
       ButtonData:>"ExtendedExamples"]}
    }],
   $Line = 0; Null]], "PrimaryExamplesSection",
- CellID->912058837,ExpressionUUID->"06402b41-25d2-ca4d-b410-de4031fffbb3"],
+ CellID->742576559,ExpressionUUID->"ed8e1e50-593a-8a4f-9c64-72a516aff639"],
 
 Cell[TextData[{
  "Define the H\[EAcute]non\[Dash]Heiles system at the energy ",
  Cell[BoxData[
   RowBox[{"1", "/", "8"}]], "InlineFormula",ExpressionUUID->
-  "d40c1680-eda4-6b42-82fe-571bb3686014"],
+  "f209a891-08c2-2b4d-97bf-3f579df8ec08"],
  ":"
 }], "ExampleText",
- CellID->566246036,ExpressionUUID->"d29a5789-90f2-c346-ad67-55dd988ebcdc"],
+ CellID->486770786,ExpressionUUID->"75ad6b9c-cd95-fb44-9103-d162d3082f4b"],
 
 Cell[BoxData[
  RowBox[{
@@ -340,10 +411,15 @@ Cell[BoxData[
        RowBox[{"y", "[", "t", "]"}], ",", 
        RowBox[{"py", "[", "t", "]"}]}], "}"}]}], "]"}]}], ";"}]], "Input",
  CellLabel->"In[1]:=",
- CellID->640696776,ExpressionUUID->"6da4069e-9c9d-434b-b010-85c71308e15c"],
+ CellID->266332241,ExpressionUUID->"5529d659-309f-4e43-9c9d-1a562938ae6c"],
 
-Cell["Compute the index of order 3 of a regular orbit:", "ExampleText",
- CellID->398670947,ExpressionUUID->"a67e9afc-c1c0-be4d-aa0b-8cd85c4ca936"],
+Cell[TextData[{
+ "Compute the index of order ",
+ Cell[BoxData[
+ "3"], "InlineFormula",ExpressionUUID->"9055e26e-20a0-6549-b217-354b905b6db5"],
+ " of a regular orbit:"
+}], "ExampleText",
+ CellID->912058837,ExpressionUUID->"461949b1-62f7-f64a-97f9-3e5235b2b118"],
 
 Cell[CellGroupData[{
 
@@ -357,19 +433,19 @@ Cell[BoxData[
        RowBox[{"0.1", ",", "0."}], "}"}], ",", "500"}], "]"}], ",", "3"}], 
    "]"}], "[", "\"\<Value\>\"", "]"}]], "Input",
  CellLabel->"In[2]:=",
- CellID->746968364,ExpressionUUID->"331517f0-1645-1447-afbd-dc8894d62f62"],
+ CellID->566246036,ExpressionUUID->"762d8ad0-7621-dc4a-9564-05a000d62304"],
 
 Cell[BoxData["0.0003766946231311659`"], "Output",
  CellLabel->"Out[2]=",
- CellID->266332241,ExpressionUUID->"4d931174-b1e6-ae48-b715-8124a6973543"]
+ CellID->398670947,ExpressionUUID->"6443b13b-15b7-3f48-b8b1-8c5d2e7c8871"]
 }, Open  ]],
 
 Cell[BoxData[
  InterpretationBox[Cell[
   "\t", "ExampleDelimiter",ExpressionUUID->
-   "d86d8723-67e5-a34f-a09c-395e2988db70"],
+   "58f5591e-5c50-0f4a-95f5-c1eb3c9da00c"],
   $Line = 0; Null]], "ExampleDelimiter",
- CellID->486770786,ExpressionUUID->"5d444c3c-4b53-f74a-8db9-f7cf4b8cf443"]
+ CellID->605817087,ExpressionUUID->"3b997feb-fe21-1144-a507-2d0977be976f"]
 }, Open  ]],
 
 Cell[CellGroupData[{
@@ -384,28 +460,28 @@ Cell[TextData[{
        Cell["Extended examples in standardized sections.", "MoreInfoText"], 
        BaseStyle -> "IFrameBox"]], "MoreInfoTextOuter"]},
    "MoreInfoOpenerButtonTemplate"]],ExpressionUUID->
-  "01e954c2-fb15-0447-be38-33dd61f7d3bf"]
+  "784de29f-ec90-fb47-9608-be8973c0cbcb"]
 }], "ExtendedExamplesSection",
  CellTags->"ExtendedExamples",
- CellID->133633943,ExpressionUUID->"ca9cc5fd-67f1-ce42-8534-7c70c77a3af0"],
+ CellID->118461673,ExpressionUUID->"d8b695ed-1156-a84d-b6d0-c759986e5019"],
 
 Cell[CellGroupData[{
 
 Cell[BoxData[
  InterpretationBox[Cell[
   "Scope", "ExampleSection",ExpressionUUID->
-   "589da843-6df3-f64d-a427-275a7e015d4b"],
+   "b498eefc-25f8-d244-be80-3af19490f7d9"],
   $Line = 0; Null]], "ExampleSection",
- CellID->81098523,ExpressionUUID->"b017c8bf-6bb2-fb44-b108-e62f1539dda2"],
+ CellID->835883874,ExpressionUUID->"69a8c9d7-84f7-0748-ab2b-3f9a6d4b47dc"],
 
 Cell[TextData[{
  "Define the H\[EAcute]non\[Dash]Heiles system at the energy ",
  Cell[BoxData[
   RowBox[{"1", "/", "8"}]], "InlineFormula",ExpressionUUID->
-  "33579590-2126-ab4a-b2fe-aad00feb803b"],
+  "37c8a855-360e-9341-b9c9-f49e84f9069f"],
  ":"
 }], "ExampleText",
- CellID->591882998,ExpressionUUID->"1e348557-b705-1e4e-8970-7cf37dabdd70"],
+ CellID->101063913,ExpressionUUID->"6ef7868c-f0ba-5146-9782-3ca733342860"],
 
 Cell[BoxData[
  RowBox[{
@@ -467,10 +543,10 @@ Cell[BoxData[
        RowBox[{"y", "[", "t", "]"}], ",", 
        RowBox[{"py", "[", "t", "]"}]}], "}"}]}], "]"}]}], ";"}]], "Input",
  CellLabel->"In[1]:=",
- CellID->605817087,ExpressionUUID->"917d10cf-615b-9d49-af13-8db6fc8af744"],
+ CellID->225411240,ExpressionUUID->"038beabe-0cad-5247-943e-2f006175b536"],
 
 Cell["Get the three orders from one integration:", "ExampleText",
- CellID->751639782,ExpressionUUID->"ec807455-55bb-7c45-bdeb-9fdd0c6dcc73"],
+ CellID->81098523,ExpressionUUID->"2f3d3adf-f3e9-a144-b40a-b5eb33d5acb1"],
 
 Cell[CellGroupData[{
 
@@ -491,7 +567,7 @@ Cell[BoxData[{
    RowBox[{"{", 
     RowBox[{"k", ",", "2", ",", "4"}], "}"}]}], "]"}]}], "Input",
  CellLabel->"In[2]:=",
- CellID->742576559,ExpressionUUID->"294e802d-260e-6a49-bcc1-a27af6008582"],
+ CellID->591882998,ExpressionUUID->"df940890-da53-db44-a9d3-fb8de8e66497"],
 
 Cell[BoxData[
  RowBox[{"{", 
@@ -499,50 +575,50 @@ Cell[BoxData[
   "0.9904712695969912`", ",", "0.0003766946231311659`", ",", 
    "5.78070368407914`*^-8"}], "}"}]], "Output",
  CellLabel->"Out[2]=",
- CellID->225411240,ExpressionUUID->"a34d6180-1b19-cb41-a926-74cd107b5c31"]
+ CellID->751639782,ExpressionUUID->"3ecbdcc8-520d-af4a-b5aa-22bf59be435f"]
 }, Open  ]],
 
 Cell[BoxData[
  InterpretationBox[Cell[
   "\t", "ExampleDelimiter",ExpressionUUID->
-   "293b915b-1dc7-a644-9e2f-08fa454b205f"],
+   "88c268df-2260-1846-a8e0-1b277533c2a4"],
   $Line = 0; Null]], "ExampleDelimiter",
- CellID->101063913,ExpressionUUID->"67f44114-e3af-a447-bd01-87da255afdba"]
+ CellID->301966352,ExpressionUUID->"d44d3fc6-2d28-5a4a-91f8-b6da90f18048"]
 }, Open  ]],
 
 Cell[BoxData[
  InterpretationBox[Cell[
   "Generalizations & Extensions", "ExampleSection",ExpressionUUID->
-   "70a298aa-ced6-934d-93be-5b73ac525a89"],
+   "cec3525a-a4ee-954c-b562-c891d7fd10ea"],
   $Line = 0; Null]], "ExampleSection",
- CellID->301966352,ExpressionUUID->"94cac77d-f579-c64d-9e18-b15a1a5bdec2"],
+ CellID->924164164,ExpressionUUID->"ddeae707-91d5-424f-acfc-7250e41275a8"],
 
 Cell[CellGroupData[{
 
 Cell[BoxData[
  InterpretationBox[Cell[
   "Options", "ExampleSection",ExpressionUUID->
-   "09d7346f-11ce-754a-a4ae-c880d7b4f2d9"],
+   "823c8fb5-3ea2-7d41-a3b2-c8c5fcfc76f1"],
   $Line = 0; Null]], "ExampleSection",
- CellID->119692109,ExpressionUUID->"5e3a10b2-3413-074d-bd5d-2e79b0b3468a"],
+ CellID->545059763,ExpressionUUID->"e0f98985-e22d-f449-b8d5-275f14fb8383"],
 
 Cell[CellGroupData[{
 
 Cell[BoxData[
  InterpretationBox[Cell[
   BoxData["\"\<IndicatorTime\>\""], "ExampleSubsection",ExpressionUUID->
-   "5cdb7658-a7f8-fd47-a51c-c0257395d221"],
+   "d59de1b5-a733-9e4c-bd8b-26637f03de75"],
   $Line = 0; Null]], "ExampleSubsection",
- CellID->203794026,ExpressionUUID->"6b394dbd-ca31-e64d-b759-01005ca21e6f"],
+ CellID->173333894,ExpressionUUID->"32e3eb99-5a03-2d48-b745-a7af3c57b871"],
 
 Cell[TextData[{
  "Define the H\[EAcute]non\[Dash]Heiles system at the energy ",
  Cell[BoxData[
   RowBox[{"1", "/", "8"}]], "InlineFormula",ExpressionUUID->
-  "a4044ce3-6490-df4b-a55b-a4c64cf9432a"],
+  "6cd0f8cd-9618-ba4b-9a5c-ab4aa5e92a31"],
  ":"
 }], "ExampleText",
- CellID->285618145,ExpressionUUID->"bda398a0-4a18-8e42-b1c6-937f4f636c1a"],
+ CellID->796265477,ExpressionUUID->"19fc9a51-9436-e74a-8113-36ba96598519"],
 
 Cell[BoxData[
  RowBox[{
@@ -604,10 +680,10 @@ Cell[BoxData[
        RowBox[{"y", "[", "t", "]"}], ",", 
        RowBox[{"py", "[", "t", "]"}]}], "}"}]}], "]"}]}], ";"}]], "Input",
  CellLabel->"In[1]:=",
- CellID->835883874,ExpressionUUID->"115b3c59-65a3-a94d-80c5-cc01d0e26a82"],
+ CellID->462343490,ExpressionUUID->"38c47cb7-9bf1-8a45-a5a7-1d9be2d49a85"],
 
 Cell["Use another time:", "ExampleText",
- CellID->190214161,ExpressionUUID->"3412d6b2-84b2-074d-9be6-89f22d9fe4f2"],
+ CellID->203794026,ExpressionUUID->"c7c62b0d-26f2-e34d-b725-50d781c60d41"],
 
 Cell[CellGroupData[{
 
@@ -622,19 +698,19 @@ Cell[BoxData[
     RowBox[{"\"\<IndicatorTime\>\"", "->", "800"}]}], "]"}], 
   "[", "\"\<Time\>\"", "]"}]], "Input",
  CellLabel->"In[2]:=",
- CellID->924164164,ExpressionUUID->"33783597-ce83-f645-9a0b-2959639df726"],
+ CellID->285618145,ExpressionUUID->"ac7ee071-e263-4242-a8eb-aa4386f3cb93"],
 
 Cell[BoxData["800.`"], "Output",
  CellLabel->"Out[2]=",
- CellID->462343490,ExpressionUUID->"2244c89b-2489-5545-99f0-080b272a1b5f"]
+ CellID->190214161,ExpressionUUID->"ae47cf2c-7464-4e47-8d9e-cfd69af639fc"]
 }, Open  ]],
 
 Cell[BoxData[
  InterpretationBox[Cell[
   "\t", "ExampleDelimiter",ExpressionUUID->
-   "4f303d41-d4ff-3d48-a158-a9aec4f23963"],
+   "1d5da8d9-84c4-ae47-a292-589589ddfc2e"],
   $Line = 0; Null]], "ExampleDelimiter",
- CellID->796265477,ExpressionUUID->"68a67b00-3015-2245-bffe-47e42b881c9d"]
+ CellID->119692109,ExpressionUUID->"b9200698-195c-7b48-a9b8-ee6f779469c2"]
 }, Open  ]]
 }, Open  ]],
 
@@ -643,18 +719,18 @@ Cell[CellGroupData[{
 Cell[BoxData[
  InterpretationBox[Cell[
   "Applications", "ExampleSection",ExpressionUUID->
-   "ff644839-4bf7-5448-94a0-5e8d92c47d67"],
+   "dc6ea78a-5de7-a048-89d8-f20997bbc0ee"],
   $Line = 0; Null]], "ExampleSection",
- CellID->606280447,ExpressionUUID->"55c10520-b2dd-d945-bae7-b77c3265fbbc"],
+ CellID->978704618,ExpressionUUID->"9f50b44b-de9f-664c-ab48-d23aa6e6dcdc"],
 
 Cell[TextData[{
  "Define the H\[EAcute]non\[Dash]Heiles system at the energy ",
  Cell[BoxData[
   RowBox[{"1", "/", "8"}]], "InlineFormula",ExpressionUUID->
-  "b2241c7d-1830-d949-a448-4f2f7ad49911"],
+  "767ff796-7352-f848-a5d3-1a845653805d"],
  ":"
 }], "ExampleText",
- CellID->602170103,ExpressionUUID->"889970fc-b478-f44e-a4a5-96b410e2e9c4"],
+ CellID->140819136,ExpressionUUID->"62f92849-a4ac-a94a-8728-26912ea8c292"],
 
 Cell[BoxData[
  RowBox[{
@@ -716,12 +792,18 @@ Cell[BoxData[
        RowBox[{"y", "[", "t", "]"}], ",", 
        RowBox[{"py", "[", "t", "]"}]}], "}"}]}], "]"}]}], ";"}]], "Input",
  CellLabel->"In[1]:=",
- CellID->173333894,ExpressionUUID->"454ffdc9-ed9a-9640-859e-23201ee2701c"],
+ CellID->536590825,ExpressionUUID->"36b21ce9-632a-b34f-ac4f-2c47dc514a98"],
 
-Cell["\<\
-Compare the decrease of the orders 3 and 4 with powers of the time:\
-\>", "ExampleText",
- CellID->730635446,ExpressionUUID->"55ee8185-28df-394c-b66c-bd3994a14643"],
+Cell[TextData[{
+ "Compare the decrease of the orders ",
+ Cell[BoxData[
+ "3"], "InlineFormula",ExpressionUUID->"37e0737c-bc6f-d04e-b2c2-d22a0267e5b7"],
+ " and ",
+ Cell[BoxData[
+ "4"], "InlineFormula",ExpressionUUID->"3679cc88-96ab-4146-a19d-5c9420cdbf10"],
+ " with powers of the time:"
+}], "ExampleText",
+ CellID->606280447,ExpressionUUID->"9ad0f998-1db1-1a4e-8f60-525951499b39"],
 
 Cell[CellGroupData[{
 
@@ -761,7 +843,7 @@ Cell[BoxData[{
     RowBox[{"{", 
      RowBox[{"\"\<t\>\"", ",", "None"}], "}"}]}]}], "]"}]}], "Input",
  CellLabel->"In[2]:=",
- CellID->545059763,ExpressionUUID->"491d53b9-3eef-474b-bf91-d6c4c8779837"],
+ CellID->602170103,ExpressionUUID->"f3fbb393-45dd-1149-a62f-4ab8b4ca86f7"],
 
 Cell[BoxData[
  GraphicsBox[
@@ -1426,15 +1508,15 @@ D+nikTs=
   ImageSizeRaw->{430.5, 212.5},
   PlotRange->{{0, 430.5}, {0, 212.5}}]], "Output",
  CellLabel->"Out[2]=",
- CellID->536590825,ExpressionUUID->"e90e6f68-0e7b-cb4d-98c8-fcd95f78a47f"]
+ CellID->730635446,ExpressionUUID->"2508e416-0619-9046-b2bd-560724d70267"]
 }, Open  ]],
 
 Cell[BoxData[
  InterpretationBox[Cell[
   "\t", "ExampleDelimiter",ExpressionUUID->
-   "0d4a5b33-21df-9c4b-bebb-0e12b0a4048e"],
+   "6d74259d-0689-6f4c-aa47-33080e725bed"],
   $Line = 0; Null]], "ExampleDelimiter",
- CellID->140819136,ExpressionUUID->"b786f2fd-9d2d-ab4e-aa14-d95a2674bf1d"]
+ CellID->217253826,ExpressionUUID->"ed2596fc-729f-a442-bc0e-8ef525dd83d7"]
 }, Open  ]],
 
 Cell[CellGroupData[{
@@ -1442,18 +1524,18 @@ Cell[CellGroupData[{
 Cell[BoxData[
  InterpretationBox[Cell[
   "Properties & Relations", "ExampleSection",ExpressionUUID->
-   "73114677-bffb-7944-ae06-dfd96c3d0f94"],
+   "b4442e68-e8a7-a945-ba16-87f6c5772201"],
   $Line = 0; Null]], "ExampleSection",
- CellID->5948239,ExpressionUUID->"8b22c782-c64a-d841-a21c-28992faa7aa6"],
+ CellID->385460452,ExpressionUUID->"9755be24-f2e6-9649-98b4-c0b12e45a938"],
 
 Cell[TextData[{
  "Define the H\[EAcute]non\[Dash]Heiles system at the energy ",
  Cell[BoxData[
   RowBox[{"1", "/", "8"}]], "InlineFormula",ExpressionUUID->
-  "9b29e292-bd3f-624b-8826-98a6d89183a0"],
+  "cfb84cf2-b783-ac47-b929-f66009aae917"],
  ":"
 }], "ExampleText",
- CellID->18592028,ExpressionUUID->"03597b91-0bcc-5248-bf6c-3c196b7254a5"],
+ CellID->120860469,ExpressionUUID->"2a22fce4-3b0b-1742-8b60-e1870947f070"],
 
 Cell[BoxData[
  RowBox[{
@@ -1515,10 +1597,10 @@ Cell[BoxData[
        RowBox[{"y", "[", "t", "]"}], ",", 
        RowBox[{"py", "[", "t", "]"}]}], "}"}]}], "]"}]}], ";"}]], "Input",
  CellLabel->"In[1]:=",
- CellID->217253826,ExpressionUUID->"46a8430c-7091-cf43-b768-64e1a1f93cab"],
+ CellID->329699878,ExpressionUUID->"a3be32fa-0a5c-7247-a720-c78fe3d252d1"],
 
 Cell["The indices decrease with the order:", "ExampleText",
- CellID->208701964,ExpressionUUID->"bce667d0-604e-524a-8585-a9474b6978f2"],
+ CellID->5948239,ExpressionUUID->"1d1ae6b9-4a49-be4c-a389-688102eb9609"],
 
 Cell[CellGroupData[{
 
@@ -1540,19 +1622,19 @@ Cell[BoxData[{
     RowBox[{"{", 
      RowBox[{"k", ",", "2", ",", "4"}], "}"}]}], "]"}]}]}], "Input",
  CellLabel->"In[2]:=",
- CellID->978704618,ExpressionUUID->"915d572b-0314-6246-9c7e-5082b9da375b"],
+ CellID->18592028,ExpressionUUID->"8348eb30-b935-234a-ac72-6cfc3c22991e"],
 
 Cell[BoxData["True"], "Output",
  CellLabel->"Out[2]=",
- CellID->329699878,ExpressionUUID->"bdc6c309-b213-3e4f-a006-24f95bd1072f"]
+ CellID->208701964,ExpressionUUID->"75f60de7-c7de-5f4b-a92e-2812abae19d5"]
 }, Open  ]],
 
 Cell[BoxData[
  InterpretationBox[Cell[
   "\t", "ExampleDelimiter",ExpressionUUID->
-   "093ffc95-4ff8-1a46-8b00-ef4beee53fb3"],
+   "f4957980-0956-a146-bdd5-a739ad43b311"],
   $Line = 0; Null]], "ExampleDelimiter",
- CellID->120860469,ExpressionUUID->"6aa2b382-f271-a84e-822c-93fdaeaa0810"]
+ CellID->720978411,ExpressionUUID->"c69cdd3d-8f52-4b48-b1d8-12abbb022e7d"]
 }, Open  ]],
 
 Cell[CellGroupData[{
@@ -1560,18 +1642,18 @@ Cell[CellGroupData[{
 Cell[BoxData[
  InterpretationBox[Cell[
   "Possible Issues", "ExampleSection",ExpressionUUID->
-   "6badedcb-fa64-554b-9486-b15868d7b472"],
+   "d185f20d-76fb-a64c-960b-54dfa0b135d8"],
   $Line = 0; Null]], "ExampleSection",
- CellID->773959121,ExpressionUUID->"d3a9b5de-7dcd-b346-beeb-b6f4c989188b"],
+ CellID->224740908,ExpressionUUID->"44b7425d-4228-134a-8875-7400ec13f752"],
 
 Cell[TextData[{
  "Define the H\[EAcute]non\[Dash]Heiles system at the energy ",
  Cell[BoxData[
   RowBox[{"1", "/", "8"}]], "InlineFormula",ExpressionUUID->
-  "09e58125-9cfe-a04c-a7d7-de73a09680e5"],
+  "a6ef463f-027f-7d4c-b85f-f7909861010a"],
  ":"
 }], "ExampleText",
- CellID->167313628,ExpressionUUID->"06e4dc93-526b-6d46-8f38-e5fdacef5db4"],
+ CellID->23370443,ExpressionUUID->"b7d1cc80-87a4-674e-a21c-8b5b4a4df402"],
 
 Cell[BoxData[
  RowBox[{
@@ -1633,10 +1715,21 @@ Cell[BoxData[
        RowBox[{"y", "[", "t", "]"}], ",", 
        RowBox[{"py", "[", "t", "]"}]}], "}"}]}], "]"}]}], ";"}]], "Input",
  CellLabel->"In[1]:=",
- CellID->720978411,ExpressionUUID->"9edddbd9-ad10-3b43-98f8-4d875be329e6"],
+ CellID->263261165,ExpressionUUID->"95e8fc47-78c2-4f4c-a394-347412bf62eb"],
 
-Cell["The order must be 2, 3 or 4:", "ExampleText",
- CellID->142677083,ExpressionUUID->"cc23db77-5d98-fc4d-b1ed-dda6045989fe"],
+Cell[TextData[{
+ "The order must be ",
+ Cell[BoxData[
+ "2"], "InlineFormula",ExpressionUUID->"7e0b5e5e-e07f-3743-893f-86400d29159a"],
+ ", ",
+ Cell[BoxData[
+ "3"], "InlineFormula",ExpressionUUID->"7473c90a-4619-694f-a9c5-133a28073308"],
+ " or ",
+ Cell[BoxData[
+ "4"], "InlineFormula",ExpressionUUID->"c78499f5-cc30-e44d-8d65-41811673815e"],
+ ":"
+}], "ExampleText",
+ CellID->773959121,ExpressionUUID->"224dc38f-bbd2-3649-99d3-d93b35438d2c"],
 
 Cell[CellGroupData[{
 
@@ -1649,14 +1742,14 @@ Cell[BoxData[
       RowBox[{"0.1", ",", "0."}], "}"}], ",", "50"}], "]"}], ",", "5"}], 
   "]"}]], "Input",
  CellLabel->"In[2]:=",
- CellID->385460452,ExpressionUUID->"246bc766-b9ca-7643-b99e-9f20ff5d9590"],
+ CellID->31069000,ExpressionUUID->"bcdde714-9860-5749-b713-5a7f6522078a"],
 
 Cell[BoxData[
  TemplateBox[{
   "PoincareGALI", "order", "\"The order 5 must be 2, 3 or 4.\"", 2, 1, 1, 
-   281600781701533960, "Local"},
+   132069137001860893, "Local"},
   "MessageTemplate"]], "Message", "MSG",
- CellID->123998968,ExpressionUUID->"51b4f245-9431-6b4a-bf39-a882be4f33fc"],
+ CellID->167313628,ExpressionUUID->"da4d7cf5-1947-584b-ace9-a3b1a458bc09"],
 
 Cell[BoxData[
  InterpretationBox[
@@ -1751,41 +1844,41 @@ Function[Short[Slot[1], 3]]]\\) must be 2, 3 or 4.\"", "SummaryItem"]}},
   SelectWithContents->True,
   Selectable->False]], "Output",
  CellLabel->"Out[2]=",
- CellID->752423261,ExpressionUUID->"4993094f-f8ca-0c41-8f14-ace9f7bf8385"]
+ CellID->142677083,ExpressionUUID->"3ea7da2e-95d9-4d4e-91ea-dfda3d87ac37"]
 }, Open  ]],
 
 Cell[BoxData[
  InterpretationBox[Cell[
   "\t", "ExampleDelimiter",ExpressionUUID->
-   "cff4fff4-5c94-bd4c-896c-53b6618a6084"],
+   "40331369-33c0-544b-9424-f7360f96eac8"],
   $Line = 0; Null]], "ExampleDelimiter",
- CellID->23370443,ExpressionUUID->"d4d43400-2f86-1d47-8585-a45635d76c96"]
+ CellID->407172844,ExpressionUUID->"f7b02630-05c8-4149-947e-0dd36e563606"]
 }, Open  ]],
 
 Cell[BoxData[
  InterpretationBox[Cell[
   "Interactive Examples", "ExampleSection",ExpressionUUID->
-   "b2bbbb1e-93e3-584a-9088-dc2aa3273d7f"],
+   "973d6956-bff9-2445-8469-a601891b945e"],
   $Line = 0; Null]], "ExampleSection",
- CellID->407172844,ExpressionUUID->"d6be3e86-0728-474d-93e0-7f979e6fa6b6"],
+ CellID->377714445,ExpressionUUID->"03165a78-abcb-9d48-9254-3974d35e1e76"],
 
 Cell[CellGroupData[{
 
 Cell[BoxData[
  InterpretationBox[Cell[
   "Neat Examples", "ExampleSection",ExpressionUUID->
-   "804f6356-46d1-7149-a534-a568c1eb2d27"],
+   "78ce24c5-e206-c042-bacd-4766644a7e45"],
   $Line = 0; Null]], "ExampleSection",
- CellID->396062963,ExpressionUUID->"6c6969cc-fe65-c142-b31f-218c9de7a637"],
+ CellID->108463486,ExpressionUUID->"0784be11-8487-ab41-96e7-0178c0828740"],
 
 Cell[TextData[{
  "Define the H\[EAcute]non\[Dash]Heiles system at the energy ",
  Cell[BoxData[
   RowBox[{"1", "/", "8"}]], "InlineFormula",ExpressionUUID->
-  "85ae7bca-c530-dd40-a395-2e20bed3735f"],
+  "00d6b0e6-62b9-534b-99bf-019306589431"],
  ":"
 }], "ExampleText",
- CellID->368186936,ExpressionUUID->"7a967011-3a4c-de41-a81d-5848857473ef"],
+ CellID->16309544,ExpressionUUID->"0baec089-6c27-834a-8d5a-1775d3f8eb98"],
 
 Cell[BoxData[
  RowBox[{
@@ -1847,12 +1940,12 @@ Cell[BoxData[
        RowBox[{"y", "[", "t", "]"}], ",", 
        RowBox[{"py", "[", "t", "]"}]}], "}"}]}], "]"}]}], ";"}]], "Input",
  CellLabel->"In[1]:=",
- CellID->224740908,ExpressionUUID->"c375c3b7-3b75-4b46-ad32-17aeebc2fda6"],
+ CellID->249542034,ExpressionUUID->"c69ad5aa-027b-764a-9c3e-9803b0a29b2f"],
 
 Cell["\<\
 The three indices of a chaotic orbit fall at different rates:\
 \>", "ExampleText",
- CellID->223728309,ExpressionUUID->"27bf49cf-015a-054a-8c38-64d7e94ba88a"],
+ CellID->396062963,ExpressionUUID->"ca7e7a21-62ab-dd4a-b96a-d3fd837e0331"],
 
 Cell[CellGroupData[{
 
@@ -1892,7 +1985,7 @@ Cell[BoxData[{
     RowBox[{"{", 
      RowBox[{"\"\<t\>\"", ",", "None"}], "}"}]}]}], "]"}]}], "Input",
  CellLabel->"In[2]:=",
- CellID->377714445,ExpressionUUID->"f935700b-d9ec-d946-8549-75c5588d1082"],
+ CellID->368186936,ExpressionUUID->"f3a7fc43-dc38-7c40-ad40-aff5af5735f2"],
 
 Cell[BoxData[
  GraphicsBox[
@@ -2585,35 +2678,35 @@ dwoibdpWVBrUyVA2mas3OLRNQ2+ARb5zAmlTABapvzFVJgz6rTI0NKSeVdkg
   ImageSizeRaw->{430.5, 212.5},
   PlotRange->{{0, 430.5}, {0, 212.5}}]], "Output",
  CellLabel->"Out[2]=",
- CellID->249542034,ExpressionUUID->"d0cb9819-ddae-7c4a-a027-69580b295414"]
+ CellID->223728309,ExpressionUUID->"5bcbe85c-4b0f-0f4f-babf-c0cab7832ba8"]
 }, Open  ]],
 
 Cell[BoxData[
  InterpretationBox[Cell[
   "\t", "ExampleDelimiter",ExpressionUUID->
-   "2298a00f-2376-3744-a057-3dd04154f0d8"],
+   "3ebf65e8-1aa5-ca42-b744-11dc7da7946c"],
   $Line = 0; Null]], "ExampleDelimiter",
- CellID->16309544,ExpressionUUID->"23503431-1328-3b4e-84c8-8c99e86a4cfc"]
+ CellID->133633943,ExpressionUUID->"20240237-5730-964c-8309-6c5ddd90a6fe"]
 }, Open  ]]
 }, Open  ]],
 
 Cell[CellGroupData[{
 
 Cell["Metadata", "MetadataSection",
- CellID->108463486,ExpressionUUID->"367e1b61-988f-5841-ae9a-1d429542ed0a"],
+ CellID->57156342,ExpressionUUID->"a2ff8adc-9b12-e942-a90b-763576ee4d1c"],
 
 Cell[TextData[{
  "New in: ",
  Cell["0.1", "HistoryData",
-  CellTags->"New",ExpressionUUID->"4dc0192f-cde2-594b-899e-0da167d52dcc"],
+  CellTags->"New",ExpressionUUID->"8ae5aa32-6eda-6843-9537-b3643adcfe2b"],
  " | Modified in: ",
  Cell[" ", "HistoryData",
-  CellTags->"Modified",ExpressionUUID->"564ef357-f116-3844-98d8-de5f424ae7e1"],
+  CellTags->"Modified",ExpressionUUID->"5c33fe38-405f-b948-acc7-3657b9003a1c"],
  " | Obsolete in: ",
  Cell[" ", "HistoryData",
-  CellTags->"Obsolete",ExpressionUUID->"97775e8b-1aa4-e446-aaaf-905e6a7878bf"]
+  CellTags->"Obsolete",ExpressionUUID->"e08c3346-2564-4b49-8352-eb819a233c63"]
 }], "History",
- CellID->118461673,ExpressionUUID->"9b711ea9-6cde-2b47-9c93-a4f35f2afbd4"],
+ CellID->239999067,ExpressionUUID->"a52ab203-ad2f-fb49-acca-a5d55f6b1a32"],
 
 Cell[CellGroupData[{
 
@@ -2628,62 +2721,62 @@ Cell[TextData[{
        "Metadata such as page URI, context, and type of documentation page.", 
         "MoreInfoText"], BaseStyle -> "IFrameBox"]], "MoreInfoTextOuter"]},
    "MoreInfoOpenerButtonTemplate"]],ExpressionUUID->
-  "439ec0cf-6c07-ff4b-8729-37a7dee5a07e"]
+  "861ef811-ce73-f543-9089-479bdd6d1981"]
 }], "CategorizationSection",
- CellID->57156342,ExpressionUUID->"df83c543-280e-e046-a1c0-7e563f8d8532"],
+ CellID->30816644,ExpressionUUID->"90d891bf-bcac-5d45-91f0-dcebaaaea576"],
 
 Cell["Symbol", "Categorization",
  CellLabel->"Entity Type",
- CellID->239999067,ExpressionUUID->"423ec9b7-1327-ab4e-a7e0-c4c7a1b6c170"],
+ CellID->363499602,ExpressionUUID->"af6e31c0-2466-6142-af9d-807ba34d12de"],
 
 Cell["EChanLopez/PoincareSectionTools", "Categorization",
  CellLabel->"Paclet Name",
- CellID->30816644,ExpressionUUID->"4aa938e2-81b3-7648-8432-9ddccc94fb46"],
+ CellID->540741801,ExpressionUUID->"1ea4b417-9ad3-0b42-8e84-79ba5db1f467"],
 
 Cell["EChanLopez`PoincareSectionTools`", "Categorization",
  CellLabel->"Context",
- CellID->363499602,ExpressionUUID->"79cbdd1f-bebe-064d-a2fe-a368a9609186"],
+ CellID->693135175,ExpressionUUID->"59245d85-dbc1-cd48-83fc-c2c21a0fb14c"],
 
 Cell["EChanLopez/PoincareSectionTools/ref/PoincareGALI", "Categorization",
  CellLabel->"URI",
- CellID->540741801,ExpressionUUID->"49978bf1-36a1-c840-8630-47032dee0ebd"]
+ CellID->555213036,ExpressionUUID->"6c88c4ea-be55-bf47-b100-faa716e55884"]
 }, Closed]],
 
 Cell[CellGroupData[{
 
 Cell["Keywords", "KeywordsSection",
- CellID->815490952,ExpressionUUID->"db31c29b-96b0-ad4a-885e-ec60e03b7507"],
+ CellID->211548113,ExpressionUUID->"fb9db659-6ced-af46-b369-35b2e6255143"],
 
 Cell["GALI", "Keywords",
- CellID->693135175,ExpressionUUID->"a48fc8dd-b721-4a45-9eb5-88b7ad232b75"],
+ CellID->744715262,ExpressionUUID->"64a0670d-435e-2a4f-a46c-7e36d26f6024"],
 
 Cell["alignment index", "Keywords",
- CellID->555213036,ExpressionUUID->"55851951-3ccc-f54a-b234-5380f2f63a07"],
+ CellID->815490952,ExpressionUUID->"ae41538d-26b3-8547-a5dd-51a93dd22295"],
 
 Cell["chaos indicator", "Keywords",
- CellID->744715262,ExpressionUUID->"3a277d04-4acf-9245-80c4-719076adeefe"]
+ CellID->598595534,ExpressionUUID->"ca03e1a3-b1e2-8a40-9f39-bf464cbf7d59"]
 }, Closed]],
 
 Cell[CellGroupData[{
 
 Cell["Syntax Templates", "TemplatesSection",
- CellID->291445620,ExpressionUUID->"6c786a2a-7734-a943-bb83-9674be2a9a5c"],
+ CellID->200131146,ExpressionUUID->"85a92660-0bca-f441-91fa-8d5b5e0a4712"],
 
 Cell[BoxData[""], "Template",
  CellLabel->"Additional Function Template",
- CellID->598595534,ExpressionUUID->"7203b527-cc93-6940-a918-c08faf536727"],
+ CellID->911656522,ExpressionUUID->"5f7b2bc8-869a-d441-aa00-f9f9199efc79"],
 
 Cell[BoxData[""], "Template",
  CellLabel->"Arguments Pattern",
- CellID->211548113,ExpressionUUID->"f0237056-0556-844e-9ee4-978d31bb3013"],
+ CellID->494796665,ExpressionUUID->"adedfdcd-3250-304b-93e4-cd41d5f583ed"],
 
 Cell[BoxData[""], "Template",
  CellLabel->"Local Variables",
- CellID->911656522,ExpressionUUID->"a21b700a-9ddb-eb49-89cf-6bb4ffd5669e"],
+ CellID->291445620,ExpressionUUID->"5e5b4a29-3ab1-a94a-af5d-795decd06298"],
 
 Cell[BoxData[""], "Template",
  CellLabel->"Color Equal Signs",
- CellID->494796665,ExpressionUUID->"179eb527-b577-e14e-9a27-b202f8dc559a"]
+ CellID->102805185,ExpressionUUID->"6211212f-0a58-d044-9fea-fe16af929d24"]
 }, Closed]]
 }, Open  ]]
 },
@@ -2694,7 +2787,7 @@ TaggingRules-><|"Paclet" -> "EChanLopez/PoincareSectionTools"|>,
 FrontEndVersion->"15.0 para Microsoft Windows (64-bit) (July 2, 2026)",
 StyleDefinitions->FrontEnd`FileName[{"Wolfram"}, "FunctionPageStylesExt.nb", 
   CharacterEncoding -> "UTF-8"],
-ExpressionUUID->"564dcf04-86c4-054f-93cf-875e1cd16537"
+ExpressionUUID->"43fe2600-e34b-8d45-a974-776a74e171c8"
 ]
 (* End of Notebook Content *)
 
@@ -2702,241 +2795,245 @@ ExpressionUUID->"564dcf04-86c4-054f-93cf-875e1cd16537"
 (*CellTagsOutline
 CellTagsIndex->{
  "ExtendedExamples"->{
-  Cell[12692, 376, 487, 13, 70, "ExtendedExamplesSection",ExpressionUUID->"ca9cc5fd-67f1-ce42-8534-7c70c77a3af0",
+  Cell[15486, 452, 487, 13, 70, "ExtendedExamplesSection",ExpressionUUID->"d8b695ed-1156-a84d-b6d0-c759986e5019",
    CellTags->"ExtendedExamples",
-   CellID->133633943]}
+   CellID->118461673]}
  }
 *)
 (*CellTagsIndex
 CellTagsIndex->{
- {"ExtendedExamples", 127131, 2703}
+ {"ExtendedExamples", 130441, 2796}
  }
 *)
 (*NotebookFileOutline
 Notebook[{
 Cell[CellGroupData[{
-Cell[576, 22, 108, 1, 70, "ObjectName",ExpressionUUID->"5e6a1b83-2388-b444-a33f-2079217d30eb",
- CellID->62012587],
-Cell[687, 25, 826, 22, 70, "Usage",ExpressionUUID->"07bb295e-4893-8743-9360-1f59bc5ed674",
+Cell[576, 22, 109, 1, 70, "ObjectName",ExpressionUUID->"3ced58e0-8828-2442-87bf-dc00289c74c3",
  CellID->795955486],
-Cell[1516, 49, 445, 11, 70, "Notes",ExpressionUUID->"b321046d-b21b-da46-adad-bcb84ea3b4b1",
- CellID->438580223],
-Cell[1964, 62, 299, 5, 70, "Notes",ExpressionUUID->"32a33b09-f98e-c145-bdb0-1a958b469d32",
- CellID->274913363],
-Cell[2266, 69, 127, 1, 70, "Notes",ExpressionUUID->"46c4021c-7445-8540-aaa1-f7eaa9036486",
- CellID->148036001],
-Cell[2396, 72, 2237, 49, 70, "3ColumnTableMod",ExpressionUUID->"c5fca0c7-fd89-1749-b508-33e3feeb58eb",
- CellID->375251967]
-}, Open  ]],
-Cell[CellGroupData[{
-Cell[4670, 126, 457, 13, 70, "SeeAlsoSection",ExpressionUUID->"4bbaa2b1-11e0-9741-9520-5e8c3d6601ac",
+Cell[688, 25, 825, 22, 70, "Usage",ExpressionUUID->"2f7defbf-07b6-e046-9a4e-dbe809d8268c",
  CellID->21282668],
-Cell[5130, 141, 1082, 27, 70, "SeeAlso",ExpressionUUID->"bd82adc3-406b-a04f-9b5c-513e8a9de03c",
- CellID->903864497]
+Cell[1516, 49, 742, 20, 70, "Notes",ExpressionUUID->"d59468a1-cbb0-e54d-917e-c1c8a5e88a40",
+ CellID->438580223],
+Cell[2261, 71, 1290, 35, 70, "Notes",ExpressionUUID->"1a6e32d7-8ca0-d242-b9a0-010bd785b9b1",
+ CellID->274913363],
+Cell[3554, 108, 799, 19, 70, "Notes",ExpressionUUID->"0fa83cbb-f9f9-1a4d-bb0b-9710d8287ab3",
+ CellID->148036001],
+Cell[4356, 129, 127, 1, 70, "Notes",ExpressionUUID->"0b244dbf-9798-db4a-8ce3-77945212a5e2",
+ CellID->375251967],
+Cell[4486, 132, 2236, 49, 70, "3ColumnTableMod",ExpressionUUID->"a3ffd8b2-bf7c-1641-82e6-02e941796302",
+ CellID->62012587]
 }, Open  ]],
 Cell[CellGroupData[{
-Cell[6249, 173, 435, 12, 70, "TechNotesSection",ExpressionUUID->"2ed5bff6-fad4-4a44-9ad6-143831094df7",
- CellID->995624363],
-Cell[6687, 187, 268, 5, 70, "Tutorials",ExpressionUUID->"b04b0810-f8bf-e249-bb79-8b8385ee62d0",
- CellID->157685688]
+Cell[6759, 186, 458, 13, 70, "SeeAlsoSection",ExpressionUUID->"10b41014-19e9-544d-857f-3ac857da63dc",
+ CellID->903864497],
+Cell[7220, 201, 1082, 27, 70, "SeeAlso",ExpressionUUID->"e4f9367b-a11a-204a-919b-0c13476c583c",
+ CellID->995624363]
 }, Open  ]],
 Cell[CellGroupData[{
-Cell[6992, 197, 117, 1, 70, "MoreAboutSection",ExpressionUUID->"71f47da5-0207-894a-8c86-a282626524e1",
- CellID->784422060],
-Cell[7112, 200, 254, 5, 70, "MoreAbout",ExpressionUUID->"47dc890c-793c-b84f-beb4-c9664059c9f2",
- CellID->769367288]
+Cell[8339, 233, 435, 12, 70, "TechNotesSection",ExpressionUUID->"9f90c65f-3d78-804a-bdca-d3a9f1888683",
+ CellID->157685688],
+Cell[8777, 247, 268, 5, 70, "Tutorials",ExpressionUUID->"531caa38-6609-7f40-8bf4-b68f8e1b4c24",
+ CellID->784422060]
 }, Open  ]],
 Cell[CellGroupData[{
-Cell[7403, 210, 472, 13, 70, "RelatedLinksSection",ExpressionUUID->"59327b22-50a3-6e40-8cf1-72f94aea0170",
- CellID->513795024],
-Cell[7878, 225, 300, 5, 70, "RelatedLinks",ExpressionUUID->"1d52dfd0-e65d-e043-933d-39234da2b346",
+Cell[9082, 257, 117, 1, 70, "MoreAboutSection",ExpressionUUID->"66127fc9-7375-2543-b6fb-1f9a19138b95",
+ CellID->769367288],
+Cell[9202, 260, 254, 5, 70, "MoreAbout",ExpressionUUID->"8256fafc-1ffe-bb49-8f3d-89c3f0e035f6",
  CellID->659054211]
 }, Open  ]],
 Cell[CellGroupData[{
-Cell[8215, 235, 530, 14, 70, "ExamplesInitializationSection",ExpressionUUID->"d46fe92d-e9bb-3b4a-86cf-b9e638c1d65b",
- CellID->273265298],
-Cell[8748, 251, 191, 3, 70, "ExampleInitialization",ExpressionUUID->"541d36ea-2dd4-4449-8794-9f5b85926218",
- CellID->328292561]
+Cell[9493, 270, 472, 13, 70, "RelatedLinksSection",ExpressionUUID->"07e61dea-c482-774d-b3e2-50375166231b",
+ CellID->328292561],
+Cell[9968, 285, 448, 7, 70, "RelatedLinks",ExpressionUUID->"0f6d90a8-0e4e-6646-856f-ed8f97a9047c",
+ CellID->513795024],
+Cell[10419, 294, 439, 7, 70, "RelatedLinks",ExpressionUUID->"520a2821-ca5b-6748-94aa-0eb5f4bde999",
+ CellID->273265298]
 }, Open  ]],
 Cell[CellGroupData[{
-Cell[8976, 259, 442, 12, 70, "PrimaryExamplesSection",ExpressionUUID->"06402b41-25d2-ca4d-b410-de4031fffbb3",
- CellID->912058837],
-Cell[9421, 273, 297, 7, 70, "ExampleText",ExpressionUUID->"d29a5789-90f2-c346-ad67-55dd988ebcdc",
- CellID->566246036],
-Cell[9721, 282, 1983, 60, 70, "Input",ExpressionUUID->"6da4069e-9c9d-434b-b010-85c71308e15c",
+Cell[10895, 306, 530, 14, 70, "ExamplesInitializationSection",ExpressionUUID->"8c2271ae-26bf-274c-9610-1c03a5cf713d",
  CellID->640696776],
-Cell[11707, 344, 146, 1, 70, "ExampleText",ExpressionUUID->"a67e9afc-c1c0-be4d-aa0b-8cd85c4ca936",
- CellID->398670947],
-Cell[CellGroupData[{
-Cell[11878, 349, 370, 10, 70, "Input",ExpressionUUID->"331517f0-1645-1447-afbd-dc8894d62f62",
- CellID->746968364],
-Cell[12251, 361, 147, 2, 70, "Output",ExpressionUUID->"4d931174-b1e6-ae48-b715-8124a6973543",
- CellID->266332241]
-}, Open  ]],
-Cell[12413, 366, 242, 5, 70, "ExampleDelimiter",ExpressionUUID->"5d444c3c-4b53-f74a-8db9-f7cf4b8cf443",
- CellID->486770786]
+Cell[11428, 322, 191, 3, 70, "ExampleInitialization",ExpressionUUID->"cbc06efb-0816-d740-9e03-e90f8de08dab",
+ CellID->746968364]
 }, Open  ]],
 Cell[CellGroupData[{
-Cell[12692, 376, 487, 13, 70, "ExtendedExamplesSection",ExpressionUUID->"ca9cc5fd-67f1-ce42-8534-7c70c77a3af0",
- CellTags->"ExtendedExamples",
- CellID->133633943],
-Cell[CellGroupData[{
-Cell[13204, 393, 240, 5, 70, "ExampleSection",ExpressionUUID->"b017c8bf-6bb2-fb44-b108-e62f1539dda2",
- CellID->81098523],
-Cell[13447, 400, 297, 7, 70, "ExampleText",ExpressionUUID->"1e348557-b705-1e4e-8970-7cf37dabdd70",
- CellID->591882998],
-Cell[13747, 409, 1983, 60, 70, "Input",ExpressionUUID->"917d10cf-615b-9d49-af13-8db6fc8af744",
- CellID->605817087],
-Cell[15733, 471, 140, 1, 70, "ExampleText",ExpressionUUID->"ec807455-55bb-7c45-bdeb-9fdd0c6dcc73",
- CellID->751639782],
-Cell[CellGroupData[{
-Cell[15898, 476, 592, 17, 70, "Input",ExpressionUUID->"294e802d-260e-6a49-bcc1-a27af6008582",
+Cell[11656, 330, 442, 12, 70, "PrimaryExamplesSection",ExpressionUUID->"ed8e1e50-593a-8a4f-9c64-72a516aff639",
  CellID->742576559],
-Cell[16493, 495, 247, 6, 70, "Output",ExpressionUUID->"a34d6180-1b19-cb41-a926-74cd107b5c31",
- CellID->225411240]
-}, Open  ]],
-Cell[16755, 504, 242, 5, 70, "ExampleDelimiter",ExpressionUUID->"67f44114-e3af-a447-bd01-87da255afdba",
- CellID->101063913]
-}, Open  ]],
-Cell[17012, 512, 264, 5, 70, "ExampleSection",ExpressionUUID->"94cac77d-f579-c64d-9e18-b15a1a5bdec2",
- CellID->301966352],
+Cell[12101, 344, 297, 7, 70, "ExampleText",ExpressionUUID->"75ad6b9c-cd95-fb44-9103-d162d3082f4b",
+ CellID->486770786],
+Cell[12401, 353, 1983, 60, 70, "Input",ExpressionUUID->"5529d659-309f-4e43-9c9d-1a562938ae6c",
+ CellID->266332241],
+Cell[14387, 415, 260, 6, 70, "ExampleText",ExpressionUUID->"461949b1-62f7-f64a-97f9-3e5235b2b118",
+ CellID->912058837],
 Cell[CellGroupData[{
-Cell[17301, 521, 243, 5, 70, "ExampleSection",ExpressionUUID->"5e3a10b2-3413-074d-bd5d-2e79b0b3468a",
- CellID->119692109],
-Cell[CellGroupData[{
-Cell[17569, 530, 272, 5, 70, "ExampleSubsection",ExpressionUUID->"6b394dbd-ca31-e64d-b759-01005ca21e6f",
- CellID->203794026],
-Cell[17844, 537, 297, 7, 70, "ExampleText",ExpressionUUID->"bda398a0-4a18-8e42-b1c6-937f4f636c1a",
- CellID->285618145],
-Cell[18144, 546, 1983, 60, 70, "Input",ExpressionUUID->"115b3c59-65a3-a94d-80c5-cc01d0e26a82",
- CellID->835883874],
-Cell[20130, 608, 115, 1, 70, "ExampleText",ExpressionUUID->"3412d6b2-84b2-074d-9be6-89f22d9fe4f2",
- CellID->190214161],
-Cell[CellGroupData[{
-Cell[20270, 613, 426, 11, 70, "Input",ExpressionUUID->"33783597-ce83-f645-9a0b-2959639df726",
- CellID->924164164],
-Cell[20699, 626, 130, 2, 70, "Output",ExpressionUUID->"2244c89b-2489-5545-99f0-080b272a1b5f",
- CellID->462343490]
+Cell[14672, 425, 370, 10, 70, "Input",ExpressionUUID->"762d8ad0-7621-dc4a-9564-05a000d62304",
+ CellID->566246036],
+Cell[15045, 437, 147, 2, 70, "Output",ExpressionUUID->"6443b13b-15b7-3f48-b8b1-8c5d2e7c8871",
+ CellID->398670947]
 }, Open  ]],
-Cell[20844, 631, 242, 5, 70, "ExampleDelimiter",ExpressionUUID->"68a67b00-3015-2245-bffe-47e42b881c9d",
- CellID->796265477]
-}, Open  ]]
+Cell[15207, 442, 242, 5, 70, "ExampleDelimiter",ExpressionUUID->"3b997feb-fe21-1144-a507-2d0977be976f",
+ CellID->605817087]
 }, Open  ]],
 Cell[CellGroupData[{
-Cell[21135, 642, 248, 5, 70, "ExampleSection",ExpressionUUID->"55c10520-b2dd-d945-bae7-b77c3265fbbc",
- CellID->606280447],
-Cell[21386, 649, 297, 7, 70, "ExampleText",ExpressionUUID->"889970fc-b478-f44e-a4a5-96b410e2e9c4",
- CellID->602170103],
-Cell[21686, 658, 1983, 60, 70, "Input",ExpressionUUID->"454ffdc9-ed9a-9640-859e-23201ee2701c",
- CellID->173333894],
-Cell[23672, 720, 173, 3, 70, "ExampleText",ExpressionUUID->"55ee8185-28df-394c-b66c-bd3994a14643",
- CellID->730635446],
-Cell[CellGroupData[{
-Cell[23870, 727, 1263, 36, 70, "Input",ExpressionUUID->"491d53b9-3eef-474b-bf91-d6c4c8779837",
- CellID->545059763],
-Cell[25136, 765, 40010, 663, 70, "Output",ExpressionUUID->"e90e6f68-0e7b-cb4d-98c8-fcd95f78a47f",
- CellID->536590825]
-}, Open  ]],
-Cell[65161, 1431, 242, 5, 70, "ExampleDelimiter",ExpressionUUID->"b786f2fd-9d2d-ab4e-aa14-d95a2674bf1d",
- CellID->140819136]
-}, Open  ]],
-Cell[CellGroupData[{
-Cell[65440, 1441, 256, 5, 70, "ExampleSection",ExpressionUUID->"8b22c782-c64a-d841-a21c-28992faa7aa6",
- CellID->5948239],
-Cell[65699, 1448, 296, 7, 70, "ExampleText",ExpressionUUID->"03597b91-0bcc-5248-bf6c-3c196b7254a5",
- CellID->18592028],
-Cell[65998, 1457, 1983, 60, 70, "Input",ExpressionUUID->"46a8430c-7091-cf43-b768-64e1a1f93cab",
- CellID->217253826],
-Cell[67984, 1519, 134, 1, 70, "ExampleText",ExpressionUUID->"bce667d0-604e-524a-8585-a9474b6978f2",
- CellID->208701964],
-Cell[CellGroupData[{
-Cell[68143, 1524, 633, 18, 70, "Input",ExpressionUUID->"915d572b-0314-6246-9c7e-5082b9da375b",
- CellID->978704618],
-Cell[68779, 1544, 129, 2, 70, "Output",ExpressionUUID->"bdc6c309-b213-3e4f-a006-24f95bd1072f",
- CellID->329699878]
-}, Open  ]],
-Cell[68923, 1549, 242, 5, 70, "ExampleDelimiter",ExpressionUUID->"6aa2b382-f271-a84e-822c-93fdaeaa0810",
- CellID->120860469]
-}, Open  ]],
-Cell[CellGroupData[{
-Cell[69202, 1559, 251, 5, 70, "ExampleSection",ExpressionUUID->"d3a9b5de-7dcd-b346-beeb-b6f4c989188b",
- CellID->773959121],
-Cell[69456, 1566, 297, 7, 70, "ExampleText",ExpressionUUID->"06e4dc93-526b-6d46-8f38-e5fdacef5db4",
- CellID->167313628],
-Cell[69756, 1575, 1983, 60, 70, "Input",ExpressionUUID->"9edddbd9-ad10-3b43-98f8-4d875be329e6",
- CellID->720978411],
-Cell[71742, 1637, 126, 1, 70, "ExampleText",ExpressionUUID->"cc23db77-5d98-fc4d-b1ed-dda6045989fe",
- CellID->142677083],
-Cell[CellGroupData[{
-Cell[71893, 1642, 323, 9, 70, "Input",ExpressionUUID->"246bc766-b9ca-7643-b99e-9f20ff5d9590",
- CellID->385460452],
-Cell[72219, 1653, 252, 5, 70, "Message",ExpressionUUID->"51b4f245-9431-6b4a-bf39-a882be4f33fc",
- CellID->123998968],
-Cell[72474, 1660, 4600, 93, 70, "Output",ExpressionUUID->"4993094f-f8ca-0c41-8f14-ace9f7bf8385",
- CellID->752423261]
-}, Open  ]],
-Cell[77089, 1756, 241, 5, 70, "ExampleDelimiter",ExpressionUUID->"d4d43400-2f86-1d47-8585-a45635d76c96",
- CellID->23370443]
-}, Open  ]],
-Cell[77345, 1764, 256, 5, 70, "ExampleSection",ExpressionUUID->"d6be3e86-0728-474d-93e0-7f979e6fa6b6",
- CellID->407172844],
-Cell[CellGroupData[{
-Cell[77626, 1773, 249, 5, 70, "ExampleSection",ExpressionUUID->"6c6969cc-fe65-c142-b31f-218c9de7a637",
- CellID->396062963],
-Cell[77878, 1780, 297, 7, 70, "ExampleText",ExpressionUUID->"7a967011-3a4c-de41-a81d-5848857473ef",
- CellID->368186936],
-Cell[78178, 1789, 1983, 60, 70, "Input",ExpressionUUID->"c375c3b7-3b75-4b46-ad32-17aeebc2fda6",
- CellID->224740908],
-Cell[80164, 1851, 167, 3, 70, "ExampleText",ExpressionUUID->"27bf49cf-015a-054a-8c38-64d7e94ba88a",
- CellID->223728309],
-Cell[CellGroupData[{
-Cell[80356, 1858, 1242, 36, 70, "Input",ExpressionUUID->"f935700b-d9ec-d946-8549-75c5588d1082",
- CellID->377714445],
-Cell[81601, 1896, 41754, 691, 70, "Output",ExpressionUUID->"d0cb9819-ddae-7c4a-a027-69580b295414",
- CellID->249542034]
-}, Open  ]],
-Cell[123370, 2590, 241, 5, 70, "ExampleDelimiter",ExpressionUUID->"23503431-1328-3b4e-84c8-8c99e86a4cfc",
- CellID->16309544]
-}, Open  ]]
-}, Open  ]],
-Cell[CellGroupData[{
-Cell[123660, 2601, 110, 1, 70, "MetadataSection",ExpressionUUID->"367e1b61-988f-5841-ae9a-1d429542ed0a",
- CellID->108463486],
-Cell[123773, 2604, 474, 11, 70, "History",ExpressionUUID->"9b711ea9-6cde-2b47-9c93-a4f35f2afbd4",
+Cell[15486, 452, 487, 13, 70, "ExtendedExamplesSection",ExpressionUUID->"d8b695ed-1156-a84d-b6d0-c759986e5019",
+ CellTags->"ExtendedExamples",
  CellID->118461673],
 Cell[CellGroupData[{
-Cell[124272, 2619, 483, 13, 70, "CategorizationSection",ExpressionUUID->"df83c543-280e-e046-a1c0-7e563f8d8532",
+Cell[15998, 469, 241, 5, 70, "ExampleSection",ExpressionUUID->"69a8c9d7-84f7-0748-ab2b-3f9a6d4b47dc",
+ CellID->835883874],
+Cell[16242, 476, 297, 7, 70, "ExampleText",ExpressionUUID->"6ef7868c-f0ba-5146-9782-3ca733342860",
+ CellID->101063913],
+Cell[16542, 485, 1983, 60, 70, "Input",ExpressionUUID->"038beabe-0cad-5247-943e-2f006175b536",
+ CellID->225411240],
+Cell[18528, 547, 139, 1, 70, "ExampleText",ExpressionUUID->"2f3d3adf-f3e9-a144-b40a-b5eb33d5acb1",
+ CellID->81098523],
+Cell[CellGroupData[{
+Cell[18692, 552, 592, 17, 70, "Input",ExpressionUUID->"df940890-da53-db44-a9d3-fb8de8e66497",
+ CellID->591882998],
+Cell[19287, 571, 247, 6, 70, "Output",ExpressionUUID->"3ecbdcc8-520d-af4a-b5aa-22bf59be435f",
+ CellID->751639782]
+}, Open  ]],
+Cell[19549, 580, 242, 5, 70, "ExampleDelimiter",ExpressionUUID->"d44d3fc6-2d28-5a4a-91f8-b6da90f18048",
+ CellID->301966352]
+}, Open  ]],
+Cell[19806, 588, 264, 5, 70, "ExampleSection",ExpressionUUID->"ddeae707-91d5-424f-acfc-7250e41275a8",
+ CellID->924164164],
+Cell[CellGroupData[{
+Cell[20095, 597, 243, 5, 70, "ExampleSection",ExpressionUUID->"e0f98985-e22d-f449-b8d5-275f14fb8383",
+ CellID->545059763],
+Cell[CellGroupData[{
+Cell[20363, 606, 272, 5, 70, "ExampleSubsection",ExpressionUUID->"32e3eb99-5a03-2d48-b745-a7af3c57b871",
+ CellID->173333894],
+Cell[20638, 613, 297, 7, 70, "ExampleText",ExpressionUUID->"19fc9a51-9436-e74a-8113-36ba96598519",
+ CellID->796265477],
+Cell[20938, 622, 1983, 60, 70, "Input",ExpressionUUID->"38c47cb7-9bf1-8a45-a5a7-1d9be2d49a85",
+ CellID->462343490],
+Cell[22924, 684, 115, 1, 70, "ExampleText",ExpressionUUID->"c7c62b0d-26f2-e34d-b725-50d781c60d41",
+ CellID->203794026],
+Cell[CellGroupData[{
+Cell[23064, 689, 426, 11, 70, "Input",ExpressionUUID->"ac7ee071-e263-4242-a8eb-aa4386f3cb93",
+ CellID->285618145],
+Cell[23493, 702, 130, 2, 70, "Output",ExpressionUUID->"ae47cf2c-7464-4e47-8d9e-cfd69af639fc",
+ CellID->190214161]
+}, Open  ]],
+Cell[23638, 707, 242, 5, 70, "ExampleDelimiter",ExpressionUUID->"b9200698-195c-7b48-a9b8-ee6f779469c2",
+ CellID->119692109]
+}, Open  ]]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[23929, 718, 248, 5, 70, "ExampleSection",ExpressionUUID->"9f50b44b-de9f-664c-ab48-d23aa6e6dcdc",
+ CellID->978704618],
+Cell[24180, 725, 297, 7, 70, "ExampleText",ExpressionUUID->"62f92849-a4ac-a94a-8728-26912ea8c292",
+ CellID->140819136],
+Cell[24480, 734, 1983, 60, 70, "Input",ExpressionUUID->"36b21ce9-632a-b34f-ac4f-2c47dc514a98",
+ CellID->536590825],
+Cell[26466, 796, 378, 9, 70, "ExampleText",ExpressionUUID->"9ad0f998-1db1-1a4e-8f60-525951499b39",
+ CellID->606280447],
+Cell[CellGroupData[{
+Cell[26869, 809, 1263, 36, 70, "Input",ExpressionUUID->"f3fbb393-45dd-1149-a62f-4ab8b4ca86f7",
+ CellID->602170103],
+Cell[28135, 847, 40010, 663, 70, "Output",ExpressionUUID->"2508e416-0619-9046-b2bd-560724d70267",
+ CellID->730635446]
+}, Open  ]],
+Cell[68160, 1513, 242, 5, 70, "ExampleDelimiter",ExpressionUUID->"ed2596fc-729f-a442-bc0e-8ef525dd83d7",
+ CellID->217253826]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[68439, 1523, 258, 5, 70, "ExampleSection",ExpressionUUID->"9755be24-f2e6-9649-98b4-c0b12e45a938",
+ CellID->385460452],
+Cell[68700, 1530, 297, 7, 70, "ExampleText",ExpressionUUID->"2a22fce4-3b0b-1742-8b60-e1870947f070",
+ CellID->120860469],
+Cell[69000, 1539, 1983, 60, 70, "Input",ExpressionUUID->"a3be32fa-0a5c-7247-a720-c78fe3d252d1",
+ CellID->329699878],
+Cell[70986, 1601, 132, 1, 70, "ExampleText",ExpressionUUID->"1d1ae6b9-4a49-be4c-a389-688102eb9609",
+ CellID->5948239],
+Cell[CellGroupData[{
+Cell[71143, 1606, 632, 18, 70, "Input",ExpressionUUID->"8348eb30-b935-234a-ac72-6cfc3c22991e",
+ CellID->18592028],
+Cell[71778, 1626, 129, 2, 70, "Output",ExpressionUUID->"75f60de7-c7de-5f4b-a92e-2812abae19d5",
+ CellID->208701964]
+}, Open  ]],
+Cell[71922, 1631, 242, 5, 70, "ExampleDelimiter",ExpressionUUID->"c69cdd3d-8f52-4b48-b1d8-12abbb022e7d",
+ CellID->720978411]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[72201, 1641, 251, 5, 70, "ExampleSection",ExpressionUUID->"44b7425d-4228-134a-8875-7400ec13f752",
+ CellID->224740908],
+Cell[72455, 1648, 296, 7, 70, "ExampleText",ExpressionUUID->"b7d1cc80-87a4-674e-a21c-8b5b4a4df402",
+ CellID->23370443],
+Cell[72754, 1657, 1983, 60, 70, "Input",ExpressionUUID->"95e8fc47-78c2-4f4c-a394-347412bf62eb",
+ CellID->263261165],
+Cell[74740, 1719, 438, 12, 70, "ExampleText",ExpressionUUID->"224dc38f-bbd2-3649-99d3-d93b35438d2c",
+ CellID->773959121],
+Cell[CellGroupData[{
+Cell[75203, 1735, 322, 9, 70, "Input",ExpressionUUID->"bcdde714-9860-5749-b713-5a7f6522078a",
+ CellID->31069000],
+Cell[75528, 1746, 252, 5, 70, "Message",ExpressionUUID->"da4d7cf5-1947-584b-ace9-a3b1a458bc09",
+ CellID->167313628],
+Cell[75783, 1753, 4600, 93, 70, "Output",ExpressionUUID->"3ea7da2e-95d9-4d4e-91ea-dfda3d87ac37",
+ CellID->142677083]
+}, Open  ]],
+Cell[80398, 1849, 242, 5, 70, "ExampleDelimiter",ExpressionUUID->"f7b02630-05c8-4149-947e-0dd36e563606",
+ CellID->407172844]
+}, Open  ]],
+Cell[80655, 1857, 256, 5, 70, "ExampleSection",ExpressionUUID->"03165a78-abcb-9d48-9254-3974d35e1e76",
+ CellID->377714445],
+Cell[CellGroupData[{
+Cell[80936, 1866, 249, 5, 70, "ExampleSection",ExpressionUUID->"0784be11-8487-ab41-96e7-0178c0828740",
+ CellID->108463486],
+Cell[81188, 1873, 296, 7, 70, "ExampleText",ExpressionUUID->"0baec089-6c27-834a-8d5a-1775d3f8eb98",
+ CellID->16309544],
+Cell[81487, 1882, 1983, 60, 70, "Input",ExpressionUUID->"c69ad5aa-027b-764a-9c3e-9803b0a29b2f",
+ CellID->249542034],
+Cell[83473, 1944, 167, 3, 70, "ExampleText",ExpressionUUID->"ca7e7a21-62ab-dd4a-b96a-d3fd837e0331",
+ CellID->396062963],
+Cell[CellGroupData[{
+Cell[83665, 1951, 1242, 36, 70, "Input",ExpressionUUID->"f3a7fc43-dc38-7c40-ad40-aff5af5735f2",
+ CellID->368186936],
+Cell[84910, 1989, 41754, 691, 70, "Output",ExpressionUUID->"5bcbe85c-4b0f-0f4f-babf-c0cab7832ba8",
+ CellID->223728309]
+}, Open  ]],
+Cell[126679, 2683, 242, 5, 70, "ExampleDelimiter",ExpressionUUID->"20240237-5730-964c-8309-6c5ddd90a6fe",
+ CellID->133633943]
+}, Open  ]]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[126970, 2694, 109, 1, 70, "MetadataSection",ExpressionUUID->"a2ff8adc-9b12-e942-a90b-763576ee4d1c",
  CellID->57156342],
-Cell[124758, 2634, 134, 2, 70, "Categorization",ExpressionUUID->"423ec9b7-1327-ab4e-a7e0-c4c7a1b6c170",
+Cell[127082, 2697, 474, 11, 70, "History",ExpressionUUID->"a52ab203-ad2f-fb49-acca-a5d55f6b1a32",
  CellID->239999067],
-Cell[124895, 2638, 158, 2, 70, "Categorization",ExpressionUUID->"4aa938e2-81b3-7648-8432-9ddccc94fb46",
+Cell[CellGroupData[{
+Cell[127581, 2712, 483, 13, 70, "CategorizationSection",ExpressionUUID->"90d891bf-bcac-5d45-91f0-dcebaaaea576",
  CellID->30816644],
-Cell[125056, 2642, 156, 2, 70, "Categorization",ExpressionUUID->"79cbdd1f-bebe-064d-a2fe-a368a9609186",
+Cell[128067, 2727, 134, 2, 70, "Categorization",ExpressionUUID->"af6e31c0-2466-6142-af9d-807ba34d12de",
  CellID->363499602],
-Cell[125215, 2646, 168, 2, 70, "Categorization",ExpressionUUID->"49978bf1-36a1-c840-8630-47032dee0ebd",
- CellID->540741801]
-}, Closed]],
-Cell[CellGroupData[{
-Cell[125420, 2653, 110, 1, 70, "KeywordsSection",ExpressionUUID->"db31c29b-96b0-ad4a-885e-ec60e03b7507",
- CellID->815490952],
-Cell[125533, 2656, 99, 1, 70, "Keywords",ExpressionUUID->"a48fc8dd-b721-4a45-9eb5-88b7ad232b75",
+Cell[128204, 2731, 159, 2, 70, "Categorization",ExpressionUUID->"1ea4b417-9ad3-0b42-8e84-79ba5db1f467",
+ CellID->540741801],
+Cell[128366, 2735, 156, 2, 70, "Categorization",ExpressionUUID->"59245d85-dbc1-cd48-83fc-c2c21a0fb14c",
  CellID->693135175],
-Cell[125635, 2659, 110, 1, 70, "Keywords",ExpressionUUID->"55851951-3ccc-f54a-b234-5380f2f63a07",
- CellID->555213036],
-Cell[125748, 2662, 110, 1, 70, "Keywords",ExpressionUUID->"3a277d04-4acf-9245-80c4-719076adeefe",
- CellID->744715262]
+Cell[128525, 2739, 168, 2, 70, "Categorization",ExpressionUUID->"6c88c4ea-be55-bf47-b100-faa716e55884",
+ CellID->555213036]
 }, Closed]],
 Cell[CellGroupData[{
-Cell[125895, 2668, 119, 1, 70, "TemplatesSection",ExpressionUUID->"6c786a2a-7734-a943-bb83-9674be2a9a5c",
- CellID->291445620],
-Cell[126017, 2671, 148, 2, 70, "Template",ExpressionUUID->"7203b527-cc93-6940-a918-c08faf536727",
- CellID->598595534],
-Cell[126168, 2675, 137, 2, 70, "Template",ExpressionUUID->"f0237056-0556-844e-9ee4-978d31bb3013",
+Cell[128730, 2746, 110, 1, 70, "KeywordsSection",ExpressionUUID->"fb9db659-6ced-af46-b369-35b2e6255143",
  CellID->211548113],
-Cell[126308, 2679, 135, 2, 70, "Template",ExpressionUUID->"a21b700a-9ddb-eb49-89cf-6bb4ffd5669e",
+Cell[128843, 2749, 99, 1, 70, "Keywords",ExpressionUUID->"64a0670d-435e-2a4f-a46c-7e36d26f6024",
+ CellID->744715262],
+Cell[128945, 2752, 110, 1, 70, "Keywords",ExpressionUUID->"ae41538d-26b3-8547-a5dd-51a93dd22295",
+ CellID->815490952],
+Cell[129058, 2755, 110, 1, 70, "Keywords",ExpressionUUID->"ca03e1a3-b1e2-8a40-9f39-bf464cbf7d59",
+ CellID->598595534]
+}, Closed]],
+Cell[CellGroupData[{
+Cell[129205, 2761, 119, 1, 70, "TemplatesSection",ExpressionUUID->"85a92660-0bca-f441-91fa-8d5b5e0a4712",
+ CellID->200131146],
+Cell[129327, 2764, 148, 2, 70, "Template",ExpressionUUID->"5f7b2bc8-869a-d441-aa00-f9f9199efc79",
  CellID->911656522],
-Cell[126446, 2683, 137, 2, 70, "Template",ExpressionUUID->"179eb527-b577-e14e-9a27-b202f8dc559a",
- CellID->494796665]
+Cell[129478, 2768, 137, 2, 70, "Template",ExpressionUUID->"adedfdcd-3250-304b-93e4-cd41d5f583ed",
+ CellID->494796665],
+Cell[129618, 2772, 135, 2, 70, "Template",ExpressionUUID->"5e5b4a29-3ab1-a94a-af5d-795decd06298",
+ CellID->291445620],
+Cell[129756, 2776, 137, 2, 70, "Template",ExpressionUUID->"6211212f-0a58-d044-9fea-fe16af929d24",
+ CellID->102805185]
 }, Closed]]
 }, Open  ]]
 }

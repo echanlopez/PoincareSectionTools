@@ -10,10 +10,10 @@
 NotebookFileLineBreakTest
 NotebookFileLineBreakTest
 NotebookDataPosition[       154,          7]
-NotebookDataLength[    611381,      10575]
-NotebookOptionsPosition[    604053,      10417]
-NotebookOutlinePosition[    604560,      10436]
-CellTagsIndexPosition[    604517,      10433]
+NotebookDataLength[    623517,      10900]
+NotebookOptionsPosition[    614994,      10722]
+NotebookOutlinePosition[    615501,      10741]
+CellTagsIndexPosition[    615458,      10738]
 WindowTitle->PoincareSectionTools: Examples
 WindowFrame->Normal*)
 
@@ -22,47 +22,78 @@ Notebook[{
 
 Cell[CellGroupData[{
 Cell["PoincareSectionTools: Examples", "Title",
- CellID->637590438,ExpressionUUID->"a964c78d-fa9b-6346-bd20-cb23285c7e01"],
+ CellID->637590438,ExpressionUUID->"76f9f0c2-94a3-6447-bbf6-30f544a5c5d2"],
 
 Cell["Four Hamiltonian systems with two degrees of freedom", "Subtitle",
- CellID->120837362,ExpressionUUID->"5d69c532-fe20-4f48-9c89-1ad561374391"],
+ CellID->120837362,ExpressionUUID->"de98cebe-4fbc-3748-b9ed-5aecc3947802"],
 
 Cell["E. Chan-L\[OAcute]pez", "Author",
- CellID->308837723,ExpressionUUID->"cf9207f6-32e8-7945-afba-102a32c25488"],
+ CellID->308837723,ExpressionUUID->"af07e292-e91d-b649-984b-99d28177e9ba"],
 
 Cell["Load the paclet:", "Text",
- CellID->335385833,ExpressionUUID->"01fca3d5-fddb-3243-915c-9c25e2f9a3cc"],
+ CellID->335385833,ExpressionUUID->"a9949bd7-6fe8-7e41-a21a-5343b54af302"],
 
 Cell[BoxData[
  RowBox[{"Needs", "[", "\"\<EChanLopez`PoincareSectionTools`\>\"", 
   "]"}]], "Input",
  CellLabel->"In[1]:=",
- CellID->956574856,ExpressionUUID->"c8ae3ae5-6d8a-304f-9a03-ca9af5a79817"],
+ CellID->956574856,ExpressionUUID->"e49dc5c9-ee45-3e4d-943a-18a0dd5ac204"],
 
 Cell[CellGroupData[{
 
 Cell["The H\[EAcute]non-Heiles System", "Section",
- CellID->597985587,ExpressionUUID->"fbc566bf-d83b-df4a-9f5e-2acaa08e833c"],
+ CellID->597985587,ExpressionUUID->"e876a50e-7fa2-d247-ad3d-53dc98448d1b"],
 
 Cell[TextData[{
- "The system of H\[EAcute]non and Heiles (1964) models the motion of a star \
-in the plane of symmetry of a galaxy. Its orbits are bounded near the origin \
-up to the energy ",
+ ButtonBox["H\[EAcute]non and Heiles (1964)",
+  BaseStyle->"Hyperlink",
+  ButtonData->{
+    URL["https://doi.org/10.1086/109234"], None}],
+ " asked if the motion of a star in a galaxy with an axis of symmetry has a \
+further integral besides the energy and the angular momentum. After the \
+reduction by the symmetry, the star moves in a plane, and they chose the \
+potential ",
+ Cell[BoxData[
+  RowBox[{
+   StyleBox["V", "TI"], "=", 
+   RowBox[{
+    FractionBox[
+     RowBox[{
+      SuperscriptBox[
+       StyleBox["x", "TI"], "2"], "+", 
+      SuperscriptBox[
+       StyleBox["y", "TI"], "2"]}], "2"], "+", 
+    RowBox[{
+     SuperscriptBox[
+      StyleBox["x", "TI"], "2"], 
+     StyleBox["y", "TI"]}], "-", 
+    FractionBox[
+     SuperscriptBox[
+      StyleBox["y", "TI"], "3"], "3"]}]}]], "InlineFormula",ExpressionUUID->
+  "bf7dd163-643f-5346-a932-e009303fe539"],
+ " as a simple model."
+}], "Text",
+ CellID->838829766,ExpressionUUID->"e3c78412-4298-814e-9f97-461268ebb3a7"],
+
+Cell[TextData[{
+ "The potential has a minimum at the origin and three saddle points of energy \
+",
  Cell[BoxData[
   RowBox[{"1", "/", "6"}]], "InlineFormula",ExpressionUUID->
-  "1633b3b0-eb31-b444-953f-9986b953c803"],
- ". Define it at the energy ",
+  "8413bbec-f8fc-3b4b-aa00-5e4d5338c9b8"],
+ ". Below that energy an orbit near the origin is bounded. Define the system \
+at the energy ",
  Cell[BoxData[
   RowBox[{"1", "/", "8"}]], "InlineFormula",ExpressionUUID->
-  "1b4b34d7-df8b-0f42-a3db-d5de548ede8d"],
+  "2f9c032c-5a10-9443-a1aa-b8ae849750ad"],
  ", with the section ",
  Cell[BoxData[
   RowBox[{
-   StyleBox["x", "TI"], "==", "0"}]], "InlineFormula",ExpressionUUID->
-  "f9a8d1aa-b297-ac4d-9094-fa4a12bb9383"],
+   StyleBox["x", "TI"], "=", "0"}]], "InlineFormula",ExpressionUUID->
+  "51d9bcc6-2c8c-0c44-ab8c-89c58a45e231"],
  ":"
 }], "Text",
- CellID->838829766,ExpressionUUID->"fabb05a2-4602-5e4d-9576-7330d49cdc74"],
+ CellID->401447314,ExpressionUUID->"8ea1e833-2506-c64c-b394-7634e0352e37"],
 
 Cell[BoxData[
  RowBox[{
@@ -124,10 +155,33 @@ Cell[BoxData[
        RowBox[{"y", "[", "t", "]"}], ",", 
        RowBox[{"py", "[", "t", "]"}]}], "}"}]}], "]"}]}], ";"}]], "Input",
  CellLabel->"In[2]:=",
- CellID->753146884,ExpressionUUID->"956b6a9a-7d3f-2e48-8861-66fc24910e65"],
+ CellID->753146884,ExpressionUUID->"8dff8de8-d5d7-3e42-a8fc-3f4342361511"],
 
-Cell["Open the panel. Each click adds an orbit:", "Text",
- CellID->401447314,ExpressionUUID->"5e5915aa-8b25-0947-a8cc-501474153604"],
+Cell[TextData[{
+ "The energy relation over a point is ",
+ Cell[BoxData[
+  RowBox[{
+   FractionBox[
+    SubsuperscriptBox[
+     StyleBox["p", "TI"], 
+     StyleBox["x", "TI"], "2"], "2"], "=", 
+   RowBox[{
+    StyleBox["E", "TI"], "-", 
+    FractionBox[
+     RowBox[{
+      SuperscriptBox[
+       StyleBox["y", "TI"], "2"], "+", 
+      SubsuperscriptBox[
+       StyleBox["p", "TI"], 
+       StyleBox["y", "TI"], "2"]}], "2"], "+", 
+    FractionBox[
+     SuperscriptBox[
+      StyleBox["y", "TI"], "3"], "3"]}]}]], "InlineFormula",ExpressionUUID->
+  "be970eed-af97-a84d-8c21-d3b11cd1039c"],
+ ", so the admissible region is where the right side is not negative. Open \
+the panel. Each click inside the dashed curve adds an orbit:"
+}], "Text",
+ CellID->573555923,ExpressionUUID->"79053863-13ab-7f42-a69f-f6cb6233d00f"],
 
 Cell[CellGroupData[{
 
@@ -154,7 +208,7 @@ Cell[BoxData[
           RowBox[{"-", "0.4"}], ",", "0.4", ",", "0.1"}], "}"}]}], "]"}]}], 
      "]"}]}]}], "]"}]], "Input",
  CellLabel->"In[3]:=",
- CellID->697639557,ExpressionUUID->"182c6ec8-ff6b-5d4d-8009-a656b7875a6e"],
+ CellID->697639557,ExpressionUUID->"b3daa8f5-0fca-bb42-951b-785b4e6d8f61"],
 
 Cell[BoxData[
  GraphicsBox[
@@ -2066,13 +2120,21 @@ l+tRSwIAAAAAAAAAAAAAAAAAAAAAAAAA0Lj+L0M0JnA=
   ImageSizeRaw->{880., 552.5},
   PlotRange->{{0, 880.}, {0, 552.5}}]], "Output",
  CellLabel->"Out[3]=",
- CellID->742584224,ExpressionUUID->"32fee3b6-b90c-3947-9e25-0a3fbc203f3c"]
+ CellID->742584224,ExpressionUUID->"d2d9d399-c06b-a547-9d56-9a4a6591483b"]
 }, Open  ]],
+
+Cell["\<\
+With a further integral all the crossings would lie on curves. Some orbits do \
+so: they cover invariant tori, and their curves surround elliptic periodic \
+orbits. Others are scattered over an area, which is numerical evidence that \
+no further integral exists.\
+\>", "Text",
+ CellID->659127415,ExpressionUUID->"d18dd69c-e6be-c641-9503-624baf30ed49"],
 
 Cell["\<\
 The same section without the panel, with its main periodic orbits:\
 \>", "Text",
- CellID->573555923,ExpressionUUID->"fb91a559-a201-1a49-bd7a-705ae31adef1"],
+ CellID->226841840,ExpressionUUID->"d5d6a138-d2cf-cd43-ae26-23b2bc788c07"],
 
 Cell[CellGroupData[{
 
@@ -2127,7 +2189,7 @@ Cell[BoxData[{
   RowBox[{"orbits", ",", "main", ",", 
    RowBox[{"ImageSize", "->", "440"}]}], "]"}]}], "Input",
  CellLabel->"In[4]:=",
- CellID->595983191,ExpressionUUID->"58a700e4-5d34-f140-9474-ddf172f7db71"],
+ CellID->595983191,ExpressionUUID->"bf667a25-7527-c34c-93cf-25eb0f4674ce"],
 
 Cell[BoxData[
  GraphicsBox[
@@ -3386,13 +3448,24 @@ yCQAAAAAAAAAAAAAAAAAAEAt/x2VHz/P
   ImageSizeRaw->{440., 431.},
   PlotRange->{{0, 440.}, {0, 431.}}]], "Output",
  CellLabel->"Out[4]=",
- CellID->520395733,ExpressionUUID->"48c87491-1859-634a-ac18-7b4048085c5c"]
+ CellID->520395733,ExpressionUUID->"08ebb0e9-422e-e741-8f6f-36c7eccb6fbe"]
 }, Open  ]],
 
-Cell["\<\
-Distinguish a regular and a chaotic orbit with the chaos indicators:\
-\>", "Text",
- CellID->659127415,ExpressionUUID->"c1f111a5-5ace-4949-bab9-49e8d939efa0"],
+Cell[TextData[{
+ "The chaos indicators measure how fast two close states separate, \
+exponentially for a chaotic orbit and linearly for a regular one (",
+ ButtonBox["Benettin et al. (1980)",
+  BaseStyle->"Hyperlink",
+  ButtonData->{
+    URL["https://doi.org/10.1007/BF02128236"], None}],
+ ", ",
+ ButtonBox["Skokos, Bountis and Antonopoulos (2007)",
+  BaseStyle->"Hyperlink",
+  ButtonData->{
+    URL["https://doi.org/10.1016/j.physd.2007.04.004"], None}],
+ "). Classify an orbit of each kind:"
+}], "Text",
+ CellID->544659970,ExpressionUUID->"f0802265-8803-d944-b5b4-67db1634497f"],
 
 Cell[CellGroupData[{
 
@@ -3413,28 +3486,80 @@ Cell[BoxData[
       RowBox[{
        RowBox[{"-", "0.25"}], ",", "0."}], "}"}]}], "}"}]}], "]"}]], "Input",
  CellLabel->"In[5]:=",
- CellID->890710199,ExpressionUUID->"02d7dd16-baf6-194d-a4db-8db5bab503a5"],
+ CellID->890710199,ExpressionUUID->"2896f042-0b38-c34e-bf81-76f1fcf681d9"],
 
 Cell[BoxData[
  RowBox[{"{", 
   RowBox[{"\<\"Regular\"\>", ",", "\<\"Chaotic\"\>"}], "}"}]], "Output",
  CellLabel->"Out[5]=",
- CellID->408073964,ExpressionUUID->"c94f1c73-f320-4b4e-a99e-70791eb67482"]
+ CellID->408073964,ExpressionUUID->"ee3cb0eb-4dc5-684e-be37-de924c5f7d01"]
 }, Open  ]]
 }, Open  ]],
 
 Cell[CellGroupData[{
 
 Cell["The Swing-Spring", "Section",
- CellID->226841840,ExpressionUUID->"d573b7d1-ccef-3144-a55b-215a63d6bdc8"],
+ CellID->149000203,ExpressionUUID->"ed3ff883-2b1e-8046-9914-4bdcaf2ac32c"],
 
-Cell["\<\
-The swing-spring is an elastic pendulum with a resonance 1:2 between its \
-swinging and its springing modes. Its distance to the point of suspension \
-appears with a square root, and the relation for the missing momentum is \
-still quadratic:\
-\>", "Text",
- CellID->544659970,ExpressionUUID->"7a13f82a-2861-2041-b5f1-10cf649f4bc0"],
+Cell[TextData[{
+ "The swing-spring is a mass that hangs from a spring and moves in a vertical \
+plane (",
+ ButtonBox["Lowenstein (2012)",
+  BaseStyle->"Hyperlink",
+  ButtonData->{
+    URL["https://doi.org/10.1017/CBO9780511793721"], None}],
+ ", ",
+ ButtonBox["van der Weele and de Kleine (1996)",
+  BaseStyle->"Hyperlink",
+  ButtonData->{
+    URL["https://doi.org/10.1016/0378-4371(95)00426-2"], None}],
+ "). The mass and the gravity are ",
+ Cell[BoxData[
+ "1"], "InlineFormula",ExpressionUUID->"45e4ce8f-b98c-2b4f-a3c7-3be1e502bb32"],
+ ", the stiffness is ",
+ Cell[BoxData[
+ "4"], "InlineFormula",ExpressionUUID->"cf0f3b1e-0e07-8b43-90a1-a99350d4e032"],
+ " and the natural length is ",
+ Cell[BoxData[
+  RowBox[{"3", "/", "4"}]], "InlineFormula",ExpressionUUID->
+  "8cc6557d-fa55-f54e-84b7-a8668f2b97d4"],
+ ". The point of suspension is at ",
+ Cell[BoxData[
+  RowBox[{
+   StyleBox["z", "TI"], "=", "1"}]], "InlineFormula",ExpressionUUID->
+  "3ed84556-5e35-7f44-b323-d811d4370cb2"],
+ ", and the weight stretches the spring to the length ",
+ Cell[BoxData[
+ "1"], "InlineFormula",ExpressionUUID->"a26349ae-758f-8840-bb19-f6922ca38f50"],
+ ", so the equilibrium is at the origin, with energy ",
+ Cell[BoxData[
+ "0"], "InlineFormula",ExpressionUUID->"58ea3d46-eca8-c444-9a6c-d7516afcede1"],
+ "."
+}], "Text",
+ CellID->643201977,ExpressionUUID->"6fc5ae61-d9c0-5f45-83aa-9146573e28eb"],
+
+Cell[TextData[{
+ "Near the equilibrium the swinging mode has the frequency ",
+ Cell[BoxData[
+ "1"], "InlineFormula",ExpressionUUID->"7020ade3-5b1f-e144-94de-d4ca20484479"],
+ ", that of a pendulum of unit length, and the springing mode has the \
+frequency ",
+ Cell[BoxData[
+  RowBox[{
+   SqrtBox["4"], "=", "2"}]], "InlineFormula",ExpressionUUID->
+  "874efe20-ef53-174d-8123-14176e756cd9"],
+ ". The spring oscillates twice in each swing, and this resonance ",
+ Cell[BoxData[
+  RowBox[{"1", ":", "2"}]], "InlineFormula",ExpressionUUID->
+  "60de9260-2513-3146-8d28-4da7f617c5e1"],
+ " transfers energy from one mode to the other. The section ",
+ Cell[BoxData[
+  RowBox[{
+   StyleBox["x", "TI"], "=", "0"}]], "InlineFormula",ExpressionUUID->
+  "a90402c9-99e3-c84b-9c89-584759809c05"],
+ " is the passage through the vertical line of the suspension:"
+}], "Text",
+ CellID->636888361,ExpressionUUID->"4dd5c083-b1aa-924a-a8b0-db177920fb3b"],
 
 Cell[BoxData[{
  RowBox[{
@@ -3503,7 +3628,7 @@ Cell[BoxData[{
        RowBox[{"z", "[", "t", "]"}], ",", 
        RowBox[{"pz", "[", "t", "]"}]}], "}"}]}], "]"}]}], ";"}]}], "Input",
  CellLabel->"In[6]:=",
- CellID->196741422,ExpressionUUID->"6c026769-97e2-554e-8370-5dd3e951be81"],
+ CellID->196741422,ExpressionUUID->"a28da86e-6b24-b542-a8ee-31f88f09162e"],
 
 Cell[CellGroupData[{
 
@@ -3530,7 +3655,7 @@ Cell[BoxData[
           RowBox[{"-", "1."}], ",", "1.", ",", "0.25"}], "}"}]}], "]"}]}], 
      "]"}]}]}], "]"}]], "Input",
  CellLabel->"In[7]:=",
- CellID->71860634,ExpressionUUID->"a99a7741-e5f7-a844-b04e-e708f1efc69d"],
+ CellID->71860634,ExpressionUUID->"e0f71b55-0165-524a-a11f-071e98008b1d"],
 
 Cell[BoxData[
  GraphicsBox[
@@ -5252,18 +5377,39 @@ syQAAAAAAAAAAAAAAAAAAAAAAAAAAMfrfzWKSa0=
   ImageSizeRaw->{880., 552.5},
   PlotRange->{{0, 880.}, {0, 552.5}}]], "Output",
  CellLabel->"Out[7]=",
- CellID->890306782,ExpressionUUID->"4e5b0176-28f2-1548-8fcd-090d9ba30955"]
+ CellID->890306782,ExpressionUUID->"9a5c5ed5-15a0-9042-a84b-b544109acf3d"]
 }, Open  ]],
 
-Cell["The admissible region and its discriminant:", "Text",
- CellID->149000203,ExpressionUUID->"1efe87a8-4f06-3f4d-820c-dbe46366f3f1"],
+Cell[TextData[{
+ "Over this section the potential energy is ",
+ Cell[BoxData[
+  RowBox[{"2", 
+   SuperscriptBox[
+    StyleBox["z", "TI"], "2"]}]], "InlineFormula",ExpressionUUID->
+  "e4a34d93-072e-ad45-8703-73cb61fde229"],
+ " below the point of suspension, so the region is the ellipse ",
+ Cell[BoxData[
+  RowBox[{
+   RowBox[{
+    FractionBox[
+     SubsuperscriptBox[
+      StyleBox["p", "TI"], 
+      StyleBox["z", "TI"], "2"], "2"], "+", 
+    RowBox[{"2", 
+     SuperscriptBox[
+      StyleBox["z", "TI"], "2"]}]}], "\[LessEqual]", 
+   StyleBox["E", "TI"]}]], "InlineFormula",ExpressionUUID->
+  "3734dc5c-d297-d44d-980b-870a10c2521a"],
+ ". Draw it with its discriminant:"
+}], "Text",
+ CellID->637754255,ExpressionUUID->"8550207f-d077-8949-ba55-444f8a242a16"],
 
 Cell[CellGroupData[{
 
 Cell[BoxData[
  RowBox[{"PoincareDiscriminantPlot", "[", "swing", "]"}]], "Input",
  CellLabel->"In[8]:=",
- CellID->238572505,ExpressionUUID->"e481274b-1869-d148-8e2e-2ae72e4096f0"],
+ CellID->238572505,ExpressionUUID->"d396d88a-f01e-c345-8d93-fa35609fd7b4"],
 
 Cell[BoxData[
  GraphicsBox[
@@ -5805,37 +5951,46 @@ l1+lIufps+fXPhYAgEt69PhJrD1OBc+1jwUA4GKePntu7TEA0J8XL19ZewwA
   ImageSizeRaw->{380., 371.},
   PlotRange->{{0, 380.}, {0, 371.}}]], "Output",
  CellLabel->"Out[8]=",
- CellID->204705793,ExpressionUUID->"f4077375-4ee1-fe4e-bfa9-10c53afefd46"]
+ CellID->204705793,ExpressionUUID->"4c91f9a8-2d20-b341-bfa5-c1bc4af9dafb"]
 }, Open  ]]
 }, Open  ]],
 
 Cell[CellGroupData[{
 
 Cell["The Double Square Pendulum", "Section",
- CellID->643201977,ExpressionUUID->"7415c0b2-29b6-9a4d-a561-7cae43f2e109"],
+ CellID->126613729,ExpressionUUID->"3ee90f48-adf4-4f42-a7a5-436656d47111"],
 
 Cell[TextData[{
- "The double square pendulum of Rafat, Wheatland and Bedding (2009) is made \
-of two square plates joined at their corners. With unit sides and masses and ",
- Cell[BoxData[
-  RowBox[{
-   StyleBox["g", "TI"], "==", "1"}]], "InlineFormula",ExpressionUUID->
-  "0296fcd7-08cb-2240-843e-e234f3ff0ee4"],
- ", its Hamiltonian in the angles ",
+ "The double square pendulum of ",
+ ButtonBox["Rafat, Wheatland and Bedding (2009)",
+  BaseStyle->"Hyperlink",
+  ButtonData->{
+    URL["https://doi.org/10.1119/1.3052072"], None}],
+ " is made of two square plates. The upper one turns about an axle at one of \
+its corners, and the lower one hangs from an axle at an adjacent corner. The \
+mass is distributed over the plates, so their moments of inertia appear in \
+the kinetic energy, and the pendulum has no symmetry between left and right."
+}], "Text",
+ CellID->750592129,ExpressionUUID->"7e3d2b25-b890-d743-9c7c-2c962f60c428"],
+
+Cell[TextData[{
+ "The angles ",
  Cell[BoxData[
   SubscriptBox[
    StyleBox["\[Theta]", "TI"], 
    StyleBox["1", "TR"]]], "InlineFormula",ExpressionUUID->
-  "936f4d50-a52d-3449-8849-a60ce6042f61"],
+  "b00d3703-8fe4-b14d-b7bd-93e74f7037bc"],
  " and ",
  Cell[BoxData[
   SubscriptBox[
    StyleBox["\[Theta]", "TI"], 
    StyleBox["2", "TR"]]], "InlineFormula",ExpressionUUID->
-  "5101638d-b299-c746-a327-b0f8139623c5"],
- " and their momenta is:"
+  "10764e3f-bb1c-0b47-b741-33b0e6af6763"],
+ " give the directions of the diagonals from each axle to the center of its \
+plate, measured from the vertical line. With unit sides, masses and gravity, \
+the Hamiltonian in these angles and their momenta is:"
 }], "Text",
- CellID->636888361,ExpressionUUID->"8b1c7d73-8bc0-a04b-b554-5af693d9b814"],
+ CellID->626380418,ExpressionUUID->"317c55e7-5589-4140-8b80-964556b4d405"],
 
 Cell[BoxData[{
  RowBox[{
@@ -5922,16 +6077,36 @@ Cell[BoxData[{
          RowBox[{"\[Theta]2", "[", "t", "]"}]}], "]"}]}]}]}], "}"}]}], 
   ";"}]}], "Input",
  CellLabel->"In[9]:=",
- CellID->169630190,ExpressionUUID->"50fa18a1-b78e-5443-b8ba-16494d8efc49"],
+ CellID->169630190,ExpressionUUID->"2f2fb938-7f80-4848-a70f-6dca8689f132"],
 
 Cell[TextData[{
- "The energy is measured above the stable equilibrium, in units of ",
+ "The stable equilibrium is at ",
+ Cell[BoxData[
+  RowBox[{
+   SubscriptBox[
+    StyleBox["\[Theta]", "TI"], 
+    StyleBox["1", "TR"]], "=", 
+   RowBox[{
+    ButtonBox["ArcTan",
+     BaseStyle->"Link",
+     ButtonData->"paclet:ref/ArcTan"], "[", 
+    RowBox[{"1", "/", "2"}], "]"}]}]], "InlineFormula",ExpressionUUID->
+  "8a7d7ddc-c364-1d4f-b28d-2ab3b32b3a9f"],
+ " and ",
+ Cell[BoxData[
+  RowBox[{
+   SubscriptBox[
+    StyleBox["\[Theta]", "TI"], 
+    StyleBox["2", "TR"]], "=", "0"}]], "InlineFormula",ExpressionUUID->
+  "f3fbf44b-7569-0846-83bb-99b41727ed63"],
+ ": the weight of the lower plate turns the upper one to a side. The energy \
+is measured above it, in units of ",
  Cell[BoxData[
   RowBox[{"1", "/", "12"}]], "InlineFormula",ExpressionUUID->
-  "7ec1c113-ade5-1c45-9e0d-c321cb4eac59"],
- ":"
+  "293a2cab-86e0-e040-9b87-9d8ee7537ab0"],
+ " as in the original paper:"
 }], "Text",
- CellID->637754255,ExpressionUUID->"ae5ae956-cd13-8845-ae7c-2b66184653ba"],
+ CellID->354228485,ExpressionUUID->"e2ca0bb7-44ef-ae48-81ae-b623439ab251"],
 
 Cell[CellGroupData[{
 
@@ -5955,12 +6130,12 @@ Cell[BoxData[{
      RowBox[{"e", "/", "12"}]}], "]"}]}], ";"}], "\n", 
  RowBox[{"level", "[", "8", "]"}]}], "Input",
  CellLabel->"In[10]:=",
- CellID->202205153,ExpressionUUID->"509bc36c-c837-fe46-86ca-8164b91d6dc8"],
+ CellID->202205153,ExpressionUUID->"cd570ecc-69d7-bd4e-bc09-7ee770a1d9b6"],
 
 Cell[BoxData[
  RowBox[{"-", "1.6215789446040705`"}]], "Output",
  CellLabel->"Out[10]=",
- CellID->847819343,ExpressionUUID->"f363afb7-feb3-ab40-8de0-f318b0239444"]
+ CellID->847819343,ExpressionUUID->"cb5679c1-97d3-f246-bc77-62831e1cd5ad"]
 }, Open  ]],
 
 Cell[TextData[{
@@ -5969,25 +6144,25 @@ Cell[TextData[{
   RowBox[{
    SubscriptBox[
     StyleBox["\[Theta]", "TI"], 
-    StyleBox["2", "TR"]], "==", "0"}]], "InlineFormula",ExpressionUUID->
-  "d1e2c9c3-6a19-e349-8179-ce15ae94ee85"],
+    StyleBox["2", "TR"]], "=", "0"}]], "InlineFormula",ExpressionUUID->
+  "18a16656-f0d0-7b49-a90c-40f54a2b896c"],
  " with ",
  Cell[BoxData[
   RowBox[{
    SubscriptBox[
     StyleBox["p", "TI"], 
     StyleBox["2", "TR"]], ">", "0"}]], "InlineFormula",ExpressionUUID->
-  "ad1938c9-c595-7640-879b-7e883d33e5cc"],
+  "e0220281-a6b4-1747-af0a-1f805b8e1c13"],
  ", in the plane of the first angle and its velocity in degrees. Both roots \
 for the missing momentum give opposite signs of ",
  Cell[BoxData[
   SubscriptBox[
    StyleBox["p", "TI"], 
    StyleBox["2", "TR"]]], "InlineFormula",ExpressionUUID->
-  "20025e01-58ba-2542-92f6-2f10dffafb75"],
+  "fb9a2839-b09d-0f49-883f-cd152f07cb96"],
  ", so the condition selects one state over each point:"
 }], "Text",
- CellID->126613729,ExpressionUUID->"6960f90d-e99c-a743-a2f1-1344ad70ea92"],
+ CellID->748600954,ExpressionUUID->"eb7426a1-2e61-b146-ae83-e188a2022c05"],
 
 Cell[BoxData[
  RowBox[{
@@ -6018,7 +6193,7 @@ Cell[BoxData[
           RowBox[{"-", "75"}], ",", "75"}], "}"}]}], "}"}]}]}], "]"}]}], 
   ";"}]], "Input",
  CellLabel->"In[11]:=",
- CellID->755126338,ExpressionUUID->"01957fba-bae4-be43-946d-219092d28d9f"],
+ CellID->755126338,ExpressionUUID->"f53fa769-4d43-8f47-8e6d-f64b7f1afbc6"],
 
 Cell[CellGroupData[{
 
@@ -6053,7 +6228,7 @@ Cell[BoxData[
           RowBox[{"-", "25"}], ",", "80", ",", "10"}], "}"}]}], "]"}]}], 
      "]"}]}]}], "]"}]], "Input",
  CellLabel->"In[12]:=",
- CellID->402342080,ExpressionUUID->"4170ac71-f84a-e64b-a0a7-4dfcde82ff72"],
+ CellID->402342080,ExpressionUUID->"1ef4ba4f-1eb7-474a-87c3-a5d3ddcb0d6a"],
 
 Cell[BoxData[
  GraphicsBox[
@@ -8243,13 +8418,14 @@ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA8F//H6zh2vM=
   ImageSizeRaw->{880., 552.5},
   PlotRange->{{0, 880.}, {0, 552.5}}]], "Output",
  CellLabel->"Out[12]=",
- CellID->892517096,ExpressionUUID->"f122081f-78e7-c94d-866f-b2731b11307a"]
+ CellID->892517096,ExpressionUUID->"6b124062-d156-3645-a2da-3af446b9b719"]
 }, Open  ]],
 
 Cell["\<\
-The regular islands lie in a chaotic region. Compare an orbit of each kind:\
+At this energy most tori have been destroyed. The regular islands that remain \
+lie in a chaotic region. Compare an orbit of each kind:\
 \>", "Text",
- CellID->750592129,ExpressionUUID->"e0be12ec-4231-fc4c-a38d-4304066735a5"],
+ CellID->653299973,ExpressionUUID->"0c3d2150-342b-f94a-8829-58c3f112b582"],
 
 Cell[CellGroupData[{
 
@@ -8269,28 +8445,62 @@ Cell[BoxData[
      RowBox[{"{", 
       RowBox[{"60.", ",", "0."}], "}"}]}], "}"}]}], "]"}]], "Input",
  CellLabel->"In[13]:=",
- CellID->710099868,ExpressionUUID->"680dd69c-6576-c54f-b0ca-99589e4c5e08"],
+ CellID->710099868,ExpressionUUID->"1f77be3c-1af8-2040-ac3e-1ff13b51370d"],
 
 Cell[BoxData[
  RowBox[{"{", 
   RowBox[{"\<\"Regular\"\>", ",", "\<\"Chaotic\"\>"}], "}"}]], "Output",
  CellLabel->"Out[13]=",
- CellID->333236083,ExpressionUUID->"a33e8ef5-34bd-254d-b0bd-14e45a46d6b0"]
+ CellID->333236083,ExpressionUUID->"cd569d00-c5c4-204f-b500-5826646bebf0"]
 }, Open  ]]
 }, Open  ]],
 
 Cell[CellGroupData[{
 
 Cell["The Flail Triple Pendulum", "Section",
- CellID->626380418,ExpressionUUID->"18eb0606-a4a1-2948-981c-728cfa559d8a"],
+ CellID->678019115,ExpressionUUID->"453387f3-ecad-a044-8e57-e038dee159fa"],
 
-Cell["\<\
-The flail triple pendulum of Przybylska and Szumi\:0144ski (2013) is a \
-pendulum that carries two other pendula at its end, without gravity. Its \
-Lagrangian in the relative angles does not depend on one of them. Take the \
-masses 1, 3 and 2 and the lengths 1, 2 and 3:\
-\>", "Text",
- CellID->354228485,ExpressionUUID->"78db132d-1e72-574d-bcf8-dc9495b3f20f"],
+Cell[TextData[{
+ "The flail triple pendulum of ",
+ ButtonBox["Przybylska and Szumi\:0144ski (2013)",
+  BaseStyle->"Hyperlink",
+  ButtonData->{
+    URL["https://doi.org/10.1016/j.chaos.2013.04.008"], None}],
+ " is a pendulum that carries two other pendula at its end. Without gravity, \
+all the energy is kinetic, and the motion does not change if the whole flail \
+is turned about its fixed point. The Lagrangian in the relative angles ",
+ Cell[BoxData[
+  SubscriptBox[
+   StyleBox["\[Gamma]", "TI"], 
+   StyleBox["1", "TR"]]], "InlineFormula",ExpressionUUID->
+  "5457e452-fe7a-664e-a2cb-3050ac7343ed"],
+ " and ",
+ Cell[BoxData[
+  SubscriptBox[
+   StyleBox["\[Gamma]", "TI"], 
+   StyleBox["2", "TR"]]], "InlineFormula",ExpressionUUID->
+  "0efda362-610c-ba42-b3b6-2d67d7c92ef1"],
+ " does therefore not depend on the third angle. Take the masses ",
+ Cell[BoxData[
+ "1"], "InlineFormula",ExpressionUUID->"02c505ef-8fbc-4541-8d9d-db67f2e93f4f"],
+ ", ",
+ Cell[BoxData[
+ "3"], "InlineFormula",ExpressionUUID->"d4a22df0-5d99-244c-8271-91e8cc8e90f2"],
+ " and ",
+ Cell[BoxData[
+ "2"], "InlineFormula",ExpressionUUID->"ae4e0b63-5095-7341-bc3b-a5ff6009a170"],
+ " and the lengths ",
+ Cell[BoxData[
+ "1"], "InlineFormula",ExpressionUUID->"ab31719f-ab79-a94a-a835-311756eb968f"],
+ ", ",
+ Cell[BoxData[
+ "2"], "InlineFormula",ExpressionUUID->"2134eb09-68f3-1c47-adeb-edac8093a2df"],
+ " and ",
+ Cell[BoxData[
+ "3"], "InlineFormula",ExpressionUUID->"c01fbc1f-b9b3-644c-8103-93e6f52167ba"],
+ ":"
+}], "Text",
+ CellID->409548281,ExpressionUUID->"ece4058b-ef54-cd4d-94a1-1e958378eb9f"],
 
 Cell[BoxData[{
  RowBox[{
@@ -8350,13 +8560,17 @@ Cell[BoxData[{
      RowBox[{"rates", "[", 
       RowBox[{"[", "3", "]"}], "]"}]}]}]}], ";"}]}], "Input",
  CellLabel->"In[14]:=",
- CellID->806611394,ExpressionUUID->"3e1fd405-2a78-e94e-827b-53f115b8d649"],
+ CellID->806611394,ExpressionUUID->"b7f817cc-94e7-fb41-ba82-6feabb35eeb0"],
 
-Cell["\<\
-The momentum of the cyclic angle is conserved. Give it the value 1 to obtain \
-a system with two degrees of freedom:\
-\>", "Text",
- CellID->748600954,ExpressionUUID->"cfcc6697-b452-8d4f-9b37-18091b322263"],
+Cell[TextData[{
+ "The momentum of the cyclic angle is the total angular momentum, which is \
+conserved. Give it the value ",
+ Cell[BoxData[
+ "1"], "InlineFormula",ExpressionUUID->"5de99157-ce71-0345-b6ca-ef0627c47023"],
+ " to obtain a system with two degrees of freedom. The rotation acts on it as \
+an effective potential:"
+}], "Text",
+ CellID->191887595,ExpressionUUID->"3bde9551-ca92-9844-ab10-698c3371b9c4"],
 
 Cell[BoxData[{
  RowBox[{
@@ -8415,7 +8629,7 @@ Cell[BoxData[{
          RowBox[{"\[Gamma]2", "[", "t", "]"}]}], "]"}]}]}]}], "}"}]}], 
   ";"}]}], "Input",
  CellLabel->"In[15]:=",
- CellID->637154462,ExpressionUUID->"cd781f22-180f-f94b-b9ca-2689542f4dec"],
+ CellID->637154462,ExpressionUUID->"44c62dfb-c1c4-9a40-a8bf-092fe7e99fd8"],
 
 Cell[TextData[{
  "The angle ",
@@ -8423,12 +8637,12 @@ Cell[TextData[{
   SubscriptBox[
    StyleBox["\[Gamma]", "TI"], 
    StyleBox["1", "TR"]]], "InlineFormula",ExpressionUUID->
-  "81754ed6-258c-ca48-80b7-dee0eca880e4"],
- " can turn over, so the section is the zero level of its sine, with a \
-positive cosine and a positive velocity. The motion is slow, and long steps \
-are allowed:"
+  "4bfc6626-1e85-8645-bf97-16c348d38772"],
+ " between the first two arms can make complete turns, so the section is the \
+zero level of its sine, with a positive cosine and a positive velocity. The \
+motion is slow, and long steps are allowed:"
 }], "Text",
- CellID->653299973,ExpressionUUID->"14b2eae7-4ec1-ff41-bd4b-dd53e92ef914"],
+ CellID->13653069,ExpressionUUID->"0598a04e-4fdb-7d40-aa21-9e3303cf60b5"],
 
 Cell[BoxData[
  RowBox[{
@@ -8465,7 +8679,7 @@ Cell[BoxData[
          RowBox[{"0.15", ",", "0.65"}], "}"}]}], "}"}]}]}], "]"}]}], 
   ";"}]], "Input",
  CellLabel->"In[16]:=",
- CellID->242592811,ExpressionUUID->"c75eb617-3d0c-784f-9782-f0effadae436"],
+ CellID->242592811,ExpressionUUID->"b1d3d1bd-f9b6-e044-af0e-e16494385d74"],
 
 Cell[CellGroupData[{
 
@@ -8496,7 +8710,7 @@ Cell[BoxData[
           RowBox[{"0.1", "Pi"}]}], "}"}]}], "]"}]}], "]"}]}]}], 
   "]"}]], "Input",
  CellLabel->"In[17]:=",
- CellID->587606109,ExpressionUUID->"e90ec32b-ba7c-9847-a091-37f2b7708b81"],
+ CellID->587606109,ExpressionUUID->"8116ea2a-474e-f84f-bf25-ce139b16e2da"],
 
 Cell[BoxData[
  GraphicsBox[
@@ -10336,14 +10550,24 @@ YdSSAAAAAAAAAAAAAAAAAAAAAAAAAADcXP8Grm8UsQ==
   ImageSizeRaw->{880., 552.5},
   PlotRange->{{0, 880.}, {0, 552.5}}]], "Output",
  CellLabel->"Out[17]=",
- CellID->832200130,ExpressionUUID->"097b3a89-e246-7247-ae78-ac4e94184488"]
+ CellID->832200130,ExpressionUUID->"d4495dc8-b9b3-c54f-8b97-9434a063c05b"]
 }, Open  ]],
 
-Cell["\<\
-The large island surrounds a stable relative equilibrium of the reduced \
-system. Its center is a periodic orbit of the return map:\
-\>", "Text",
- CellID->678019115,ExpressionUUID->"bd50eeb9-d18a-624d-b622-23a9f2fc198d"],
+Cell[TextData[{
+ "The center of the large island is an elliptic periodic orbit (",
+ ButtonBox["Greene (1979)",
+  BaseStyle->"Hyperlink",
+  ButtonData->{
+    URL["https://doi.org/10.1063/1.524170"], None}],
+ ", ",
+ ButtonBox["Arnold (1989)",
+  BaseStyle->"Hyperlink",
+  ButtonData->{
+    URL["https://doi.org/10.1007/978-1-4757-2063-1"], None}],
+ "), in which the arms repeat their relative motion while the flail turns. \
+Find it:"
+}], "Text",
+ CellID->250118700,ExpressionUUID->"36d04201-5436-f048-97b5-d70220fb1b7c"],
 
 Cell[CellGroupData[{
 
@@ -10364,7 +10588,7 @@ Cell[BoxData[
     RowBox[{"\"\<Points\>\"", ",", "\"\<Time\>\"", ",", "\"\<Trace\>\"", 
      ",", "\"\<Classification\>\""}], "}"}]}], "]"}]], "Input",
  CellLabel->"In[18]:=",
- CellID->324113882,ExpressionUUID->"da92de13-c564-4e43-b729-6dfc15e2b816"],
+ CellID->324113882,ExpressionUUID->"9d9f2b2c-969a-2f42-b784-f5667a4029a6"],
 
 Cell[BoxData[
  RowBox[{"\[LeftAssociation]", 
@@ -10379,39 +10603,120 @@ Cell[BoxData[
    RowBox[{"\<\"Classification\"\>", "\[Rule]", "\<\"Elliptic\"\>"}]}], 
   "\[RightAssociation]"}]], "Output",
  CellLabel->"Out[18]=",
- CellID->986972917,ExpressionUUID->"fef71561-07bc-8a43-836b-db29472bff1a"]
+ CellID->986972917,ExpressionUUID->"30287437-0c02-e940-b277-7dd77351fffc"]
 }, Open  ]]
 }, Open  ]],
 
 Cell[CellGroupData[{
 
 Cell["References", "Section",
- CellID->409548281,ExpressionUUID->"9c2a0b94-1abc-f348-924d-e8241bd82ffc"],
+ CellID->783719446,ExpressionUUID->"c128fc89-d0c7-1045-b39a-9ed32eb97e26"],
 
-Cell["\<\
-E. Chan-L\[OAcute]pez, Reconstruction through a coisotropic reduction: the \
+Cell[TextData[{
+ "V. I. Arnold, Mathematical Methods of Classical Mechanics, 2nd ed., \
+Graduate Texts in Mathematics 60, Springer, New York (1989). ",
+ ButtonBox["DOI: 10.1007/978-1-4757-2063-1",
+  BaseStyle->"Hyperlink",
+  ButtonData->{
+    URL["https://doi.org/10.1007/978-1-4757-2063-1"], None}]
+}], "Reference",
+ CellID->854042594,ExpressionUUID->"e8a52354-0715-aa4f-a679-5c6143a183ef"],
+
+Cell[TextData[{
+ "G. Benettin, L. Galgani, A. Giorgilli and J.-M. Strelcyn, Lyapunov \
+characteristic exponents for smooth dynamical systems and for Hamiltonian \
+systems; a method for computing all of them. Part 1: Theory, Meccanica 15 \
+(1980) 9-20. ",
+ ButtonBox["DOI: 10.1007/BF02128236",
+  BaseStyle->"Hyperlink",
+  ButtonData->{
+    URL["https://doi.org/10.1007/BF02128236"], None}]
+}], "Reference",
+ CellID->131912522,ExpressionUUID->"a578e8d5-3e60-5b43-b99f-f382731082ae"],
+
+Cell[TextData[{
+ "E. Chan-L\[OAcute]pez, Reconstruction through a coisotropic reduction: the \
 missing momentum on a Poincar\[EAcute] section as a branched covering, \
-arXiv:2609.16715 (2026).\
-\>", "Reference",
- CellID->191887595,ExpressionUUID->"7ee8c977-ab49-294b-a55c-3c5ccddf3f02"],
+arXiv:2609.16715 (2026). ",
+ ButtonBox["DOI: 10.48550/arXiv.2609.16715",
+  BaseStyle->"Hyperlink",
+  ButtonData->{
+    URL["https://doi.org/10.48550/arXiv.2609.16715"], None}]
+}], "Reference",
+ CellID->875491521,ExpressionUUID->"f86de53c-8f67-604d-88ad-39a6fbcc4d43"],
 
-Cell["\<\
-M. H\[EAcute]non and C. Heiles, The applicability of the third integral of \
-motion: some numerical experiments, Astronomical Journal 69 (1964) 73-79.\
-\>", "Reference",
- CellID->13653069,ExpressionUUID->"8b590a34-51a7-a243-98f3-f07a7b9d75f4"],
+Cell[TextData[{
+ "J. M. Greene, A method for determining a stochastic transition, Journal of \
+Mathematical Physics 20 (1979) 1183-1201. ",
+ ButtonBox["DOI: 10.1063/1.524170",
+  BaseStyle->"Hyperlink",
+  ButtonData->{
+    URL["https://doi.org/10.1063/1.524170"], None}]
+}], "Reference",
+ CellID->829773000,ExpressionUUID->"9cf1292e-b05a-f648-9cf9-c9f6d762b86c"],
 
-Cell["\<\
-M. Z. Rafat, M. S. Wheatland and T. R. Bedding, Dynamics of a double pendulum \
-with distributed mass, American Journal of Physics 77 (2009) 216-223.\
-\>", "Reference",
- CellID->250118700,ExpressionUUID->"925cc449-083d-f14c-903b-455848a46fa1"],
+Cell[TextData[{
+ "M. H\[EAcute]non and C. Heiles, The applicability of the third integral of \
+motion: some numerical experiments, The Astronomical Journal 69 (1964) 73-79. \
+",
+ ButtonBox["DOI: 10.1086/109234",
+  BaseStyle->"Hyperlink",
+  ButtonData->{
+    URL["https://doi.org/10.1086/109234"], None}]
+}], "Reference",
+ CellID->107564073,ExpressionUUID->"1e768ec2-ae9e-9044-bb48-3b22133ce653"],
 
-Cell["\<\
-M. Przybylska and W. Szumi\:0144ski, Non-integrability of flail triple \
-pendulum, Chaos, Solitons and Fractals 53 (2013) 60-74.\
-\>", "Reference",
- CellID->783719446,ExpressionUUID->"367922d8-81f1-2943-b9e1-309da5974b83"]
+Cell[TextData[{
+ "J. H. Lowenstein, Essentials of Hamiltonian Dynamics, Cambridge University \
+Press (2012). ",
+ ButtonBox["DOI: 10.1017/CBO9780511793721",
+  BaseStyle->"Hyperlink",
+  ButtonData->{
+    URL["https://doi.org/10.1017/CBO9780511793721"], None}]
+}], "Reference",
+ CellID->295167368,ExpressionUUID->"ec8b3e34-ebb3-cb4d-bd35-d7a09017daae"],
+
+Cell[TextData[{
+ "M. Przybylska and W. Szumi\:0144ski, Non-integrability of flail triple \
+pendulum, Chaos, Solitons and Fractals 53 (2013) 60-74. ",
+ ButtonBox["DOI: 10.1016/j.chaos.2013.04.008",
+  BaseStyle->"Hyperlink",
+  ButtonData->{
+    URL["https://doi.org/10.1016/j.chaos.2013.04.008"], None}]
+}], "Reference",
+ CellID->216087865,ExpressionUUID->"a9b792e1-803e-c044-ba01-2223a8634705"],
+
+Cell[TextData[{
+ "M. Z. Rafat, M. S. Wheatland and T. R. Bedding, Dynamics of a double \
+pendulum with distributed mass, American Journal of Physics 77 (2009) \
+216-223. ",
+ ButtonBox["DOI: 10.1119/1.3052072",
+  BaseStyle->"Hyperlink",
+  ButtonData->{
+    URL["https://doi.org/10.1119/1.3052072"], None}]
+}], "Reference",
+ CellID->239043263,ExpressionUUID->"937c30be-9264-9249-8033-bd37e7a6478a"],
+
+Cell[TextData[{
+ "Ch. Skokos, T. C. Bountis and Ch. Antonopoulos, Geometrical properties of \
+local dynamics in Hamiltonian systems: the Generalized Alignment Index (GALI) \
+method, Physica D 231 (2007) 30-54. ",
+ ButtonBox["DOI: 10.1016/j.physd.2007.04.004",
+  BaseStyle->"Hyperlink",
+  ButtonData->{
+    URL["https://doi.org/10.1016/j.physd.2007.04.004"], None}]
+}], "Reference",
+ CellID->650271994,ExpressionUUID->"48912278-642c-5f4b-bfa0-ace78cad062b"],
+
+Cell[TextData[{
+ "J. P. van der Weele and E. de Kleine, The order-chaos-order sequence in the \
+spring pendulum, Physica A 228 (1996) 245-272. ",
+ ButtonBox["DOI: 10.1016/0378-4371(95)00426-2",
+  BaseStyle->"Hyperlink",
+  ButtonData->{
+    URL["https://doi.org/10.1016/0378-4371(95)00426-2"], None}]
+}], "Reference",
+ CellID->767337072,ExpressionUUID->"b435258f-ecf1-7945-8262-89f23adfe97f"]
 }, Open  ]]
 }, Open  ]]
 },
@@ -10422,7 +10727,7 @@ Visible->False,
 ShowCellBracket->Automatic,
 FrontEndVersion->"15.0 para Microsoft Windows (64-bit) (July 2, 2026)",
 StyleDefinitions->"Default.nb",
-ExpressionUUID->"d5027f3a-5a93-7948-8595-07d614522c17"
+ExpressionUUID->"1ac61435-7280-2941-b25b-cd61f4733a8f"
 ]
 (* End of Notebook Content *)
 
@@ -10436,145 +10741,165 @@ CellTagsIndex->{}
 (*NotebookFileOutline
 Notebook[{
 Cell[CellGroupData[{
-Cell[620, 23, 122, 1, 70, "Title",ExpressionUUID->"a964c78d-fa9b-6346-bd20-cb23285c7e01",
+Cell[620, 23, 122, 1, 70, "Title",ExpressionUUID->"76f9f0c2-94a3-6447-bbf6-30f544a5c5d2",
  CellID->637590438],
-Cell[745, 26, 147, 1, 70, "Subtitle",ExpressionUUID->"5d69c532-fe20-4f48-9c89-1ad561374391",
+Cell[745, 26, 147, 1, 70, "Subtitle",ExpressionUUID->"de98cebe-4fbc-3748-b9ed-5aecc3947802",
  CellID->120837362],
-Cell[895, 29, 114, 1, 70, "Author",ExpressionUUID->"cf9207f6-32e8-7945-afba-102a32c25488",
+Cell[895, 29, 114, 1, 70, "Author",ExpressionUUID->"af07e292-e91d-b649-984b-99d28177e9ba",
  CellID->308837723],
-Cell[1012, 32, 107, 1, 70, "Text",ExpressionUUID->"01fca3d5-fddb-3243-915c-9c25e2f9a3cc",
+Cell[1012, 32, 107, 1, 70, "Text",ExpressionUUID->"a9949bd7-6fe8-7e41-a21a-5343b54af302",
  CellID->335385833],
-Cell[1122, 35, 198, 4, 70, "Input",ExpressionUUID->"c8ae3ae5-6d8a-304f-9a03-ca9af5a79817",
+Cell[1122, 35, 198, 4, 70, "Input",ExpressionUUID->"e49dc5c9-ee45-3e4d-943a-18a0dd5ac204",
  CellID->956574856],
 Cell[CellGroupData[{
-Cell[1345, 43, 125, 1, 70, "Section",ExpressionUUID->"fbc566bf-d83b-df4a-9f5e-2acaa08e833c",
+Cell[1345, 43, 125, 1, 70, "Section",ExpressionUUID->"e876a50e-7fa2-d247-ad3d-53dc98448d1b",
  CellID->597985587],
-Cell[1473, 46, 717, 18, 70, "Text",ExpressionUUID->"fabb05a2-4602-5e4d-9576-7330d49cdc74",
+Cell[1473, 46, 995, 29, 70, "Text",ExpressionUUID->"e3c78412-4298-814e-9f97-461268ebb3a7",
  CellID->838829766],
-Cell[2193, 66, 1983, 60, 70, "Input",ExpressionUUID->"956b6a9a-7d3f-2e48-8861-66fc24910e65",
- CellID->753146884],
-Cell[4179, 128, 132, 1, 70, "Text",ExpressionUUID->"5e5915aa-8b25-0947-a8cc-501474153604",
+Cell[2471, 77, 687, 18, 70, "Text",ExpressionUUID->"8ea1e833-2506-c64c-b394-7634e0352e37",
  CellID->401447314],
-Cell[CellGroupData[{
-Cell[4336, 133, 842, 23, 70, "Input",ExpressionUUID->"182c6ec8-ff6b-5d4d-8009-a656b7875a6e",
- CellID->697639557],
-Cell[5181, 158, 115915, 1910, 70, "Output",ExpressionUUID->"32fee3b6-b90c-3947-9e25-0a3fbc203f3c",
- CellID->742584224]
-}, Open  ]],
-Cell[121111, 2071, 165, 3, 70, "Text",ExpressionUUID->"fb91a559-a201-1a49-bd7a-705ae31adef1",
+Cell[3161, 97, 1983, 60, 70, "Input",ExpressionUUID->"8dff8de8-d5d7-3e42-a8fc-3f4342361511",
+ CellID->753146884],
+Cell[5147, 159, 814, 24, 70, "Text",ExpressionUUID->"79053863-13ab-7f42-a69f-f6cb6233d00f",
  CellID->573555923],
 Cell[CellGroupData[{
-Cell[121301, 2078, 1680, 51, 70, "Input",ExpressionUUID->"58a700e4-5d34-f140-9474-ddf172f7db71",
+Cell[5986, 187, 842, 23, 70, "Input",ExpressionUUID->"b3daa8f5-0fca-bb42-951b-785b4e6d8f61",
+ CellID->697639557],
+Cell[6831, 212, 115915, 1910, 70, "Output",ExpressionUUID->"d2d9d399-c06b-a547-9d56-9a4a6591483b",
+ CellID->742584224]
+}, Open  ]],
+Cell[122761, 2125, 361, 6, 70, "Text",ExpressionUUID->"d18dd69c-e6be-c641-9503-624baf30ed49",
+ CellID->659127415],
+Cell[123125, 2133, 165, 3, 70, "Text",ExpressionUUID->"d5d6a138-d2cf-cd43-ae26-23b2bc788c07",
+ CellID->226841840],
+Cell[CellGroupData[{
+Cell[123315, 2140, 1680, 51, 70, "Input",ExpressionUUID->"bf667a25-7527-c34c-93cf-25eb0f4674ce",
  CellID->595983191],
-Cell[122984, 2131, 76262, 1257, 70, "Output",ExpressionUUID->"48c87491-1859-634a-ac18-7b4048085c5c",
+Cell[124998, 2193, 76262, 1257, 70, "Output",ExpressionUUID->"08ebb0e9-422e-e741-8f6f-36c7eccb6fbe",
  CellID->520395733]
 }, Open  ]],
-Cell[199261, 3391, 167, 3, 70, "Text",ExpressionUUID->"c1f111a5-5ace-4949-bab9-49e8d939efa0",
- CellID->659127415],
+Cell[201275, 3453, 579, 14, 70, "Text",ExpressionUUID->"f0802265-8803-d944-b5b4-67db1634497f",
+ CellID->544659970],
 Cell[CellGroupData[{
-Cell[199453, 3398, 577, 17, 70, "Input",ExpressionUUID->"02d7dd16-baf6-194d-a4db-8db5bab503a5",
+Cell[201879, 3471, 577, 17, 70, "Input",ExpressionUUID->"2896f042-0b38-c34e-bf81-76f1fcf681d9",
  CellID->890710199],
-Cell[200033, 3417, 199, 4, 70, "Output",ExpressionUUID->"c94f1c73-f320-4b4e-a99e-70791eb67482",
+Cell[202459, 3490, 199, 4, 70, "Output",ExpressionUUID->"ee3cb0eb-4dc5-684e-be37-de924c5f7d01",
  CellID->408073964]
 }, Open  ]]
 }, Open  ]],
 Cell[CellGroupData[{
-Cell[200281, 3427, 110, 1, 70, "Section",ExpressionUUID->"d573b7d1-ccef-3144-a55b-215a63d6bdc8",
- CellID->226841840],
-Cell[200394, 3430, 341, 6, 70, "Text",ExpressionUUID->"7a13f82a-2861-2041-b5f1-10cf649f4bc0",
- CellID->544659970],
-Cell[200738, 3438, 2111, 67, 70, "Input",ExpressionUUID->"6c026769-97e2-554e-8370-5dd3e951be81",
+Cell[202707, 3500, 110, 1, 70, "Section",ExpressionUUID->"ed3ff883-2b1e-8046-9914-4bdcaf2ac32c",
+ CellID->149000203],
+Cell[202820, 3503, 1376, 35, 70, "Text",ExpressionUUID->"6fc5ae61-d9c0-5f45-83aa-9146573e28eb",
+ CellID->643201977],
+Cell[204199, 3540, 930, 21, 70, "Text",ExpressionUUID->"4dd5c083-b1aa-924a-a8b0-db177920fb3b",
+ CellID->636888361],
+Cell[205132, 3563, 2111, 67, 70, "Input",ExpressionUUID->"a28da86e-6b24-b542-a8ee-31f88f09162e",
  CellID->196741422],
 Cell[CellGroupData[{
-Cell[202874, 3509, 844, 23, 70, "Input",ExpressionUUID->"a99a7741-e5f7-a844-b04e-e708f1efc69d",
+Cell[207268, 3634, 844, 23, 70, "Input",ExpressionUUID->"e0f71b55-0165-524a-a11f-071e98008b1d",
  CellID->71860634],
-Cell[203721, 3534, 104321, 1720, 70, "Output",ExpressionUUID->"4e5b0176-28f2-1548-8fcd-090d9ba30955",
+Cell[208115, 3659, 104321, 1720, 70, "Output",ExpressionUUID->"9a5c5ed5-15a0-9042-a84b-b544109acf3d",
  CellID->890306782]
 }, Open  ]],
-Cell[308057, 5257, 134, 1, 70, "Text",ExpressionUUID->"1efe87a8-4f06-3f4d-820c-dbe46366f3f1",
- CellID->149000203],
+Cell[312451, 5382, 759, 22, 70, "Text",ExpressionUUID->"8550207f-d077-8949-ba55-444f8a242a16",
+ CellID->637754255],
 Cell[CellGroupData[{
-Cell[308216, 5262, 179, 3, 70, "Input",ExpressionUUID->"e481274b-1869-d148-8e2e-2ae72e4096f0",
+Cell[313235, 5408, 179, 3, 70, "Input",ExpressionUUID->"d396d88a-f01e-c345-8d93-fa35609fd7b4",
  CellID->238572505],
-Cell[308398, 5267, 32533, 540, 70, "Output",ExpressionUUID->"f4077375-4ee1-fe4e-bfa9-10c53afefd46",
+Cell[313417, 5413, 32533, 540, 70, "Output",ExpressionUUID->"4c91f9a8-2d20-b341-bfa5-c1bc4af9dafb",
  CellID->204705793]
 }, Open  ]]
 }, Open  ]],
 Cell[CellGroupData[{
-Cell[340980, 5813, 120, 1, 70, "Section",ExpressionUUID->"7415c0b2-29b6-9a4d-a561-7cae43f2e109",
- CellID->643201977],
-Cell[341103, 5816, 803, 21, 70, "Text",ExpressionUUID->"8b1c7d73-8bc0-a04b-b554-5af693d9b814",
- CellID->636888361],
-Cell[341909, 5839, 2644, 85, 70, "Input",ExpressionUUID->"50fa18a1-b78e-5443-b8ba-16494d8efc49",
+Cell[345999, 5959, 120, 1, 70, "Section",ExpressionUUID->"3ee90f48-adf4-4f42-a7a5-436656d47111",
+ CellID->126613729],
+Cell[346122, 5962, 596, 11, 70, "Text",ExpressionUUID->"7e3d2b25-b890-d743-9c7c-2c962f60c428",
+ CellID->750592129],
+Cell[346721, 5975, 670, 17, 70, "Text",ExpressionUUID->"317c55e7-5589-4140-8b80-964556b4d405",
+ CellID->626380418],
+Cell[347394, 5994, 2644, 85, 70, "Input",ExpressionUUID->"2f2fb938-7f80-4848-a70f-6dca8689f132",
  CellID->169630190],
-Cell[344556, 5926, 297, 7, 70, "Text",ExpressionUUID->"ae5ae956-cd13-8845-ae7c-2b66184653ba",
- CellID->637754255],
+Cell[350041, 6081, 930, 27, 70, "Text",ExpressionUUID->"e2ca0bb7-44ef-ae48-81ae-b623439ab251",
+ CellID->354228485],
 Cell[CellGroupData[{
-Cell[344878, 5937, 674, 20, 70, "Input",ExpressionUUID->"509bc36c-c837-fe46-86ca-8164b91d6dc8",
+Cell[350996, 6112, 674, 20, 70, "Input",ExpressionUUID->"cd570ecc-69d7-bd4e-bc09-7ee770a1d9b6",
  CellID->202205153],
-Cell[345555, 5959, 162, 3, 70, "Output",ExpressionUUID->"f363afb7-feb3-ab40-8de0-f318b0239444",
+Cell[351673, 6134, 162, 3, 70, "Output",ExpressionUUID->"cb5679c1-97d3-f246-bc77-62831e1cd5ad",
  CellID->847819343]
 }, Open  ]],
-Cell[345732, 5965, 855, 24, 70, "Text",ExpressionUUID->"6960f90d-e99c-a743-a2f1-1344ad70ea92",
- CellID->126613729],
-Cell[346590, 5991, 1024, 29, 70, "Input",ExpressionUUID->"01957fba-bae4-be43-946d-219092d28d9f",
+Cell[351850, 6140, 854, 24, 70, "Text",ExpressionUUID->"eb7426a1-2e61-b146-ae83-e188a2022c05",
+ CellID->748600954],
+Cell[352707, 6166, 1024, 29, 70, "Input",ExpressionUUID->"f53fa769-4d43-8f47-8e6d-f64b7f1afbc6",
  CellID->755126338],
 Cell[CellGroupData[{
-Cell[347639, 6024, 1114, 31, 70, "Input",ExpressionUUID->"4170ac71-f84a-e64b-a0a7-4dfcde82ff72",
+Cell[353756, 6199, 1114, 31, 70, "Input",ExpressionUUID->"1ef4ba4f-1eb7-474a-87c3-a5d3ddcb0d6a",
  CellID->402342080],
-Cell[348756, 6057, 132874, 2188, 70, "Output",ExpressionUUID->"f122081f-78e7-c94d-866f-b2731b11307a",
+Cell[354873, 6232, 132874, 2188, 70, "Output",ExpressionUUID->"6b124062-d156-3645-a2da-3af446b9b719",
  CellID->892517096]
 }, Open  ]],
-Cell[481645, 8248, 174, 3, 70, "Text",ExpressionUUID->"e0be12ec-4231-fc4c-a38d-4304066735a5",
- CellID->750592129],
+Cell[487762, 8423, 234, 4, 70, "Text",ExpressionUUID->"0c3d2150-342b-f94a-8829-58c3f112b582",
+ CellID->653299973],
 Cell[CellGroupData[{
-Cell[481844, 8255, 563, 16, 70, "Input",ExpressionUUID->"680dd69c-6576-c54f-b0ca-99589e4c5e08",
+Cell[488021, 8431, 563, 16, 70, "Input",ExpressionUUID->"1f77be3c-1af8-2040-ac3e-1ff13b51370d",
  CellID->710099868],
-Cell[482410, 8273, 200, 4, 70, "Output",ExpressionUUID->"a33e8ef5-34bd-254d-b0bd-14e45a46d6b0",
+Cell[488587, 8449, 200, 4, 70, "Output",ExpressionUUID->"cd569d00-c5c4-204f-b500-5826646bebf0",
  CellID->333236083]
 }, Open  ]]
 }, Open  ]],
 Cell[CellGroupData[{
-Cell[482659, 8283, 119, 1, 70, "Section",ExpressionUUID->"18eb0606-a4a1-2948-981c-728cfa559d8a",
- CellID->626380418],
-Cell[482781, 8286, 369, 6, 70, "Text",ExpressionUUID->"78db132d-1e72-574d-bcf8-dc9495b3f20f",
- CellID->354228485],
-Cell[483153, 8294, 1901, 58, 70, "Input",ExpressionUUID->"3e1fd405-2a78-e94e-827b-53f115b8d649",
+Cell[488836, 8459, 119, 1, 70, "Section",ExpressionUUID->"453387f3-ecad-a044-8e57-e038dee159fa",
+ CellID->678019115],
+Cell[488958, 8462, 1564, 40, 70, "Text",ExpressionUUID->"ece4058b-ef54-cd4d-94a1-1e958378eb9f",
+ CellID->409548281],
+Cell[490525, 8504, 1901, 58, 70, "Input",ExpressionUUID->"b7f817cc-94e7-fb41-ba82-6feabb35eeb0",
  CellID->806611394],
-Cell[485057, 8354, 215, 4, 70, "Text",ExpressionUUID->"cfcc6697-b452-8d4f-9b37-18091b322263",
- CellID->748600954],
-Cell[485275, 8360, 1804, 57, 70, "Input",ExpressionUUID->"cd781f22-180f-f94b-b9ca-2689542f4dec",
+Cell[492429, 8564, 411, 8, 70, "Text",ExpressionUUID->"3bde9551-ca92-9844-ab10-698c3371b9c4",
+ CellID->191887595],
+Cell[492843, 8574, 1804, 57, 70, "Input",ExpressionUUID->"44c62dfb-c1c4-9a40-a8bf-092fe7e99fd8",
  CellID->637154462],
-Cell[487082, 8419, 447, 11, 70, "Text",ExpressionUUID->"14b2eae7-4ec1-ff41-bd4b-dd53e92ef914",
- CellID->653299973],
-Cell[487532, 8432, 1269, 35, 70, "Input",ExpressionUUID->"c75eb617-3d0c-784f-9782-f0effadae436",
+Cell[494650, 8633, 483, 11, 70, "Text",ExpressionUUID->"0598a04e-4fdb-7d40-aa21-9e3303cf60b5",
+ CellID->13653069],
+Cell[495136, 8646, 1269, 35, 70, "Input",ExpressionUUID->"b1d3d1bd-f9b6-e044-af0e-e16494385d74",
  CellID->242592811],
 Cell[CellGroupData[{
-Cell[488826, 8471, 974, 27, 70, "Input",ExpressionUUID->"e90ec32b-ba7c-9847-a091-37f2b7708b81",
+Cell[496430, 8685, 974, 27, 70, "Input",ExpressionUUID->"8116ea2a-474e-f84f-bf25-ce139b16e2da",
  CellID->587606109],
-Cell[489803, 8500, 111524, 1838, 70, "Output",ExpressionUUID->"097b3a89-e246-7247-ae78-ac4e94184488",
+Cell[497407, 8714, 111524, 1838, 70, "Output",ExpressionUUID->"d4495dc8-b9b3-c54f-8b97-9434a063c05b",
  CellID->832200130]
 }, Open  ]],
-Cell[601342, 10341, 230, 4, 70, "Text",ExpressionUUID->"bd50eeb9-d18a-624d-b622-23a9f2fc198d",
- CellID->678019115],
+Cell[608946, 10555, 518, 14, 70, "Text",ExpressionUUID->"36d04201-5436-f048-97b5-d70220fb1b7c",
+ CellID->250118700],
 Cell[CellGroupData[{
-Cell[601597, 10349, 663, 17, 70, "Input",ExpressionUUID->"da92de13-c564-4e43-b729-6dfc15e2b816",
+Cell[609489, 10573, 663, 17, 70, "Input",ExpressionUUID->"9d9f2b2c-969a-2f42-b784-f5667a4029a6",
  CellID->324113882],
-Cell[602263, 10368, 581, 13, 70, "Output",ExpressionUUID->"fef71561-07bc-8a43-836b-db29472bff1a",
+Cell[610155, 10592, 581, 13, 70, "Output",ExpressionUUID->"30287437-0c02-e940-b277-7dd77351fffc",
  CellID->986972917]
 }, Open  ]]
 }, Open  ]],
 Cell[CellGroupData[{
-Cell[602893, 10387, 104, 1, 70, "Section",ExpressionUUID->"9c2a0b94-1abc-f348-924d-e8241bd82ffc",
- CellID->409548281],
-Cell[603000, 10390, 278, 5, 70, "Reference",ExpressionUUID->"7ee8c977-ab49-294b-a55c-3c5ccddf3f02",
- CellID->191887595],
-Cell[603281, 10397, 253, 4, 70, "Reference",ExpressionUUID->"8b590a34-51a7-a243-98f3-f07a7b9d75f4",
- CellID->13653069],
-Cell[603537, 10403, 253, 4, 70, "Reference",ExpressionUUID->"925cc449-083d-f14c-903b-455848a46fa1",
- CellID->250118700],
-Cell[603793, 10409, 232, 4, 70, "Reference",ExpressionUUID->"367922d8-81f1-2943-b9e1-309da5974b83",
- CellID->783719446]
+Cell[610785, 10611, 104, 1, 70, "Section",ExpressionUUID->"c128fc89-d0c7-1045-b39a-9ed32eb97e26",
+ CellID->783719446],
+Cell[610892, 10614, 391, 8, 70, "Reference",ExpressionUUID->"e8a52354-0715-aa4f-a679-5c6143a183ef",
+ CellID->854042594],
+Cell[611286, 10624, 480, 10, 70, "Reference",ExpressionUUID->"a578e8d5-3e60-5b43-b99f-f382731082ae",
+ CellID->131912522],
+Cell[611769, 10636, 435, 9, 70, "Reference",ExpressionUUID->"f86de53c-8f67-604d-88ad-39a6fbcc4d43",
+ CellID->875491521],
+Cell[612207, 10647, 361, 8, 70, "Reference",ExpressionUUID->"9cf1292e-b05a-f648-9cf9-c9f6d762b86c",
+ CellID->829773000],
+Cell[612571, 10657, 395, 9, 70, "Reference",ExpressionUUID->"1e768ec2-ae9e-9044-bb48-3b22133ce653",
+ CellID->107564073],
+Cell[612969, 10668, 349, 8, 70, "Reference",ExpressionUUID->"ec8b3e34-ebb3-cb4d-bd35-d7a09017daae",
+ CellID->295167368],
+Cell[613321, 10678, 393, 8, 70, "Reference",ExpressionUUID->"a9b792e1-803e-c044-ba01-2223a8634705",
+ CellID->216087865],
+Cell[613717, 10688, 396, 9, 70, "Reference",ExpressionUUID->"937c30be-9264-9249-8033-bd37e7a6478a",
+ CellID->239043263],
+Cell[614116, 10699, 456, 9, 70, "Reference",ExpressionUUID->"48912278-642c-5f4b-bfa0-ace78cad062b",
+ CellID->650271994],
+Cell[614575, 10710, 391, 8, 70, "Reference",ExpressionUUID->"b435258f-ecf1-7945-8262-89f23adfe97f",
+ CellID->767337072]
 }, Open  ]]
 }, Open  ]]
 }

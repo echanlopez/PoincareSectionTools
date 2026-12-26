@@ -5,7 +5,7 @@ $options = Sequence[TaggingRules -> <|"Paclet" -> $paclet|>];
 styles = <|"title:" -> "Title", "subtitle:" -> "Subtitle", "author:" -> "Author", "h:" -> "Section", "p:" -> "Text", "b:" -> "Item", "r:" -> "Reference"|>;
 (* consecutive inputs are evaluated in one context, so the document reads as one session *)
 document[f_] := Module[{l = documentItems[f], ev, k = 0}, ev = evaluate[Cases[l, {"i:", c_} :> c], f];
-   Map[If[#[[1]] === "i:", k++; ev[[k]], Cell[text[#[[2]]], styles[#[[1]]], cid[]]] &, l]];
+   Map[Switch[#[[1]], "i:", k++; ev[[k]], "r:", fullReference[#[[2]], "Reference"], _, Cell[text[#[[2]]], styles[#[[1]]], cid[]]] &, l]];
 sections[cells_] := With[{s = Split[Rest[cells], ! MatchQ[#2, Cell[_, "Section", ___]] &]}, open[Prepend[Map[If[MatchQ[First[#], Cell[_, "Section", ___]], open[#], Sequence @@ #] &, s], First[cells]]]];
 technote[f_, uri_, words_] := Notebook[{sections[document[f]], metadata["Tech Note", "tutorial/" <> uri, words]}, WindowSize -> {900, 700}, $options, StyleDefinitions -> FrontEnd`FileName[{"Wolfram"}, "TechNotePageStylesExt.nb", CharacterEncoding -> "UTF-8"]];
 guideLine[s_] := With[{f = fields[s]}, Cell[TextData[{Cell[BoxData[link[f[[1]]]], "InlineGuideFunction", TaggingRules -> {"PageType" -> "Function"}], " \[LongDash] ", f[[2]]}], "GuideText", cid[]]];
