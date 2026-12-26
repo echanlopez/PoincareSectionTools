@@ -7,7 +7,7 @@ BeginPackage["EChanLopez`PoincareSectionTools`Core`OrbitData`",
    "EChanLopez`PoincareSectionTools`Core`Fibre`", "EChanLopez`PoincareSectionTools`Core`Reconstruction`",
    "EChanLopez`PoincareSectionTools`Core`Integration`"}];
 
-{orbitQ, orbitData, forOrbits, orbitSettings};
+{orbitQ, orbitData, forOrbits, orbitSettings, lastSettings, provenance, defineObjectMessages, require, recomputedOrbit};
 
 Begin["`Private`"];
 
@@ -37,8 +37,16 @@ $objectMessages = {"orbit" -> "`1` is not a valid orbit object or a list of them
   "IncompatibleSystem" -> "The orbit belongs to a different system, section or projection.",
   "IncompatibleEnergy" -> "The orbit has the energy `2` and the system has the energy `1`.",
   "UndecidedSystem" -> "It could not be decided whether the orbit belongs to the system.",
-  "sys" -> "`1` is not a valid PoincareSystem object.", "optx" -> "Unknown option `1` for `2`."};
-Scan[defineMessages[#, $objectMessages] &, {ExtendPoincareOrbit, PoincareReturnMap}];
+  "sys" -> "`1` is not a valid PoincareSystem object.", "optx" -> "Unknown option `1` for `2`.", "opt" -> "The value `2` of the option `1` is not valid.",
+  "intopt" -> "The value `2` of the option `1` is not valid.", "point" -> "`1` must be a pair {u, v} of real numbers.",
+  "autorange" -> "The admissible region is not bounded, so the projection range cannot be chosen automatically; give it with the option \"ProjectionRange\"."};
+SetAttributes[defineObjectMessages, HoldFirst];
+defineObjectMessages[head_] := defineMessages[head, $objectMessages];
+Scan[defineObjectMessages, {ExtendPoincareOrbit, PoincareReturnMap}];
+(* the value of an option of an analysis *)
+require[test_, name_, value_] := If[! TrueQ[test], fail["opt", {name, value}]];
+lastSettings[orbit_] := Last[orbitData[orbit]["Segments"]]["Settings"];
+provenance[orbit_, o_ : <||>] := <|"System" -> orbit["System"]["ID"], "Orbit" -> orbit["ID"], "Revision" -> orbit["Revision"], "Options" -> o|>;
 defineMessages[ExtendPoincareOrbit, {"NotExtendable" -> "An orbit with the status `1` cannot be extended."}];
 defineMessages[PoincareOrbitData, {"prop" -> "`1` is not a property of the orbit.", "InvalidOrbit" -> "The data do not describe a valid orbit: `1`."}];
 
@@ -98,6 +106,11 @@ assemble[d_, head_, run_, o_] := Module[{err, states},
      "EnergyError" -> err, "EnergyErrorTolerance" -> o["EnergyErrorTolerance"],
      "Storage" -> If[o[WorkingPrecision] === MachinePrecision, "Machine", "Arbitrary"],
      "Provenance" -> <|"PacletVersion" -> $PacletVersion, "KernelVersion" -> $VersionNumber, "Date" -> DateString["ISODateTime"]|>|>], $required]]];
+
+(* an orbit with the same initial state and another integration, for comparisons *)
+recomputedOrbit[head_, orbit_, run_, o_] := With[{d = orbitData[orbit]}, assemble[Join[KeyDrop[d, {"Status", "FinalTime", "FinalState", "EnergyError", "EnergyErrorTolerance", "Storage", "Provenance"}],
+    <|"ID" -> CreateUUID[], "Revision" -> 1, "Times" -> run["Times"], "States" -> run["States"], "SectionRates" -> run["SectionRates"], "ArcLength" -> run["ArcLength"],
+      "Segments" -> {segment[run, 0, d["RequestedTime"], o]}|>], head, run, o]];
 
 (* ---- extension from the final state ---- *)
 ExtendPoincareOrbit[orbits_List, dt_, opts : OptionsPattern[]] := Map[ExtendPoincareOrbit[#, dt, opts] &, orbits];

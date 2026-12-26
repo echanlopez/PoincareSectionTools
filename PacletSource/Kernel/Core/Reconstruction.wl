@@ -99,15 +99,15 @@ legacySelection[recs_, direction_] := Module[{w = Lookup[recs, "Value", {}], g =
 
 (* lift of {u, v} with the orientation s0, followed by continuity from the value wPrev. The nearest root is accepted
    only if it is closer than half its distance to every other compatible root. *)
-orientedLift[sys_, uv_, s0_, wPrev_] := Module[{fib = fibre[sys, uv], recs, ok, near, w},
-  recs = Map[record[sys, uv, #] &, fibreRoots[sys, fib]["Roots"]];
+orientedLift[sys_, uv_, s0_, wPrev_, prec_ : MachinePrecision] := Module[{fib = fibre[sys, uv], recs, ok, near, w},
+  recs = Map[Append[record[sys, uv, #], "Root" -> #["Value"]] &, fibreRoots[sys, fib]["Roots"]];
   If[recs === {}, Return[<|"Status" -> "OutsideEnergyRegion"|>]];
   ok = Select[recs, Sign[#["SectionRate"]] == s0 && #["SatisfiesCondition"] &];
   If[ok === {}, Return[<|"Status" -> "NoRootWithDirection"|>]];
   w = Lookup[ok, "Value"];
   near = Which[Length[ok] == 1, 1, ! NumericQ[wPrev], 0, True,
     With[{i = First[Ordering[Abs[w - wPrev], 1]]}, If[Abs[w[[i]] - wPrev] < Min[Abs[Delete[w, i] - w[[i]]]]/2, i, 0]]];
-  If[near == 0, <|"Status" -> "AmbiguousLift"|>, <|"Status" -> "Lifted", "State" -> ok[[near, "State"]], "SectionRate" -> ok[[near, "SectionRate"]]|>]];
+  If[near == 0, <|"Status" -> "AmbiguousLift"|>, <|"Status" -> "Lifted", "State" -> stateAt[sys, uv, fib, ok[[near, "Root"]], prec], "SectionRate" -> ok[[near, "SectionRate"]]|>]];
 
 (* derivative of the lift: the columns are e_u + (dw/du) e_w and e_v + (dw/dv) e_w with dw/du = -H_u/H_w. Where
    |H_w| <= "ChartTolerance" |grad H| the pair {u, v} is not used as a chart. *)

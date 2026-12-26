@@ -6,13 +6,12 @@
 BeginPackage["EChanLopez`PoincareSectionTools`Core`System`",
   {"EChanLopez`PoincareSectionTools`", "EChanLopez`PoincareSectionTools`Utilities`"}];
 
-{z, zs, systemQ, systemData, runtime, conditionQ, recOption, withReconstructionOptions, systemRelation,
- requireCompatible, systemFromData, $SystemSchema, coordinateLabels};
+{zs, systemQ, systemData, runtime, conditionQ, recOption, withReconstructionOptions, systemRelation,
+ requireCompatible, systemFromData, atEnergy, fieldJacobian, $SystemSchema, coordinateLabels};
 
 Begin["`Private`"];
 
 $SystemSchema = 1;
-z = \[FormalZ];
 zs = Array[\[FormalZ], 4];
 
 $reconstructionDefaults = <|"LiftDomain" -> Automatic, "TangencyTolerance" -> 10^-8, "ChartTolerance" -> 10^-6,
@@ -131,6 +130,9 @@ systemFromData[a_Association] := Module[{d = KeyDrop[a, {"Type", "SchemaVersion"
 (* ---- numerical functions of a system, built once ---- *)
 $runtime = <||>;
 runtime[sys_] := bounded[$runtime, sys["ID"], 64, compile[systemData[sys]]];
+(* the same system at another energy, and the Jacobian matrix of the field *)
+atEnergy[sys_, e_] := assemble[KeyDrop[Append[systemData[sys], "Energy" -> e], "ID"]];
+fieldJacobian[sys_] := D[sys["VectorField"], {zs}];
 asFunction[e_] := With[{b = e /. Thread[zs -> Array[Slot, 4]]}, Function[b]];
 compile[d_] := With[{f = d["VectorField"], g = D[d["Hamiltonian"], {zs}], pr = d["CanonicalPairs"]},
   <|"Field" -> asFunction[f], "Gradient" -> asFunction[g], "Hamiltonian" -> asFunction[d["Hamiltonian"]],
