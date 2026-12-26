@@ -4,7 +4,19 @@
 
 Poincaré sections of Hamiltonian systems with two degrees of freedom in Wolfram Language: state reconstruction, return maps, periodic orbits and chaos indicators.
 
-> **In development.** The numerical core is written and tested. Periodic orbits, chaos indicators, the interactive panel and the documentation are not included yet. The paclet is not published in the Wolfram Paclet Repository.
+> **In development.** The numerical core and the analyses are written and tested. Plots, projects, the interactive panel and the documentation are not included yet. The paclet is not published in the Wolfram Paclet Repository.
+
+## What it computes
+
+| Subject | Functions |
+|---|---|
+| Systems and orbits | `PoincareSystem`, `PoincareInitialState`, `PoincareOrbit`, `PoincareOrbits`, `ExtendPoincareOrbit`, `PoincareReturnMap` |
+| Periodic orbits | `PoincarePeriodicOrbitCandidates`, `PoincarePeriodicOrbits`, `PoincareMonodromyMatrix`, `PoincarePeriodicOrbitStability`, `PoincareMonodromyValidation` |
+| Chaos indicators | `PoincareChaosIndicators`, `PoincareLyapunovExponent`, `PoincareMEGNO`, `PoincareSALI`, `PoincareGALI` |
+| Geometry of the section | `PoincareAdmissibleRegion`, `PoincareDiscriminant`, `PoincareReconstructionDiagnostics`, `PoincareInducedSymplecticForm` |
+| Analysis | `PoincareRecurrenceStatistics`, `PoincareRotationNumber`, `PoincareBoxCountingDimension`, `PoincareFillFraction`, `PoincareEnergyContinuation`, `PoincareOrbitRevalidation` |
+
+An orbit object keeps its crossings, so the analyses that only need them do not integrate again.
 
 ## Example
 
@@ -21,6 +33,9 @@ henonHeiles = PoincareSystem[
 orbit = PoincareOrbit[henonHeiles, {0.1, 0.05}, 300];
 orbit["Summary"]
 ListPlot[orbit["Section"]]
+
+PoincareChaosIndicators[orbit]["Classification"]
+PoincarePeriodicOrbits[henonHeiles, {{0.3, 0.}, 1}]["Orbits"]
 ```
 
 ## Tests
@@ -28,6 +43,20 @@ ListPlot[orbit["Section"]]
 ```text
 wolfram -script PacletSource/Tests/RunTests.wl
 ```
+
+## Mathematical background
+
+On the section $q_1=0$ with energy $E$, the momentum $p_1$ is recovered from
+
+$$H(0,q_2,p_1,p_2)=E.$$
+
+The number of solutions, the branch that crosses the section forward and the curve where two solutions coincide are studied in
+
+- E. Chan-López, *Reconstruction through a coisotropic reduction: the missing momentum on a Poincaré section as a branched covering*, [arXiv:2609.16715](https://arxiv.org/abs/2609.16715) (2026).
+
+## Future scope
+
+Later versions may add further diagnostics computed from the stored crossings of an orbit, without new integrations.
 
 ## Requirements and license
 
