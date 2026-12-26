@@ -1,11 +1,12 @@
 (* Public symbols, contexts and direction of the dependencies *)
 Get[FileNameJoin[{DirectoryName[$TestFileName], "Systems.wl"}]];
-VerificationTest[Names["EChanLopez`PoincareSectionTools`*"], Sort[{"ExtendPoincareOrbit", "PoincareInitialState", "PoincareOrbit", "PoincareOrbitData", "PoincareOrbits", "PoincareReturnMap", "PoincareSystem"}], TestID -> "Architecture-PublicSymbols"];
+VerificationTest[Names["EChanLopez`PoincareSectionTools`*"], Sort[{"ExtendPoincareOrbit", "PoincareAdmissibleRegion", "PoincareBoxCountingDimension", "PoincareChaosIndicators", "PoincareDiscriminant", "PoincareEnergyContinuation", "PoincareFillFraction", "PoincareGALI", "PoincareInducedSymplecticForm", "PoincareInitialState", "PoincareLyapunovExponent", "PoincareMEGNO", "PoincareMonodromyMatrix", "PoincareMonodromyValidation", "PoincareOrbit", "PoincareOrbitData", "PoincareOrbitRevalidation", "PoincareOrbits", "PoincarePeriodicOrbitCandidates", "PoincarePeriodicOrbitStability", "PoincarePeriodicOrbits", "PoincareReconstructionDiagnostics", "PoincareRecurrenceStatistics", "PoincareReturnMap", "PoincareRotationNumber", "PoincareSALI", "PoincareSystem"}], TestID -> "Architecture-PublicSymbols"];
 VerificationTest[Select[$ContextPath, StringStartsQ[#, "EChanLopez`"] &], {"EChanLopez`PoincareSectionTools`"}, TestID -> "Architecture-ContextPath"];
 VerificationTest[AllTrue[Names["EChanLopez`PoincareSectionTools`*"], StringQ[ToExpression[# <> "::usage"]] &], True, TestID -> "Architecture-Usage"];
 
 (* a module only uses modules that are loaded before it *)
-$order = {"Utilities", "Core`System", "Core`Fibre", "Core`Reconstruction", "Core`Integration", "Core`OrbitData"};
+$order = {"Utilities", "Core`System", "Core`Fibre", "Core`Reconstruction", "Core`Integration", "Core`OrbitData", "Geometry`AdmissibleRegion", "Geometry`Discriminant", "Geometry`Diagnostics",
+   "PeriodicOrbits`Stability", "PeriodicOrbits`Candidates", "PeriodicOrbits`Monodromy", "Chaos`Indicators", "Analysis`Recurrence", "Analysis`Continuation", "Analysis`Revalidation"};
 $root = "EChanLopez`PoincareSectionTools`";
 module["Global`"] = Infinity;
 module[c_String] := FirstCase[MapIndexed[{#1, First[#2]} &, $order], {m_, i_} /; StringStartsQ[c, $root <> m <> "`"] :> i, 0];
