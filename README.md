@@ -4,7 +4,7 @@
 
 Poincaré sections of Hamiltonian systems with two degrees of freedom in Wolfram Language: state reconstruction, return maps, periodic orbits and chaos indicators.
 
-> **In development.** The numerical core and the analyses are written and tested. Plots, projects, the interactive panel and the documentation are not included yet. The paclet is not published in the Wolfram Paclet Repository.
+> **In development.** The numerical core, the analyses, the projects, the plots and the interactive panel are written and tested. The documentation is not included yet. The paclet is not published in the Wolfram Paclet Repository.
 
 ## What it computes
 
@@ -15,6 +15,9 @@ Poincaré sections of Hamiltonian systems with two degrees of freedom in Wolfram
 | Chaos indicators | `PoincareChaosIndicators`, `PoincareLyapunovExponent`, `PoincareMEGNO`, `PoincareSALI`, `PoincareGALI` |
 | Geometry of the section | `PoincareAdmissibleRegion`, `PoincareDiscriminant`, `PoincareReconstructionDiagnostics`, `PoincareInducedSymplecticForm` |
 | Analysis | `PoincareRecurrenceStatistics`, `PoincareRotationNumber`, `PoincareBoxCountingDimension`, `PoincareFillFraction`, `PoincareEnergyContinuation`, `PoincareOrbitRevalidation` |
+| Plots | `PoincareSectionPlot`, `PoincareReturnMapPlot`, `PoincareDiscriminantPlot`, `PoincareChaosPlot`, `PoincareEnergyContinuationPlot`, `PoincareOrbitReport` |
+| Projects | `PoincareProject`, `PoincareProjectSave`, `PoincareProjectOpen` |
+| Interactive panel | `ClickPoincarePlot2D` |
 
 An orbit object keeps its crossings, so the analyses that only need them do not integrate again.
 
@@ -32,7 +35,9 @@ henonHeiles = PoincareSystem[
 
 orbit = PoincareOrbit[henonHeiles, {0.1, 0.05}, 300];
 orbit["Summary"]
-ListPlot[orbit["Section"]]
+PoincareSectionPlot[henonHeiles, orbit]
+
+ClickPoincarePlot2D[henonHeiles, 300]
 
 PoincareChaosIndicators[orbit]["Classification"]
 PoincarePeriodicOrbits[henonHeiles, {{0.3, 0.}, 1}]["Orbits"]

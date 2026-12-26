@@ -15,3 +15,9 @@ The format follows [Keep a Changelog](https://keepachangelog.com/) and the versi
 - Geometry of the section: `PoincareAdmissibleRegion`, `PoincareDiscriminant`, `PoincareReconstructionDiagnostics`, `PoincareInducedSymplecticForm`.
 - Analysis: `PoincareRecurrenceStatistics`, `PoincareRotationNumber`, `PoincareBoxCountingDimension`, `PoincareFillFraction`, `PoincareEnergyContinuation`, `PoincareOrbitRevalidation`.
 - For strictly convex coercive fibres that are not polynomial, the discriminant is computed as the zero level of the minimum over the fibre.
+
+- Sections, planes and conditions of a general form. The section can be the zero level of a function of one variable, such as `Sin[q[t]]`; the plane can be given by two expressions of the phase variables; and the option `"SectionCondition"` selects the crossings. Periodic coordinates are given with `"ProjectionPeriods"`.
+- `"InitialBranch" -> Automatic` takes the lift that crosses the section forward, or backward if the condition excludes the forward one.
+- Projects: `PoincareProject`, `PoincareProjectSave`, `PoincareProjectOpen`. A project is a folder with a journal: each operation is written and checked before the next one, so an interruption loses at most the operation in progress. A project open in another session is read only.
+- Plots: `PoincareSectionPlot`, `PoincareReturnMapPlot`, `PoincareDiscriminantPlot`, `PoincareChaosPlot`, `PoincareEnergyContinuationPlot`, and `PoincareOrbitReport`.
+- The interactive panel `ClickPoincarePlot2D`. It has a fixed size, restores its orbits in a new kernel without integrating again, and draws each kind of content in its own layer: selecting an orbit, dragging and zooming do not evaluate the orbits, and a new orbit evaluates only its block of 25.
