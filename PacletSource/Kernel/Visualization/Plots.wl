@@ -32,7 +32,9 @@ region[sys_, range_] := Module[{k = 121, g, u, v, m = fibreModel[sys], data},
   Switch[m["Class"],
     "OddDegree", {},
     "CoerciveQuadratic" | "ConvexCoercive",
-      With[{f = If[m["Class"] === "ConvexCoercive", convexMinimum[sys, #1, #2][[2]] &, leastEnergyMargin[sys]]}, level[Flatten[data[f], 1], 0]],
+      (* the minimum over the fibre works on arrays: point by point it takes seconds, more than a Dynamic can wait *)
+      level[If[m["Class"] === "ConvexCoercive", g = N[Tuples[Map[Subdivide[#[[1]], #[[2]], k - 1] &, range]]]; Append[Transpose[g], convexMinimum[sys, g[[All, 1]], g[[All, 2]]][[2]]] // Transpose,
+         Flatten[data[leastEnergyMargin[sys]], 1]], 0],
     _, g = admissibilityGrid[sys, range, k];
       If[Min[g] == Max[g], {}, level[Flatten[MapIndexed[{range[[1, 1]] + (#2[[2]] - 1) (range[[1, 2]] - range[[1, 1]])/(k - 1), range[[2, 1]] + (#2[[1]] - 1) (range[[2, 2]] - range[[2, 1]])/(k - 1), N[#1]} &, g, {2}], 1], 0.5]]]];
 leastEnergyMargin[sys_] := Module[{m = fibreModel[sys], c}, c = CoefficientList[m["Expression"], W]; With[{e = N[c[[1]] - c[[2]]^2/(4 c[[3]])] /. {\[FormalU] -> #1, \[FormalV] -> #2}}, Function[e]]];

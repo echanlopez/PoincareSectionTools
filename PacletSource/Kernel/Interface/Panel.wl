@@ -27,8 +27,12 @@ box[c_, {w_, h_}] := Framed[Pane[c, {w - 14, h - 10}, Alignment -> {Center, Cent
 resetLayerCount[] := $layerCount = <|"Background" -> 0, "Orbits" -> 0, "Overlay" -> 0|>;
 resetLayerCount[];
 count[k_] := $layerCount[k]++;
+(* the front end leaves a Dynamic after five seconds and then shows an error in the whole plot. A fibre without a known
+   class is studied point by point and can take longer: its boundary is then left out *)
+$late = <||>;
+regionInTime[s_, range_] := bounded[$late, {s["ID"], range}, 64, TimeConstrained[regionPrimitives[s, range], 4, {}]];
 backgroundLayer[id_, range_, layers_] := (count["Background"]; With[{s = current[id]["System"]}, {
-     If[MemberQ[layers, "Region"], {Directive[$ink, AbsoluteThickness[1], AbsoluteDashing[{4, 3}]], regionPrimitives[s, range]}, {}],
+     If[MemberQ[layers, "Region"], {Directive[$ink, AbsoluteThickness[1], AbsoluteDashing[{4, 3}]], regionInTime[s, range]}, {}],
      If[MemberQ[layers, "Condition"], {Directive[GrayLevel[0.55], AbsoluteThickness[1]], conditionPrimitives[s, range]}, {}],
      If[MemberQ[layers, "Discriminant"], With[{d = Quiet[PoincareDiscriminant[s, "ProjectionRange" -> range]]}, If[AssociationQ[d], discriminantPrimitives[d], {}]], {}]}]);
 blockLayer[id_, k_] := (count["Orbits"]; With[{p = current[id]}, Map[orbitPrimitives[#, orbitColor[ordinal[p, #["ID"]]]] &, blockOf[id, k, 20]]]);
