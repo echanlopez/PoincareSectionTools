@@ -6,7 +6,7 @@ BeginPackage["EChanLopez`PoincareSectionTools`Interface`Store`",
   {"EChanLopez`PoincareSectionTools`", "EChanLopez`PoincareSectionTools`Utilities`", "EChanLopez`PoincareSectionTools`Core`System`", "EChanLopez`PoincareSectionTools`Core`OrbitData`",
    "EChanLopez`PoincareSectionTools`Persistence`Project`"}];
 
-{current, put, openQ, attach, addPoint, changeOrbit, deleteOrbit, undo, redo, extend, analyse, saveNow, saveAs, relocate, locate, projectsFolder, orbitAt, orbitCount, nearestOrbit, checkpointAll, $unsaved, registerPath, copyData, blockOf, $blockSize, setView, releaseProject};
+{current, put, openQ, attach, addPoint, changeOrbit, deleteOrbit, undo, redo, extend, analyse, saveNow, saveAs, relocate, locate, projectsFolder, orbitAt, orbitCount, nearestOrbit, checkpointAll, $unsaved, registerPath, copyData, copied, copy, $copies, blockOf, $blockSize, setView, releaseProject};
 
 Begin["`Private`"];
 
@@ -99,6 +99,15 @@ relocate[id_, path_] := With[{p = Quiet[PoincareProjectOpen[path]]}, If[projectQ
 checkpointAll[] := Scan[If[projectData[#]["Pending"] > 0, put[checkpoint[#]]] &, Values[$open]];
 releaseProject[id_] := If[openQ[id], closeProject[current[id]]; $open = KeyDrop[$open, id]];
 
+$copies = {"Initial points", "Initial states", "Selected orbit", "All the data"};
+(* what each command copies; the initial points can be given to the option "InitialPoints" *)
+copied[id_, _, "Initial points"] := Map[#["ProjectionPoint"] &, current[id]["Orbits"]];
+copied[id_, _, "Initial states"] := Map[#["InitialState"] &, current[id]["Orbits"]];
+copied[id_, i_, "Selected orbit"] := With[{o = orbitAt[id, i]}, If[o === None, None, <|"InitialPoint" -> o["ProjectionPoint"], "Variables" -> o["System"]["Variables"], "InitialState" -> o["InitialState"], "FinalTime" -> o["FinalTime"], "Section" -> o["Section"]|>]];
+copied[id_, _, "All the data"] := copyData[id];
+copy[id_, i_, what_, name_] := With[{n = orbitCount[id], d = If[orbitCount[id] === 0, None, copied[id, i, what]]}, If[d === None, If[n === 0, "There are no orbits to copy", "Select an orbit first"],
+    CopyToClipboard[If[AssociationQ[d], Iconize[d, name], d]];
+    Switch[what, "Selected orbit", "Copied: orbit " <> ToString[i], "All the data", "Copied: all the data", _, "Copied: " <> ToLowerCase[what] <> " of " <> ToString[n] <> If[n === 1, " orbit", " orbits"]]]];
 copyData[id_] := With[{p = current[id]}, <|"Name" -> p["Name"], "Energy" -> p["System"]["Energy"], "Section" -> p["System"]["Labels"][[3]], "Plane" -> Most[p["System"]["Labels"]],
     "InitialPoints" -> Map[#["ProjectionPoint"] &, p["Orbits"]], "InitialStates" -> Map[#["InitialState"] &, p["Orbits"]], "Orbits" -> Map[#["Section"] &, p["Orbits"]]|>];
 

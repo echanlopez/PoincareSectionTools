@@ -55,3 +55,8 @@ VerificationTest[With[{s = hh[1/8], S = "EChanLopez`PoincareSectionTools`Interfa
    r = Symbol[S <> "Session`initialize"][id, None, "Test", Normal[s], False, {{{0.1, 0.}, {0.2, 0.1}, {0., 2.}}, 20, {}}];
    {r, Symbol[S <> "Store`orbitCount"][id]} === {{id, ""}, 2}]], True, TestID -> "Unsaved-InitialPointsAgain"];
 VerificationTest[StringContainsQ[ToString[InputForm[ClickPoincarePlot2D[hh[1/8], 10, "InitialPoints" -> {{0.1, 0.}, {0., 2.}}]]], "1 initial point was skipped"], True, TestID -> "InitialPoints-SkippedAreTold"];
+
+VerificationTest[With[{S = "EChanLopez`PoincareSectionTools`Interface`Store`"}, Module[{id, pts = {{0.1, 0.}, {0.2, 0.1}}, c = Symbol[S <> "copied"]},
+   id = Symbol[S <> "put"][PoincareProject[hh[1/8], PoincareOrbits[hh[1/8], pts, 20]]];
+   {c[id, 1, "Initial points"] == pts, Dimensions[c[id, 1, "Initial states"]], c[id, 2, "Selected orbit"]["InitialPoint"] == pts[[2]], c[id, 0, "Selected orbit"], Length[c[id, 1, "All the data"]["Orbits"]]}]],
+  {True, {2, 4}, True, None, 2}, TestID -> "Copy-Contents"];
