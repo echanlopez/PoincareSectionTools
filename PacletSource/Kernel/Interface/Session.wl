@@ -110,7 +110,7 @@ panel[id0_, name_, sys_, tmax_, run_, autosave_, range0_, size_, labels_, style_
      b1 = "", b2 = "", b3 = "", b4 = "", b5 = "", b6 = "", b7 = "", b8 = "", b9 = "", b10 = "", b11 = "", b12 = "", b13 = "", b14 = "", b15 = "", b16 = "", b17 = "", b18 = "", b19 = "", b20 = ""},
    Deploy[Framed[Column[{
       strip[Row[{title, Spacer[12], Dynamic[If[TrueQ[ready], rev; small[Which[lost, "project not found", saved && current[id]["Access"] === "Write", "\[Bullet] saved", current[id]["Access"] === "Read", "\[Bullet] read only", True, "\[Bullet] not saved"], RGBColor[0.6, 0.9, 0.85]], ""], TrackedSymbols :> {ready, rev, saved, lost}]}], $ink, W, 32],
-      strip[Row[{SetterBar[Dynamic[mode], {"Add" -> small["Add"], "Select" -> small["Select"], "Zoom" -> small["Zoom"]}, Appearance -> "Palette", ImageSize -> {Automatic, 22}],
+      strip[Row[{Sequence @@ Map[modeButton[Dynamic[mode], #] &, {"Add", "Select", "Zoom"}],
          button["\[FilledLeftTriangle]", sel = Max[1, sel - 1]], button["\[FilledRightTriangle]", sel = Min[orbitCount[id], sel + 1]], Spacer[4],
          button["Undo", note = undo[id]; sel = Min[sel, orbitCount[id]]; changed[{rev, b1, b2, b3, b4, b5, b6, b7, b8, b9, b10, b11, b12, b13, b14, b15, b16, b17, b18, b19, b20}, id]], button["Redo", note = redo[id]; changed[{rev, b1, b2, b3, b4, b5, b6, b7, b8, b9, b10, b11, b12, b13, b14, b15, b16, b17, b18, b19, b20}, id]],
          button["Extend", note = extend[id, sel, extra]; changed[{rev, b1, b2, b3, b4, b5, b6, b7, b8, b9, b10, b11, b12, b13, b14, b15, b16, b17, b18, b19, b20}, id], Method -> "Queued"],
@@ -169,6 +169,9 @@ panel[id0_, name_, sys_, tmax_, run_, autosave_, range0_, size_, labels_, style_
    Deinitialization :> If[openQ[id], setView[id, <|"Range" -> range, "Layers" -> layers, "Time" -> tmax|>]; checkpointAll[]],
    SynchronousInitialization -> False, UnsavedVariables :> {ready, drag, queue, note, roots, lost}, SaveDefinitions -> False]];
 
+(* the button of a mode is an ordinary button, with its name in colour while the mode is active; the front end evaluates it *)
+modeButton[Dynamic[m_], k_] := Button[Style[k, 9, FontFamily -> "Helvetica", FontWeight -> Dynamic[If[m === k, "Bold", "Plain"]], FontColor -> Dynamic[If[m === k, RGBColor[0.055, 0.486, 0.525], GrayLevel[0]]]],
+   m = k, Appearance -> "Palette", ImageSize -> {46, 22}, FrameMargins -> {{2, 2}, {1, 1}}];
 menu[name_, items_] := ActionMenu[small[name], items, Appearance -> "Palette", ImageSize -> {Automatic, 22}, Method -> "Queued"];
 SetAttributes[lostTab, HoldAll];
 lostTab[name_, sys_, {idv_, lost_, note_, saved_}, {revs__}] := Column[{small["The project of this panel was not found next to the notebook.", $muted],

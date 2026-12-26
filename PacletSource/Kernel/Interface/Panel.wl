@@ -54,7 +54,7 @@ orbitTab[id_, sel_] := With[{o = orbitAt[id, sel]}, If[o === None, small["Click 
 pages[id_, rows_] := Max[1, Ceiling[orbitCount[id]/rows]];
 pointsTab[id_, page_, rows_] := Module[{os = current[id]["Orbits"], l = Map[clip[#, 11] &, Most[current[id]["System"]["Labels"]]], m = (page - 1) rows},
   Grid[Prepend[Table[If[i <= Length[os], With[{o = os[[i]]}, {small[i, Bold, orbitColor[ordinal[current[id], o["ID"]]]], small[number[o["ProjectionPoint"][[1]], 5]], small[number[o["ProjectionPoint"][[2]], 5]], small[Length[o["Section"]]]}], Map[small, {"", "", "", ""}]], {i, m + 1, m + rows}],
-     Map[small[#, Bold, $ink] &, {"#", l[[1]], l[[2]], "points"}]], Alignment -> Right, Spacings -> {1.6, 0.42}, Dividers -> {False, {2 -> $border}}]];
+     Map[small[#, Bold, $ink] &, {"#", l[[1]], l[[2]], "crossings"}]], Alignment -> Right, Spacings -> {1.6, 0.42}, Dividers -> {False, {2 -> $border}}]];
 resultsTab[id_, sel_] := Module[{p = current[id], o = orbitAt[id, sel], g, c, per, rows},
   If[o === None, Return[small["Select an orbit to see its results.", $muted]]];
   g[f_, k__] := Module[{r = getResult[p, o, f]}, Fold[If[AssociationQ[#1], Lookup[#1, #2, Missing[]], Missing[]] &, r, {k}]];

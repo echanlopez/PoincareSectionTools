@@ -81,7 +81,8 @@ integrateVariational[sys_, s0_, tmax_, o_] := Module[{t, x, m, X, M, F, DF, eqs,
   F = sys["VectorField"] /. Thread[zs -> X]; DF = fieldJacobian[sys] /. Thread[zs -> X];
   eqs = Join[Thread[D[X, t] == F], Thread[Flatten[D[M, t]] == Flatten[DF . M]], Thread[(X /. t -> 0) == start], Thread[Flatten[M /. t -> 0] == Flatten[IdentityMatrix[4]]],
     {With[{y = X, n = M, g = sys["Section"]["Event"] /. Thread[zs -> X]}, WhenEvent[g == 0, Sow[{t, y, n}, $crossing]]]}];
-  run = With[{e = eqs, op = Sequence @@ ndsolveOptions[o]}, EvaluationData[Reap[NDSolve[e, {}, {t, 0, tb}, op, StepMonitor :> (last = t)], $crossing]]];
+  (* a step of Newton's method can start an orbit that escapes; its status tells it, so this one message is not shown *)
+  run = Quiet[With[{e = eqs, op = Sequence @@ ndsolveOptions[o]}, EvaluationData[Reap[NDSolve[e, {}, {t, 0, tb}, op, StepMonitor :> (last = t)], $crossing]]], NDSolve::ndsz];
   c = sown[run, 0, last];
   <|"Status" -> If[last >= tb (1 - 10^-8), "Completed", "IntegrationFailure"], "FinalTime" -> last, "Times" -> c[[All, 1]], "States" -> c[[All, 2]], "Jacobians" -> c[[All, 3]], "Messages" -> messages[run]|>];
 

@@ -5,7 +5,7 @@ PacletObject[
     "Version" -> "0.1.0",
     "WolframVersion" -> "15.0+",
     "PrimaryContext" -> "EChanLopez`PoincareSectionTools`",
-    "Description" -> "Poincar\[EAcute] sections of Hamiltonian systems with two degrees of freedom: state reconstruction, return maps, periodic orbits and chaos indicators",
+    "Description" -> "Poincar\[EAcute] sections of Hamiltonian systems with two degrees of freedom: orbits, return maps, periodic orbits and chaos",
     "License" -> "MIT",
     "Creator" -> "E. Chan-L\[OAcute]pez",
     "SourceControlURL" -> "https://github.com/echanlopez/PoincareSectionTools",
@@ -49,7 +49,8 @@ PacletObject[
           "EChanLopez`PoincareSectionTools`PoincareRotationNumber",
           "EChanLopez`PoincareSectionTools`PoincareSALI",
           "EChanLopez`PoincareSectionTools`PoincareSectionPlot",
-          "EChanLopez`PoincareSectionTools`PoincareSystem"}}
+          "EChanLopez`PoincareSectionTools`PoincareSystem"}},
+      {"Documentation", "Language" -> "English"}
     }
   |>
 ]

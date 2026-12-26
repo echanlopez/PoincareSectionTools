@@ -121,7 +121,7 @@ chaosPanel[r_, name_, opts_] := Module[{x = r[name], data, keys = None, log = $s
   (* zero has no logarithm; the indices reach it when the vectors align to machine precision *)
   If[log, data = Map[Select[#, #[[2]] > 0 &] &, data]];
   ListLinePlot[data, Sequence @@ opts, PlotStyle -> Map[Directive[#, AbsoluteThickness[1.6]] &, $colors[[{1, 2, 3}]]], PlotLegends -> If[keys === None, None, Placed[LineLegend[keys, LegendLayout -> "Row"], Above]], ScalingFunctions -> If[log, {None, "Log"}, None],
-    Frame -> True, Axes -> False, FrameLabel -> {Style["t", 11, $ink], Style[$series[name][[1]], 11, $ink]}, FrameStyle -> Directive[GrayLevel[0.35], 9], PlotRange -> All, ImageSize -> 310, Background -> White]];
+    Frame -> True, Axes -> False, FrameLabel -> {Style["t", 11, $ink], Style[$series[name][[1]], 11, $ink]}, FrameStyle -> Directive[GrayLevel[0.35], 9], PlotRange -> All, ImageSize -> 310, ImagePadding -> {{62, 10}, {44, 8}}, Background -> White]];
 
 (* ---- continuation ---- *)
 Options[PoincareEnergyContinuationPlot] = Options[ListLinePlot];
