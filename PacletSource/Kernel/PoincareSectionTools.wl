@@ -32,6 +32,17 @@ PoincareFillFraction::usage = "PoincareFillFraction[orbit] gives the fraction of
 PoincareEnergyContinuation::usage = "PoincareEnergyContinuation[porbit] follows the periodic orbit porbit in the energy.\nPoincareEnergyContinuation[porbit, {e1, ...}] uses the energies ei.";
 PoincareOrbitRevalidation::usage = "PoincareOrbitRevalidation[orbit] integrates orbit again with stricter settings and compares the results.";
 
+PoincareSectionPlot::usage = "PoincareSectionPlot[orbit] draws the section of orbit, of a list of orbits or of a project.\nPoincareSectionPlot[orbit, porbits] adds the periodic orbits porbits.";
+PoincareReturnMapPlot::usage = "PoincareReturnMapPlot[orbit] draws the iterates of the return map, coloured by their order.";
+PoincareDiscriminantPlot::usage = "PoincareDiscriminantPlot[sys] draws the discriminant of sys. The result of PoincareDiscriminant can be given instead.";
+PoincareChaosPlot::usage = "PoincareChaosPlot[indicators] draws the chaos indicators against time.\nPoincareChaosPlot[indicators, ind] draws only the indicator ind.";
+PoincareEnergyContinuationPlot::usage = "PoincareEnergyContinuationPlot[continuation] draws the trace of the monodromy matrix against the energy.";
+PoincareOrbitReport::usage = "PoincareOrbitReport[orbit] shows what is known about orbit on one page.\nPoincareOrbitReport[orbit, {res1, ...}] includes the results resi.";
+PoincareProject::usage = "PoincareProject[sys] creates a project for the system sys.\nPoincareProject[sys, orbits] creates a project with orbits.";
+PoincareProjectSave::usage = "PoincareProjectSave[project] saves project in its folder.\nPoincareProjectSave[project, loc] saves it in the folder loc, or in one file if loc ends in .wxf.";
+PoincareProjectOpen::usage = "PoincareProjectOpen[loc] opens the project saved in loc. Nothing is integrated.";
+ClickPoincarePlot2D::usage = "ClickPoincarePlot2D[sys, tmax] opens a panel in which each click starts an orbit of sys, integrated up to time tmax.\nClickPoincarePlot2D[project] opens a panel with the orbits of project.\nClickPoincarePlot2D[odes, h, energy, t, tmax, cross, {u, v}] creates the system and opens the panel.";
+
 (* The modules are loaded from the bottom layer to the top one. Each module names the modules that it uses in its
    BeginPackage, so a dependency in the opposite direction cannot be written by accident. The Block keeps the
    contexts of the modules out of the context path of the user. *)
@@ -53,7 +64,15 @@ Block[{$ContextPath = $ContextPath},
      FileNameJoin[{"Chaos", "Indicators.wl"}],
      FileNameJoin[{"Analysis", "Recurrence.wl"}],
      FileNameJoin[{"Analysis", "Continuation.wl"}],
-     FileNameJoin[{"Analysis", "Revalidation.wl"}]}]
+     FileNameJoin[{"Analysis", "Revalidation.wl"}],
+     FileNameJoin[{"Persistence", "Format.wl"}],
+     FileNameJoin[{"Persistence", "Journal.wl"}],
+     FileNameJoin[{"Persistence", "Project.wl"}],
+     FileNameJoin[{"Visualization", "Plots.wl"}],
+     FileNameJoin[{"Visualization", "OrbitReport.wl"}],
+     FileNameJoin[{"Interface", "Store.wl"}],
+     FileNameJoin[{"Interface", "Panel.wl"}],
+     FileNameJoin[{"Interface", "Session.wl"}]}]
 ];
 
 EndPackage[];
