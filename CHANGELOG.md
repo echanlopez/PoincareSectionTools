@@ -21,3 +21,5 @@ The format follows [Keep a Changelog](https://keepachangelog.com/) and the versi
 - Projects: `PoincareProject`, `PoincareProjectSave`, `PoincareProjectOpen`. A project is a folder with a journal: each operation is written and checked before the next one, so an interruption loses at most the operation in progress. A project open in another session is read only.
 - Plots: `PoincareSectionPlot`, `PoincareReturnMapPlot`, `PoincareDiscriminantPlot`, `PoincareChaosPlot`, `PoincareEnergyContinuationPlot`, and `PoincareOrbitReport`.
 - The interactive panel `ClickPoincarePlot2D`, with a menu to copy the initial points, the initial states, one orbit or all the data. It has a fixed size, restores its orbits in a new kernel without integrating again, and draws each kind of content in its own layer: selecting an orbit, dragging and zooming do not evaluate the orbits, and a new orbit evaluates only its block of 25.
+
+- Documentation: a reference page for each of the 37 functions, a guide, a tutorial and a notebook with four systems. All the examples are evaluated when the pages are built from `docs/reference`.

@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "PoincareSectionTools: Poincaré Sections of Hamiltonian Systems with Two Degrees of Freedom"
+version: 0.1.0
+license: MIT
+repository-code: "https://github.com/echanlopez/PoincareSectionTools"
+authors:
+  - family-names: "Chan-López"
+    given-names: "Ramón Eduardo"
+    orcid: "https://orcid.org/0009-0003-7712-7907"
+    affiliation: "SECIHTI-DACB-UJAT"
+references:
+  - type: article
+    title: "Reconstruction through a coisotropic reduction: the missing momentum on a Poincaré section as a branched covering"
+    authors:
+      - family-names: "Chan-López"
+        given-names: "E."
+        orcid: "https://orcid.org/0009-0003-7712-7907"
+    year: 2026
+    url: "https://arxiv.org/abs/2609.16715"
+    notes: "arXiv:2609.16715"

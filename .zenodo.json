@@ -1,0 +1,18 @@
+{
+  "title": "PoincareSectionTools: Poincaré Sections of Hamiltonian Systems with Two Degrees of Freedom",
+  "upload_type": "software",
+  "description": "<p><strong>PoincareSectionTools</strong> is a Wolfram Language paclet (<code>EChanLopez/PoincareSectionTools</code>) for Poincar&eacute; sections of Hamiltonian systems with two degrees of freedom. It recovers the missing coordinate of a point of the section from the energy and states how reliable the reconstruction is, computes return maps, periodic orbits, monodromy matrices, families in the energy, chaos indicators and geometric analyses, and provides an interactive panel with projects that survive interruptions.</p>",
+  "creators": [
+    {
+      "name": "Chan-López, Ramón Eduardo",
+      "affiliation": "Secretaría de Ciencia, Humanidades, Tecnología e Innovación (SECIHTI); División Académica de Ciencias Básicas, Universidad Juárez Autónoma de Tabasco",
+      "orcid": "0009-0003-7712-7907"
+    }
+  ],
+  "license": "MIT",
+  "keywords": ["Wolfram Language", "Mathematica", "paclet", "Poincaré section", "Hamiltonian system", "return map", "periodic orbits", "monodromy matrix", "chaos indicators", "Lyapunov exponent"],
+  "related_identifiers": [
+    { "identifier": "arXiv:2609.16715", "relation": "references", "scheme": "arxiv", "resource_type": "publication-preprint" }
+  ],
+  "language": "eng"
+}
