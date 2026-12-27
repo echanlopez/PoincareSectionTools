@@ -16921,7 +16921,7 @@ WindowSize->{1141.2, Automatic},
 WindowMargins->{{-5.3999999999999995`, 
   5.400000000000091}, {-35.39999999999998, Automatic}},
 WindowTitle->"EChanLopez/PoincareSectionTools | Definition Notebook",
-Visible->False,
+Visible->True ,
 LightDark->"Light",
 TaggingRules->{
  "ResourceType" -> "Paclet", "ResourceCreateNotebook" -> True, 
