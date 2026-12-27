@@ -2,15 +2,23 @@
 [![Release](https://img.shields.io/badge/release-v0.1.0-blue.svg)](https://github.com/echanlopez/PoincareSectionTools/releases/tag/v0.1.0)
 ![Wolfram Language](https://img.shields.io/badge/Wolfram%20Language-15.0%2B-red.svg)
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25673730.svg)](https://doi.org/10.5281/zenodo.25673730)
+[![Wolfram Paclet Repository](https://img.shields.io/badge/Wolfram%20Paclet%20Repository-EChanLopez%2FPoincareSectionTools-dd1100.svg?logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB2aWV3Qm94PSIwIDAgMTYgMTYiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI%2BPHBhdGggZD0iTTguMiAxNS40N1Y4LjExbDEuNTktLjkyIDQuNzgtMi43NnY3LjM2Wk0xLjQyIDQuNDMgNi4yMSA3LjJsMS42LjkydjcuMzZMMS40MyAxMS44Wk04IC40Mmw2LjM3IDMuNjhMOS42IDYuODYgOCA3Ljc4bC0xLjYtLjkyTDEuNjQgNC4xWm02Ljg2IDMuNUw4LjEuMDNhLjIuMiAwIDAgMC0uMiAwbC02Ljc2IDMuOWEuMi4yIDAgMCAwLS4xLjE4djcuOGMwIC4wNy4wNC4xNC4xLjE3bDYuNzYgMy45YS4yLjIgMCAwIDAgLjIgMGw2Ljc2LTMuOWEuMi4yIDAgMCAwIC4xLS4xN1Y0LjFhLjIuMiAwIDAgMC0uMS0uMTciIGZpbGw9IiNmNTgxMzQiLz48cGF0aCBkPSJtMS45OCA1LjM4IDUuMjggMy4wNXY2LjFsLTUuMjgtMy4wNVoiIGZpbGw9IiM4ZWFjY2YiLz48cGF0aCBkPSJNMTQuMDIgNS4zOHY2LjFsLTUuMjggMy4wNXYtNi4xWiIgZmlsbD0iI2E5Y2Q5MiIvPjxwYXRoIGQ9Im04IDEuMDUgNS4yOCAzLjA1TDggNy4xNSAyLjcyIDQuMVoiIGZpbGw9IiNiMDk3Y2YiLz48L3N2Zz4%3D)](https://resources.wolframcloud.com/PacletRepository/resources/EChanLopez/PoincareSectionTools/)
 [![arXiv](https://img.shields.io/badge/arXiv-2609.16715-5b6b7b.svg)](https://arxiv.org/abs/2609.16715)
 
 # PoincareSectionTools
 
 <p align="center"><img src="assets/poincaresectiontools_logo.png" alt="PoincareSectionTools" width="100%"></p>
 
+<p align="center"><i>Section x = 0 of the swing-spring, an elastic pendulum in 1:2 resonance between its swinging and springing modes, at the energy E = 0.84.</i></p>
+
+<p align="center">
+  <a href="https://resources.wolframcloud.com/PacletRepository/resources/EChanLopez/PoincareSectionTools/"><img src="https://www.wolframcloud.com/obj/resourcesystem/webresources/PacletRepository/5.0.0/favicon/apple-touch-icon.png" alt="Wolfram Language Paclet Repository" width="64"></a><br>
+  <b>Published in the <a href="https://resources.wolframcloud.com/PacletRepository/resources/EChanLopez/PoincareSectionTools/">Wolfram Language Paclet Repository</a></b>
+</p>
+
 The missing coordinate of each point of the section is recovered from the energy, and every reconstruction says how reliable it is. An orbit keeps its crossings, so return maps, recurrence and rotation numbers use them without integrating again. An interactive panel explores the section with the mouse and saves the work in projects.
 
-> **Status:** version [0.1.0](https://github.com/echanlopez/PoincareSectionTools/releases/tag/v0.1.0), first release. The paclet is not published in the Wolfram Paclet Repository yet.
+> **Status:** version [0.1.0](https://github.com/echanlopez/PoincareSectionTools/releases/tag/v0.1.0), first release. The paclet is published in the [Wolfram Language Paclet Repository](https://resources.wolframcloud.com/PacletRepository/resources/EChanLopez/PoincareSectionTools/) as version 1.0.0.
 
 ## Contents
 
@@ -73,6 +81,13 @@ Wolfram Language 15.0 or later. There are no other dependencies.
 
 ## Installation
 
+From the [Wolfram Language Paclet Repository](https://resources.wolframcloud.com/PacletRepository/resources/EChanLopez/PoincareSectionTools/):
+
+```wolfram
+PacletInstall["EChanLopez/PoincareSectionTools"];
+Needs["EChanLopez`PoincareSectionTools`"]
+```
+
 From a copy of this repository:
 
 ```wolfram
@@ -86,6 +101,14 @@ From the `.paclet` file attached to the [release](https://github.com/echanlopez/
 PacletInstall["path/to/EChanLopez__PoincareSectionTools-0.1.0.paclet"];
 Needs["EChanLopez`PoincareSectionTools`"]
 ```
+
+### Version numbers
+
+The Paclet Repository has its own numbering, which starts at 1.0.0. Versions in the same row have the same code.
+
+| GitHub and Zenodo | Wolfram Language Paclet Repository |
+|---|---|
+| v0.1.0 | 1.0.0 |
 
 ## Basic usage
 

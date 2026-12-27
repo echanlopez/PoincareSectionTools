@@ -120,7 +120,9 @@ metadata[type_, uri_, words_, templates_ : False] := open[Join[{Cell["Metadata",
     closed[Prepend[Map[Cell[#, "Keywords", cid[]] &, words], Cell["Keywords", "KeywordsSection", cid[]]]]},
    If[templates, {closed[Prepend[Map[Cell[BoxData[""], "Template", CellLabel -> #, cid[]] &, {"Additional Function Template", "Arguments Pattern", "Local Variables", "Color Equal Signs"}], Cell["Syntax Templates", "TemplatesSection", cid[]]]]}, {}]]];
 
-save[nb_, file_] := Module[{o}, If[! DirectoryQ[DirectoryName[file]], CreateDirectory[DirectoryName[file]]]; o = NotebookPut[Append[nb, Visible -> False]]; NotebookSave[o, file]; NotebookClose[o]; file];
+save[nb_, file_] := Module[{o}, If[! DirectoryQ[DirectoryName[file]], CreateDirectory[DirectoryName[file]]]; o = NotebookPut[Append[nb, Visible -> False]]; NotebookSave[o, file]; NotebookClose[o]; makeVisible[file]];
+(* the notebooks are written without a window, and must open with one *)
+makeVisible[file_] := Module[{s = ByteArrayToString[ReadByteArray[file]], h}, h = OpenWrite[file, BinaryFormat -> True]; BinaryWrite[h, StringToByteArray[StringReplace[s, "Visible->False" -> "Visible->True "]]]; Close[h]; file];
 $docs = FileNameJoin[{$root, "PacletSource", "Documentation", "English"}];
 If[! TrueQ[$libraryOnly], UsingFrontEnd[
    Do[With[{t = AbsoluteTime[]}, SeedRandom[n]; save[page[n], FileNameJoin[{$docs, "ReferencePages", "Symbols", n <> ".nb"}]]; Print[n, "  ", Round[AbsoluteTime[] - t], " s"]],
