@@ -89,7 +89,9 @@ general[f_, {a_, b_}] := Module[{s, vals, k, r},
   r = enclosedRoots[f, {a, b}, 20];
   Which[r["Roots"] =!= {}, 1, r["Reliability"] === "IntervalEnclosure", 0, True, -1]];
 
-admissibilityGrid[sys_, {{u1_, u2_}, {v1_, v2_}}, k_] := Module[{n = numericModel[sys], us = Subdivide[N[u1], N[u2], k - 1], vs = Subdivide[N[v1], N[v2], k - 1], U, V},
+(* a point of the grid can lie on a singularity of the Hamiltonian; it is counted as undetermined, so the message says nothing new *)
+admissibilityGrid[a__] := Quiet[gridDecision[a], {Power::infy, Infinity::indet}];
+gridDecision[sys_, {{u1_, u2_}, {v1_, v2_}}, k_] := Module[{n = numericModel[sys], us = Subdivide[N[u1], N[u2], k - 1], vs = Subdivide[N[v1], N[v2], k - 1], U, V},
   U = ConstantArray[us, k]; V = Transpose[ConstantArray[vs, k]];
   If[n["Quadratic"] && n["Class"] =!= "CoerciveQuadratic", Return[With[{c = Map[# + 0. U &, n["Coefficients"][U, V]]}, MapThread[quadratic, c, 2]]]];
   Switch[n["Class"],

@@ -101,7 +101,7 @@ assemble[d_, head_, run_, o_] := Module[{err, states},
   states = Join[{d["InitialState"], run["FinalState"]}, d["States"]];
   err = energyError[d["System"], states];
   If[run["Status"] === "IntegrationFailure",
-    With[{a = run["FinalTime"], b = d["RequestedTime"], c = If[run["Messages"] === {}, "no message", StringRiffle[run["Messages"], ", "]]}, Message[MessageName[head, "IntegrationFailure"], a, b, c]]];
+    With[{a = run["FinalTime"], b = d["RequestedTime"], c = If[run["Messages"] === {}, "the step size became zero, as near a singularity", StringRiffle[run["Messages"], ", "]]}, Message[MessageName[head, "IntegrationFailure"], a, b, c]]];
   If[err > o["EnergyErrorTolerance"], With[{a = err, b = o["EnergyErrorTolerance"]}, Message[MessageName[head, "energy"], a, b]]];
   PoincareOrbitData[$OrbitSchema, KeyTake[Join[d, <|"Status" -> run["Status"], "FinalTime" -> run["FinalTime"], "FinalState" -> run["FinalState"],
      "EnergyError" -> err, "EnergyErrorTolerance" -> o["EnergyErrorTolerance"],
