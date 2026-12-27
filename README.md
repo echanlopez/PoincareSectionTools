@@ -229,7 +229,7 @@ The 232 tests cover the reconstruction, the integrations, the analyses, the reco
 
 The next version will classify orbits from their stored crossings, without new integrations and without the variational equations. Its functions are written and in testing, and they will be published together with the manuscript that supports them:
 
-> E. Chan-López and A. Martín-Ruiz, *A frequency–geometry ensemble classifier for Poincaré sections: local covariance asymptotics under deterministic sampling and disagreement-aware labelling*, in preparation.
+> E. Chan-López and A. Martín-Ruiz, *Local covariance geometry of Poincaré-section orbits*, in preparation.
 
 An orbit on a section is both a sequence of iterates and a set of points in the plane, and the classifier reads it in both ways:
 
