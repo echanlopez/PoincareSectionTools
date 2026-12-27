@@ -1,0 +1,16 @@
+Wolfram Language 15.0.1 for Microsoft Windows (64-bit) (July 2, 2026)
+median of 9 repetitions, in milliseconds
+
+64 orbits, 18863 crossings
+                                   kernel    kernel and screen
+  ListPlot                          169.5         217.2
+  ListPlot, no highlighting         180.3         227.8
+  Point                               3.6          46.1
+  empty frame                                     30.5
+
+300 orbits, 89504 crossings
+                                   kernel    kernel and screen
+  ListPlot                          3471.        3837.1
+  ListPlot, no highlighting        3739.1        3733.4
+  Point                              14.5         101.6
+  empty frame                                     30.7

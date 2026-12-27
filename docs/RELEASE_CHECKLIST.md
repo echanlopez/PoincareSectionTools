@@ -8,7 +8,7 @@
 ## Code
 
 - [ ] `PacletSource/Tests/RunTests.wl` passes in a clean kernel
-- [ ] The scripts of `Validation` give the results that are stored next to them
+- [ ] The scripts of `Validation` give the results that are stored next to them, except for the times, which depend on the computer
 - [ ] Every public symbol has a usage message and a reference page
 - [ ] No absolute local paths remain in sources, notebooks or results
 

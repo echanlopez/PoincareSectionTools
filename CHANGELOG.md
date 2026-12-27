@@ -4,22 +4,31 @@ The format follows [Keep a Changelog](https://keepachangelog.com/) and the versi
 
 ## [Unreleased] 0.1.0
 
+First version.
+
 ### Added
 
 - `PoincareSystem`, `PoincareInitialState`, `PoincareOrbit`, `PoincareOrbits`, `ExtendPoincareOrbit`, `PoincareReturnMap` and the object `PoincareOrbitData`.
 - Every result says how reliable it is: `"Exact"`, `"IntervalEnclosure"`, `"NumericallyValidated"`, `"Estimated"` or `"Undetermined"`.
-- An orbit remembers its system. A function called with a system and an orbit checks that they belong together.
+- An orbit remembers its system. A function called with a system and an orbit checks that they belong together, and that the equations conserve the Hamiltonian.
 - `PoincareOrbits` can integrate in parallel.
+- Sections, planes and conditions of a general form. The section can be the zero level of a function of one variable, such as `Sin[q[t]]`; the plane can be given by two expressions of the phase variables; and the option `"SectionCondition"` selects the crossings. Periodic coordinates are given with `"ProjectionPeriods"`.
+- `"InitialBranch" -> Automatic` takes the lift that crosses the section forward, or backward if the condition excludes the forward one.
 - Periodic orbits: `PoincarePeriodicOrbitCandidates`, `PoincarePeriodicOrbits`, `PoincareMonodromyMatrix`, `PoincarePeriodicOrbitStability`, `PoincareMonodromyValidation`.
 - Chaos indicators: `PoincareChaosIndicators`, `PoincareLyapunovExponent`, `PoincareMEGNO`, `PoincareSALI`, `PoincareGALI`.
 - Geometry of the section: `PoincareAdmissibleRegion`, `PoincareDiscriminant`, `PoincareReconstructionDiagnostics`, `PoincareInducedSymplecticForm`.
 - Analysis: `PoincareRecurrenceStatistics`, `PoincareRotationNumber`, `PoincareBoxCountingDimension`, `PoincareFillFraction`, `PoincareEnergyContinuation`, `PoincareOrbitRevalidation`.
-- For strictly convex coercive fibres that are not polynomial, the discriminant is computed as the zero level of the minimum over the fibre.
-
-- Sections, planes and conditions of a general form. The section can be the zero level of a function of one variable, such as `Sin[q[t]]`; the plane can be given by two expressions of the phase variables; and the option `"SectionCondition"` selects the crossings. Periodic coordinates are given with `"ProjectionPeriods"`.
-- `"InitialBranch" -> Automatic` takes the lift that crosses the section forward, or backward if the condition excludes the forward one.
 - Projects: `PoincareProject`, `PoincareProjectSave`, `PoincareProjectOpen`. A project is a folder with a journal: each operation is written and checked before the next one, so an interruption loses at most the operation in progress. A project open in another session is read only.
 - Plots: `PoincareSectionPlot`, `PoincareReturnMapPlot`, `PoincareDiscriminantPlot`, `PoincareChaosPlot`, `PoincareEnergyContinuationPlot`, and `PoincareOrbitReport`.
-- The interactive panel `ClickPoincarePlot2D`, with a menu to copy the initial points, the initial states, one orbit or all the data. It has a fixed size, restores its orbits in a new kernel without integrating again, and draws each kind of content in its own layer: selecting an orbit, dragging and zooming do not evaluate the orbits, and a new orbit evaluates only its block of 25.
-
+- The interactive panel `ClickPoincarePlot2D`, with a menu to copy the initial points, the initial states, one orbit or all the data. It has a fixed size and restores its orbits in a new kernel without integrating again. A click made during an integration waits in a queue with its own point.
 - Documentation: a reference page for each of the 37 functions, a guide, a tutorial and a notebook with four systems. The texts explain the physics of the examples and cite the literature with its DOI. All the examples are evaluated when the pages are built from `docs/reference`.
+
+### Numerical design
+
+- Orbits and chaos indicators are integrated with an explicit Runge-Kutta method of order 8. The goals of the orbits are 12 digits.
+- The panel draws the crossings with the graphics primitive `Point`, in layers: selecting an orbit, dragging and zooming do not evaluate the orbits again, and a new orbit evaluates only its block of 25. `Validation/MeasureRendering.wl` compares `Point` with `ListPlot`.
+- The number of roots is certified only by a valid interval enclosure, on a domain where the energy relation is real. A change of sign across a pole is not a root.
+- For strictly convex coercive fibres that are not polynomial, the discriminant is the zero level of the minimum over the fibre.
+- `PoincareFillFraction` uses the same boxes for the orbit and for the admissible region, so it does not depend on the shape of the range.
+- `PoincareOrbitRevalidation` covers an extended orbit up to its final time, and uses more than machine precision when the goals exceed 13 digits.
+- The energy error of an orbit always includes its initial and final states.

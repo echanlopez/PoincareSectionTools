@@ -1,14 +1,14 @@
 ![License](https://img.shields.io/badge/license-MIT-blue.svg)
 ![Wolfram Language](https://img.shields.io/badge/Wolfram%20Language-15.0%2B-red.svg)
-[![arXiv](https://img.shields.io/badge/arXiv-2609.16715-b31b1b.svg)](https://arxiv.org/abs/2609.16715)
+[![arXiv](https://img.shields.io/badge/arXiv-2609.16715-5b6b7b.svg)](https://arxiv.org/abs/2609.16715)
 
 # PoincareSectionTools
 
 <p align="center"><img src="assets/poincaresectiontools_logo.png" alt="PoincareSectionTools" width="100%"></p>
 
-Poincaré sections of Hamiltonian systems with two degrees of freedom in Wolfram Language: state reconstruction, return maps, periodic orbits, chaos indicators and an interactive panel.
+The missing coordinate of each point of the section is recovered from the energy, and every reconstruction says how reliable it is. An orbit keeps its crossings, so return maps, recurrence and rotation numbers use them without integrating again. An interactive panel explores the section with the mouse and saves the work in projects.
 
-> **Status:** version 0.1.0, in preparation. The code and its documentation are complete and tested. The paclet is not published in the Wolfram Paclet Repository.
+> **Status:** version 0.1.0, in preparation. The code and its documentation are complete and tested. There is no release on GitHub yet, and the paclet is not published in the Wolfram Paclet Repository.
 
 ## Contents
 
@@ -21,6 +21,7 @@ Poincaré sections of Hamiltonian systems with two degrees of freedom in Wolfram
 - [Gallery](#gallery)
 - [Functions](#functions)
 - [How reliable is a result](#how-reliable-is-a-result)
+- [Performance](#performance)
 - [Tests and validation](#tests-and-validation)
 - [Limitations](#limitations)
 - [Future scope](#future-scope)
@@ -77,7 +78,7 @@ PacletDirectoryLoad["path/to/PoincareSectionTools/PacletSource"];
 Needs["EChanLopez`PoincareSectionTools`"]
 ```
 
-From a `.paclet` file:
+From a `.paclet` file, which will be attached to the first release:
 
 ```wolfram
 PacletInstall["path/to/EChanLopez__PoincareSectionTools-0.1.0.paclet"];
@@ -171,13 +172,26 @@ Each function has a reference page with evaluated examples, and the guide *Poinc
 | `"Estimated"` | Depends on a sample, a grid or a finite time |
 | `"Undetermined"` | Not enough information; no conclusion is given |
 
+## Performance
+
+### Efficient orbit rendering
+
+The interactive panel draws the crossings with the graphics primitive `Point`, instead of building a `ListPlot` again in each dynamic update. This reduces the cost of redrawing the section as new orbits are added.
+
+| Orbits on the section | Crossings | `ListPlot` | `Point` |
+|---|---|---|---|
+| 64 | 18 863 | 217 ms | 46 ms |
+| 300 | 89 504 | 3.8 s | 0.10 s |
+
+Both approaches draw the same orbits with the same colors, point size, range and image size. The times go from the computation in the kernel to the drawn image, and each one is the median of nine repetitions in Wolfram Language 15.0.1 for Windows. `Validation/MeasureRendering.wl` repeats the measurement.
+
 ## Tests and validation
 
 ```text
 wolfram -script PacletSource/Tests/RunTests.wl
 ```
 
-The 232 tests cover the reconstruction, the integrations, the analyses, the recovery of projects and the panel.
+The 232 tests cover the reconstruction, the integrations, the analyses, the recovery of projects and the panel. The script of `Validation` measures the drawing.
 
 ## Limitations
 
