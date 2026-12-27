@@ -1,7 +1,7 @@
 (* Public symbols, contexts and direction of the dependencies *)
 Get[FileNameJoin[{DirectoryName[$TestFileName], "Systems.wl"}]];
 VerificationTest[Names["EChanLopez`PoincareSectionTools`*"], Sort[{"ClickPoincarePlot2D", "ExtendPoincareOrbit", "PoincareAdmissibleRegion", "PoincareBoxCountingDimension", "PoincareChaosIndicators", "PoincareChaosPlot", "PoincareDiscriminant", "PoincareDiscriminantPlot", "PoincareEnergyContinuation", "PoincareEnergyContinuationPlot", "PoincareFillFraction", "PoincareGALI", "PoincareInducedSymplecticForm", "PoincareInitialState", "PoincareLyapunovExponent", "PoincareMEGNO", "PoincareMonodromyMatrix", "PoincareMonodromyValidation", "PoincareOrbit", "PoincareOrbitData", "PoincareOrbitReport", "PoincareOrbitRevalidation", "PoincareOrbits", "PoincarePeriodicOrbitCandidates", "PoincarePeriodicOrbitStability", "PoincarePeriodicOrbits", "PoincareProject", "PoincareProjectOpen", "PoincareProjectSave", "PoincareReconstructionDiagnostics", "PoincareRecurrenceStatistics", "PoincareReturnMap", "PoincareReturnMapPlot", "PoincareRotationNumber", "PoincareSALI", "PoincareSectionPlot", "PoincareSystem"}], TestID -> "Architecture-PublicSymbols"];
-VerificationTest[Select[$ContextPath, StringStartsQ[#, "EChanLopez`"] &], {"EChanLopez`PoincareSectionTools`"}, TestID -> "Architecture-ContextPath"];
+VerificationTest[Select[$ContextPath, StringStartsQ[#, "EChanLopez`"] && # =!= "EChanLopez`PoincareSectionToolsTests`" &], {"EChanLopez`PoincareSectionTools`"}, TestID -> "Architecture-ContextPath"];
 VerificationTest[AllTrue[Names["EChanLopez`PoincareSectionTools`*"], StringQ[ToExpression[# <> "::usage"]] &], True, TestID -> "Architecture-Usage"];
 
 (* a module only uses modules that are loaded before it *)

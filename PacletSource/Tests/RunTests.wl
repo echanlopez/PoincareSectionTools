@@ -1,7 +1,7 @@
 (* Runs the tests of the paclet in a clean kernel:
      wolfram -script RunTests.wl                all files
      wolfram -script RunTests.wl Core.wlt       some of them *)
-Begin["PoincareSectionToolsRun`"];
+Begin["EChanLopez`PoincareSectionToolsRun`"];
 $here = DirectoryName[$InputFileName];
 Get[FileNameJoin[{ParentDirectory[$here], "Kernel", "PoincareSectionTools.wl"}]];
 short[e_] := StringTake[ToString[e, InputForm], UpTo[700]];

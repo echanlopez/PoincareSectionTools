@@ -1,5 +1,5 @@
 (* Systems used by the tests. They are defined here once; no test depends on another one. *)
-BeginPackage["PoincareSectionToolsTests`", {"EChanLopez`PoincareSectionTools`"}];
+BeginPackage["EChanLopez`PoincareSectionToolsTests`", {"EChanLopez`PoincareSectionTools`"}];
 {hh, swing, osc, toda, relativistic, interior, orbit1, doubleSquare, squareLevel, flail, pendulumOscillator, curved};
 {x, y, z, px, py, pz, q1, q2, p1, p2, t, a1, a2, r, th, pr, pth, ph, q, pq};
 Begin["`Private`"];
