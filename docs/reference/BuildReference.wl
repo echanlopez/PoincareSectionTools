@@ -57,10 +57,14 @@ messageText[HoldComplete[Message[MessageName[s_, t_, ___], a___]]] := Module[{tp
 $messages = {}; $bad = {};
 note[m_] := With[{h = Replace[m, Hold[x_, True] :> HoldComplete[x]]}, If[Head[h] === HoldComplete, AppendTo[$messages, h]]];
 drawn[e_] := ! FreeQ[e, _Graphics | _Graphics3D | _Legended | _Dataset | _GraphicsGrid | _Image] && FreeQ[Head[e], PoincareOrbitData | PoincareSystem | PoincareProject | Failure];
-picture[e_] := Module[{i = Rasterize[Style[e, "Output"], "Image", ImageResolution -> 144, ImageFormattingWidth -> 1400, Background -> White], w}, w = First[ImageDimensions[i]]/2; ToBoxes[Image[i, ImageSize -> Round[Min[w, 560]]]]];
+(* The web pages of the Paclet Repository are generated on a server with limited time, so the images are kept small: at most 1.2 pixels
+   per point of the displayed width, and color levels in steps of 8. White stays white. *)
+light[i_, w_] := Module[{a = RemoveAlphaChannel[i, White], n = Round[1.2 w]}, If[n < First[ImageDimensions[a]], a = ImageResize[a, n, Resampling -> "Lanczos"]];
+   Image[NumericArray[Clip[8 Round[Normal[ImageData[ColorConvert[a, "RGB"], "Byte"]]/8], {0, 255}], "UnsignedInteger8"], "Byte", ColorSpace -> "RGB", ImageSize -> w]];
+picture[e_] := Module[{i = Rasterize[Style[e, "Output"], "Image", ImageResolution -> 144, ImageFormattingWidth -> 1400, Background -> White]}, ToBoxes[light[i, Round[Min[First[ImageDimensions[i]]/2, 560]]]]];
 outputBoxes[e_, code_] := Which[Head[e] === DynamicModule, panel[code], drawn[e], picture[e], True, ToBoxes[e, StandardForm]];
 (* a panel is drawn by the front end with a kernel of its own; see BuildPanels.wl *)
-panel[code_] := With[{f = FileNameJoin[{$panels, Hash[code, "MD5", "HexString"] <> ".png"}]}, If[FileExistsQ[f], With[{i = Import[f]}, ToBoxes[Image[i, ImageSize -> Round[Min[First[ImageDimensions[i]]/2, 620]]]]], AppendTo[$bad, "panel not drawn"]; "\"panel\""]];
+panel[code_] := With[{f = FileNameJoin[{$panels, Hash[code, "MD5", "HexString"] <> ".png"}]}, If[FileExistsQ[f], With[{i = Import[f]}, ToBoxes[light[i, Round[Min[First[ImageDimensions[i]]/2, 620]]]]], AppendTo[$bad, "panel not drawn"]; "\"panel\""]];
 evaluate[inputs_List, page_] := Block[{$Context = "PoincareExample`", $ContextPath = {$context, "System`"}, $line = 0, all = ""}, Module[{out},
    out = Join @@ Map[Function[code, Module[{v, cells, b}, $line++; all = all <> code <> "\n"; $messages = {};
         v = Internal`HandlerBlock[{"Message", note}, ToExpression[code, InputForm]];

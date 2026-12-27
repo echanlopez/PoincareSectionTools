@@ -1,5 +1,8 @@
 title: PoincareSectionTools Release Notes
 p: This page records the changes between consecutive versions of the paclet. The source code and the complete change log are in the GitHub repository.
+h: Version 0.1.1
+p: The functions, their options and their results are the same as in the first version.
+b: The images of the documentation have fewer pixels, so that all its pages can be generated on the web.
 h: Version 0.1.0
 p: First version.
 b: Systems with a general section, plane and condition, and reconstruction of the missing coordinate with a statement of its reliability.

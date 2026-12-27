@@ -2,6 +2,15 @@
 
 The format follows [Keep a Changelog](https://keepachangelog.com/) and the versions follow [Semantic Versioning](https://semver.org/).
 
+## [0.1.1] - 2026-12-27
+
+The functions, their options and their results are the same as in version 0.1.0.
+
+### Changed
+
+- The images of the documentation have fewer pixels. In the first publication, the server of the Wolfram Paclet Repository generated the web pages of 10 of the 37 functions and left the rest empty.
+- `docs/reference/BuildReference.wl` limits the size of the images when the pages are built.
+
 ## [0.1.0] - 2026-12-26
 
 First release.
