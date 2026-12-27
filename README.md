@@ -117,7 +117,7 @@ Map[PoincareChaosIndicators[PoincareOrbit[hh, #, 1500]]["Classification"] &, {{0
 (* {"Regular", "Chaotic"} *)
 ```
 
-The notebook [`Examples/PoincareSectionTools_Examples.nb`](Examples/PoincareSectionTools_Examples.nb) studies four systems: Hénon-Heiles, the swing-spring, the double square pendulum and the flail triple pendulum.
+The notebook [`Examples/PoincareSectionTools_Examples.nb`](Examples/PoincareSectionTools_Examples.nb) studies four systems: Hénon-Heiles, the swing-spring, the double square pendulum and the flail triple pendulum. The reference page of `ClickPoincarePlot2D` adds a Rydberg atom near the surface of a topological insulator [14].
 
 ## The interactive panel
 
@@ -205,6 +205,7 @@ Later versions may add further diagnostics computed from the stored crossings of
 11. M. Z. Rafat, M. S. Wheatland and T. R. Bedding, Dynamics of a double pendulum with distributed mass, *American Journal of Physics* **77** (2009) 216–223. [DOI: 10.1119/1.3052072](https://doi.org/10.1119/1.3052072)
 12. M. Przybylska and W. Szumiński, Non-integrability of flail triple pendulum, *Chaos, Solitons and Fractals* **53** (2013) 60–74. [DOI: 10.1016/j.chaos.2013.04.008](https://doi.org/10.1016/j.chaos.2013.04.008)
 13. J. H. Lowenstein, *Essentials of Hamiltonian Dynamics*, Cambridge University Press (2012). [DOI: 10.1017/CBO9780511793721](https://doi.org/10.1017/CBO9780511793721)
+14. A. Martín-Ruiz and E. Chan-López, Dynamics of a Rydberg hydrogen atom near a topologically insulating surface, *Europhysics Letters* **119** (2017) 53001. [DOI: 10.1209/0295-5075/119/53001](https://doi.org/10.1209/0295-5075/119/53001)
 
 The reference pages cite further works where they are used.
 

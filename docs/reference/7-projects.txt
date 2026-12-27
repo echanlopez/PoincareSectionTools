@@ -251,6 +251,14 @@ t: The swing-spring is a mass that hangs from a spring in a vertical plane ({@lo
 @SSCODE
 i: ClickPoincarePlot2D[swing, 800, "InitialPoints" -> Join[Table[{z0, 0.}, {z0, -0.5, 0.6, 0.1}], Table[{0.2, v}, {v, -1., 1., 0.5}]]]
 t: The section $x=0$ is the passage of the mass through the vertical line of the suspension. The two large families of curves surround periodic orbits in which the mass swings along an arc while the spring oscillates twice.
+---
+t: {@martinruiz2017} studied the electron of a Rydberg hydrogen atom near the surface of a topological insulator. The electron feels the nucleus, the image charges of the nucleus and of itself, and the image magnetic monopoles. For zero angular momentum along the axis, and in the semiparabolic coordinates $u$ and $v$, with $r=frac[u^2+v^2,2]$ and $z=frac[u^2-v^2,2]$, the singularity at the nucleus disappears:
+i: rydberg = (pu[t]^2 + pv[t]^2)/2 + (u[t]^2 + v[t]^2) (1/2 +
+      3/5 (2/Sqrt[4 u[t]^2 v[t]^2 + (4 + u[t]^2 - v[t]^2)^2] - 1/(2 (2 + u[t]^2 - v[t]^2))));
+atom = PoincareSystem[{u'[t] == pu[t], pu'[t] == -D[rydberg, u[t]], v'[t] == pv[t], pv'[t] == -D[rydberg, v[t]]},
+   rydberg, 2, t, u[t], {v[t], pv[t]}, "ProjectionRange" -> {{-1.25, 1.25}, {-1.4, 1.4}}];
+i: ClickPoincarePlot2D[atom, 1500, "InitialPoints" -> Join[Table[{a, 0.}, {a, 0.1, 1.1, 0.1}], {{0., 0.7}, {0., 0.9}, {0.6, 0.9}, {0.6, -0.9}, {-0.7, 0.6}}]]
+t: The surface is at $z=-1$, in units of the distance to the nucleus, where $v^2-u^2=2$. The orbits of the center remain bound to the atom and lie on tori. An orbit that starts farther out can cross the barrier between the atom and the surface: the electron is captured, and the integration stops there.
 section: Properties & Relations
 @HH
 t: The orbits of the panel are those of $PoincareOrbits$, and $PoincareSectionPlot$ draws the same section without the panel:
@@ -284,5 +292,5 @@ t: The flail triple pendulum of {@przybylska2013} is a pendulum that carries two
 i: ClickPoincarePlot2D[flail, 12000, MaxStepSize -> Infinity,
  "InitialPoints" -> Join[Table[{0., q0}, {q0, 0.19, 0.61, 0.03}], Table[{a0, 0.43}, {a0, -0.5 Pi, 0.5 Pi, 0.1 Pi}]]]
 see: PoincareSystem, PoincareProject, PoincareSectionPlot, PoincareOrbitReport
-cite: chan2026, henonheiles1964, henon1982, arnold1989, lowenstein2012, vanderweele1996, przybylska2013, wfr2025
-key: interactive panel, Poincaré section, surface of section, Hénon-Heiles system, swing-spring, exploration
+cite: chan2026, henonheiles1964, henon1982, arnold1989, lowenstein2012, vanderweele1996, martinruiz2017, przybylska2013, wfr2025
+key: interactive panel, Rydberg atom, topological insulator, Poincaré section, surface of section, Hénon-Heiles system, swing-spring, exploration
