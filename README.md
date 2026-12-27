@@ -1,4 +1,5 @@
 ![License](https://img.shields.io/badge/license-MIT-blue.svg)
+[![Release](https://img.shields.io/badge/release-v0.1.0-blue.svg)](https://github.com/echanlopez/PoincareSectionTools/releases/tag/v0.1.0)
 ![Wolfram Language](https://img.shields.io/badge/Wolfram%20Language-15.0%2B-red.svg)
 [![arXiv](https://img.shields.io/badge/arXiv-2609.16715-5b6b7b.svg)](https://arxiv.org/abs/2609.16715)
 
@@ -8,7 +9,7 @@
 
 The missing coordinate of each point of the section is recovered from the energy, and every reconstruction says how reliable it is. An orbit keeps its crossings, so return maps, recurrence and rotation numbers use them without integrating again. An interactive panel explores the section with the mouse and saves the work in projects.
 
-> **Status:** version 0.1.0, in preparation. The code and its documentation are complete and tested. There is no release on GitHub yet, and the paclet is not published in the Wolfram Paclet Repository.
+> **Status:** version [0.1.0](https://github.com/echanlopez/PoincareSectionTools/releases/tag/v0.1.0), first release. The paclet is not published in the Wolfram Paclet Repository yet.
 
 ## Contents
 
@@ -78,7 +79,7 @@ PacletDirectoryLoad["path/to/PoincareSectionTools/PacletSource"];
 Needs["EChanLopez`PoincareSectionTools`"]
 ```
 
-From a `.paclet` file, which will be attached to the first release:
+From the `.paclet` file attached to the [release](https://github.com/echanlopez/PoincareSectionTools/releases/tag/v0.1.0):
 
 ```wolfram
 PacletInstall["path/to/EChanLopez__PoincareSectionTools-0.1.0.paclet"];
@@ -202,7 +203,25 @@ The 232 tests cover the reconstruction, the integrations, the analyses, the reco
 
 ## Future scope
 
-Later versions may add further diagnostics computed from the stored crossings of an orbit, without new integrations.
+The next version will classify orbits from their stored crossings, without new integrations and without the variational equations. Its functions are written and in testing, and they will be published together with the manuscript that supports them:
+
+> E. Chan-López and A. Martín-Ruiz, *A frequency–geometry ensemble classifier for Poincaré sections: local covariance asymptotics under deterministic sampling and disagreement-aware labelling*, in preparation.
+
+An orbit on a section is both a sequence of iterates and a set of points in the plane, and the classifier reads it in both ways:
+
+- **Frequency.** The dominant frequency of an orbit is compared between its two halves, as in the frequency analysis of Laskar. It is constant on an invariant curve and changes along a chaotic orbit.
+- **Geometry.** The covariance of the nearest neighbors of each crossing tells whether the orbit looks locally like a curve or like a region.
+- **Label.** If both readings agree, the orbit is labelled regular or chaotic. If they do not, the disagreement has a label of its own, for example for an orbit that sticks to the border of an island before it leaves.
+
+The version will also include:
+
+- profiles of the frequency and of the geometry along an orbit, which show when a sticky orbit leaves an island;
+- the curvature of an invariant curve, estimated at each crossing;
+- reference values of the geometric statistic for a region and for a curve;
+- plots of the classified orbits, and the colors of the classes in the interactive panel;
+- the same analyses for the iterates of any map of the plane.
+
+These labels will be estimates from a finite number of crossings, like those of the chaos indicators, and not proofs.
 
 ## References
 
