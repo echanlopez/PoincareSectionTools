@@ -1,6 +1,7 @@
 ![License](https://img.shields.io/badge/license-MIT-blue.svg)
 [![Release](https://img.shields.io/badge/release-v0.1.0-blue.svg)](https://github.com/echanlopez/PoincareSectionTools/releases/tag/v0.1.0)
 ![Wolfram Language](https://img.shields.io/badge/Wolfram%20Language-15.0%2B-red.svg)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25673730.svg)](https://doi.org/10.5281/zenodo.25673730)
 [![arXiv](https://img.shields.io/badge/arXiv-2609.16715-5b6b7b.svg)](https://arxiv.org/abs/2609.16715)
 
 # PoincareSectionTools
@@ -244,7 +245,9 @@ The reference pages cite further works where they are used.
 
 ## Citation
 
-See [`CITATION.cff`](CITATION.cff).
+E. Chan-López, *PoincareSectionTools: Poincaré Sections of Hamiltonian Systems with Two Degrees of Freedom*, Zenodo (2026). [DOI: 10.5281/zenodo.25673730](https://doi.org/10.5281/zenodo.25673730)
+
+This DOI covers all the versions. Version 0.1.0 has its own: [10.5281/zenodo.25673731](https://doi.org/10.5281/zenodo.25673731). The metadata are in [`CITATION.cff`](CITATION.cff).
 
 ## Historical background
 
