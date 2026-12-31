@@ -3,6 +3,7 @@
 ## Versioning
 
 - [ ] The version of `PacletSource/PacletInfo.wl`, `CITATION.cff`, `CHANGELOG.md` and the release notes is the same
+- [ ] `AFFILIATIONS.md`: a row for the new release; no affiliations in `README.md`, `CITATION.cff`, `.zenodo.json` or the release notes
 - [ ] The version matches the tag
 
 ## Code

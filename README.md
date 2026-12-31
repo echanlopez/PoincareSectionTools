@@ -273,6 +273,8 @@ E. Chan-López, *PoincareSectionTools: Poincaré Sections of Hamiltonian Systems
 
 This DOI covers all the versions. Version 0.1.0 has its own: [10.5281/zenodo.25673731](https://doi.org/10.5281/zenodo.25673731). The metadata are in [`CITATION.cff`](CITATION.cff).
 
+The affiliation of the author at the time of each release is recorded in [`AFFILIATIONS.md`](AFFILIATIONS.md).
+
 ## Historical background
 
 The interactive function `ClickPoincarePlot2D` has a published antecedent of the same name in the Wolfram Function Repository, contributed by E. Chan-López, Héctor Argote Morales, Wojciech Szumiński and Víctor Castellanos (version 2.0.0, 14 March 2025): <https://resources.wolframcloud.com/FunctionRepository/resources/ClickPoincarePlot2D/>. PoincareSectionTools is an independent development by E. Chan-López.
