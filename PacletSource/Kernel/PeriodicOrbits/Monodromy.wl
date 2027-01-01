@@ -129,9 +129,10 @@ PoincareMonodromyMatrix[p_, OptionsPattern[]] := catchFor[PoincareMonodromyMatri
       "ClosingDistance" -> p["NewtonResidual"], "Transversality" -> p["Transversality"]|>, p["Provenance"]], "Reliability" -> p["Reliability"]]];
 
 (* ---- validation ----
-   "ToleranceRefinement": the orbit is refined again with stricter goals, and the matrices must converge.
+   "ToleranceRefinement": the orbit is refined again with several goals, and the matrices must converge. The reference uses a goal
+   above the one of the orbits and half of their maximum step, so it is never the computation that is validated.
    "FiniteDifferences": central differences of P^k with two steps and Richardson extrapolation, without variational equations. *)
-$goals = {6, 8, 10, 12};
+$goals = {6, 8, 10, 12}; $referenceGoal = 13;
 $step = 10.^-5;
 PoincareMonodromyValidation[p_, opts : OptionsPattern[]] := catchFor[PoincareMonodromyValidation, Module[{m = values[PoincareMonodromyValidation, {opts}][Method], r, ref, M, ok},
    If[! periodicOrbitQ[p], fail["porbit", {Short[p]}]];
@@ -143,12 +144,12 @@ PoincareMonodromyValidation[p_, opts : OptionsPattern[]] := catchFor[PoincareMon
      "EstimatedError" -> r["Error"], "Levels" -> r["Levels"], "Provenance" -> <|"System" -> p["System"]["ID"], "Options" -> <|Method -> m|>|>|>]];
 
 level[parameter_, m_, ref_] := <|"Parameter" -> parameter, "Trace" -> Tr[m], "MatrixError" -> Max[Abs[m - ref]]|>;
-again[p_, goal_] := With[{o = p["Options"], sys = p["System"]}, refine[sys, First[p["Points"]], p["Period"], p["Orientation"], First[p["States"]][[sys["LiftIndex"]]], p["Time"],
-    Join[o, <|"VariationalPrecisionGoal" -> goal, "NewtonTolerance" -> Max[10.^(2 - goal), 10.^-13], "Settings" -> Join[o["Settings"], <|AccuracyGoal -> goal, PrecisionGoal -> goal|>]|>], p["Source"]]];
-refinements[p_] := Module[{runs = Map[again[p, #] &, $goals], ms},
+again[p_, goal_, factor_ : 1] := With[{o = p["Options"], sys = p["System"]}, refine[sys, First[p["Points"]], p["Period"], p["Orientation"], First[p["States"]][[sys["LiftIndex"]]], p["Time"],
+    Join[o, <|"VariationalPrecisionGoal" -> goal, "NewtonTolerance" -> Max[10.^(2 - goal), 10.^-13], "Settings" -> Join[o["Settings"], <|AccuracyGoal -> goal, PrecisionGoal -> goal|>, With[{h = o["Settings"][MaxStepSize]}, If[factor =!= 1 && NumericQ[h] && 0 < h < Infinity, <|MaxStepSize -> factor h|>, <||>]]]|>], p["Source"]]];
+refinements[p_] := Module[{runs = Append[Map[again[p, #] &, $goals], again[p, $referenceGoal, 1/2]], ms},
   If[! AllTrue[runs, periodicOrbitQ[#] && #["Period"] == p["Period"] &], Return[<|"Status" -> "NotConverged", "Reference" -> Missing["NotConverged"], "Error" -> Missing["NotConverged"], "Levels" -> {}|>]];
   ms = Lookup[runs, "MonodromyMatrix"];
-  <|"Status" -> "Computed", "Reference" -> Last[ms], "Error" -> Max[Abs[ms[[-1]] - ms[[-2]]]], "Levels" -> MapThread[level[#1, #2, Last[ms]] &, {$goals, ms}]|>];
+  <|"Status" -> "Computed", "Reference" -> Last[ms], "Error" -> Max[Abs[ms[[-1]] - ms[[-2]]]], "Levels" -> MapThread[level[#1, #2, Last[ms]] &, {Append[$goals, $referenceGoal], ms}]|>];
 differences[p_] := Module[{sys = p["System"], k = p["Period"], z = First[p["Points"]], w = First[p["States"]][[p["System"]["LiftIndex"]]], s = p["Options"]["Settings"], img, jac, d1, d2, R},
   img[b_] := Module[{l = orientedLift[sys, b, p["Orientation"], w, s[WorkingPrecision]], run, sel},
     If[l["Status"] =!= "Lifted", Return[$Failed, Module]];

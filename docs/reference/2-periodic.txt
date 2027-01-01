@@ -227,14 +227,20 @@ key: linear stability, elliptic, hyperbolic, parabolic
 
 # PoincareMonodromyValidation
 usage: $PoincareMonodromyValidation[porbit]$ | compares the monodromy matrix of $porbit$ with an independent computation.
-note: With the method "ToleranceRefinement", the variational equations are integrated again with stricter goals. With "FiniteDifferences", the matrix is computed from orbits that start at nearby points.
+note: With the method "ToleranceRefinement", the variational equations are integrated again with several goals. The reference has a goal of $13$ digits and half of the maximum step. With "FiniteDifferences", the matrix is computed from orbits that start at nearby points.
 note: The result gives both matrices, their absolute and relative difference and an estimate of the error of the reference.
+note: With "ToleranceRefinement" the orbit is located again, so the difference includes the effect of the error of its position, which depends on the option "NewtonTolerance" of $PoincarePeriodicOrbits$.
 opt: Method | "ToleranceRefinement" | the independent computation
 section: Basic Examples
 @HH
 t: Validate the matrix of a periodic orbit:
 i: p = First[PoincarePeriodicOrbits[hh, {{0.3, 0.}, 1}]["Orbits"]];
 KeyTake[PoincareMonodromyValidation[p], {"Status", "AbsoluteDifference", "RelativeDifference", "EstimatedError"}]
+section: Scope
+@HH
+t: Validate the matrix of an orbit of period $5$, a product over five returns:
+i: p = First[PoincarePeriodicOrbits[hh, {{-0.3, 0.}, 5}]["Orbits"]];
+{p["Period"], KeyTake[PoincareMonodromyValidation[p], {"Status", "AbsoluteDifference", "EstimatedError"}]}
 section: Options
 sub: Method
 @HH
@@ -258,10 +264,11 @@ i: p = First[PoincarePeriodicOrbits[hh, {{0.3, 0.}, 1}]["Orbits"]];
 Map[PoincareMonodromyValidation[p, Method -> #]["AbsoluteDifference"] &, {"ToleranceRefinement", "FiniteDifferences"}]
 section: Neat Examples
 @HH
-t: The key "Levels" gives the error for each goal of the integration. With the default step the matrix of this unstable orbit is accurate to about $10^-13$ in all of them:
-i: p = First[PoincarePeriodicOrbits[hh, {{-0.15, 0.}, 1}]["Orbits"]];
-ListLogPlot[Map[{#["Parameter"], #["MatrixError"]} &, Most[PoincareMonodromyValidation[p]["Levels"]]],
- AxesLabel -> {"goal", "error"}, Joined -> True, Mesh -> All]
+t: The key "Levels" gives the difference with the reference for each goal of the integration. In this unstable orbit it does not depend on the goal, because it comes from the position of the orbit. With a smaller tolerance for the position, it falls by four orders of magnitude:
+i: errors[s_] := Map[{#["Parameter"], #["MatrixError"]} &, Most[PoincareMonodromyValidation[
+      First[PoincarePeriodicOrbits[hh, {{-0.15, 0.}, 1}, "NewtonTolerance" -> s]["Orbits"]]]["Levels"]]];
+ListLogPlot[{errors[10.^-10], errors[10.^-13]}, AxesLabel -> {"goal", "difference"}, Joined -> True, Mesh -> All,
+ PlotRange -> {10^-14, 10^-8}, PlotLegends -> {"tolerance 10^-10", "tolerance 10^-13"}]
 see: PoincareMonodromyMatrix, PoincarePeriodicOrbits, PoincareOrbitRevalidation
 cite: chan2026, greene1979
 key: validation, monodromy matrix, finite differences

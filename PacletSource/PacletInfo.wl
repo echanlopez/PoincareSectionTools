@@ -2,7 +2,7 @@ PacletObject[
   <|
     "Name" -> "EChanLopez/PoincareSectionTools",
     "PublisherID" -> "EChanLopez",
-    "Version" -> "0.1.1",
+    "Version" -> "0.1.2",
     "WolframVersion" -> "15.0+",
     "PrimaryContext" -> "EChanLopez`PoincareSectionTools`",
     "Description" -> "Poincar\[EAcute] sections of Hamiltonian systems with two degrees of freedom: orbits, return maps, periodic orbits and chaos",

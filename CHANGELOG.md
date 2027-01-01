@@ -2,6 +2,16 @@
 
 The format follows [Keep a Changelog](https://keepachangelog.com/) and the versions follow [Semantic Versioning](https://semver.org/).
 
+## [0.1.2] - 2026-12-31
+
+### Fixed
+
+- `PoincareMonodromyValidation` with the method `"ToleranceRefinement"`, the default one, used as reference an integration with the same goals as the orbit, so its differences were zero by construction. The reference now has a stricter goal and half of the maximum step, and the differences show also the error of the position of the orbit. The monodromy matrices and the method `"FiniteDifferences"` were not affected.
+
+### Added
+
+- The page of `PoincareMonodromyValidation` has a section *Scope* with an orbit of period 5.
+
 ## [0.1.1] - 2026-12-27
 
 The functions, their options and their results are the same as in version 0.1.0.

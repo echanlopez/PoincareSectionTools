@@ -19,7 +19,7 @@ VerificationTest[With[{b = po[hh[0.1073, {px[t], py[t]}], {0.386, 0.}, 1, "Initi
   {True, True, True, "SymplecticTrace"}, TestID -> "PeriodicOrbit-ChartInvariance"];
 VerificationTest[With[{r = PoincarePeriodicOrbits[hh[0.1073, {y[t], px[t]}], {{0.2838617, 0.386}, 1}]}, {r["Status"], r["Orbits"], Length[r["Rejected"]]}], {"NoneFound", {}, 1}, TestID -> "PeriodicOrbit-Fold"];
 VerificationTest[Map[PoincareMonodromyValidation[#, Method -> "FiniteDifferences"]["RelativeDifference"] < 10^-7 &, {$hh1, $hh2}], {True, True}, TestID -> "Validation-FiniteDifferences"];
-VerificationTest[Map[With[{v = PoincareMonodromyValidation[#]}, {v["Status"], v["RelativeDifference"] < 10^-7, Length[v["Levels"]]}] &, {$hh1, $hh2}], {{"Computed", True, 4}, {"Computed", True, 4}}, TestID -> "Validation-ToleranceRefinement"];
+VerificationTest[Map[With[{v = PoincareMonodromyValidation[#]}, {v["Status"], 0 < v["RelativeDifference"] < 10^-7, Length[v["Levels"]]}] &, {$hh1, $hh2}], {{"Computed", True, 5}, {"Computed", True, 5}}, TestID -> "Validation-ToleranceRefinement"];
 VerificationTest[Keys[PoincareMonodromyValidation[$hh1]] === Keys[PoincareMonodromyValidation[$hh1, Method -> "FiniteDifferences"]], True, TestID -> "Validation-SameStructure"];
 
 (* candidates come from stored data, and their refinement gives the known orbits *)

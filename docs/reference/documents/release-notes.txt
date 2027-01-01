@@ -1,5 +1,7 @@
 title: PoincareSectionTools Release Notes
 p: This page records the changes between consecutive versions of the paclet. The source code and the complete change log are in the GitHub repository.
+h: Version 0.1.2
+b: The validation of a monodromy matrix by refinement uses a reference with a stricter goal and a smaller step. Before, the reference had the same goals as the orbit, and the difference was zero by construction. The monodromy matrices do not change.
 h: Version 0.1.1
 p: The functions, their options and their results are the same as in the first version.
 b: The images of the documentation have fewer pixels, so that all its pages can be generated on the web.
