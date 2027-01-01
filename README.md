@@ -9,7 +9,7 @@
 
 <p align="center"><img src="assets/poincaresectiontools_logo.png" alt="PoincareSectionTools" width="100%"></p>
 
-<p align="center"><i>Section x = 0 of the swing-spring, an elastic pendulum in 1:2 resonance between its swinging and springing modes, at the energy E = 0.84.</i></p>
+**Cover.** Section $x=0$ of the swing-spring, an elastic pendulum in $1:2$ resonance between its swinging and springing modes, at the energy $E=0.84$.
 
 <p align="center">
   <a href="https://resources.wolframcloud.com/PacletRepository/resources/EChanLopez/PoincareSectionTools/"><img src="https://www.wolframcloud.com/obj/resourcesystem/webresources/PacletRepository/5.0.0/favicon/apple-touch-icon.png" alt="Wolfram Language Paclet Repository" width="64"></a><br>
@@ -271,7 +271,7 @@ The reference pages cite further works where they are used.
 
 E. Chan-López, *PoincareSectionTools: Poincaré Sections of Hamiltonian Systems with Two Degrees of Freedom*, Zenodo (2026). [DOI: 10.5281/zenodo.25673730](https://doi.org/10.5281/zenodo.25673730)
 
-This DOI covers all the versions. Each version has its own: [10.5281/zenodo.25678080](https://doi.org/10.5281/zenodo.25678080) for 0.1.1 and [10.5281/zenodo.25673731](https://doi.org/10.5281/zenodo.25673731) for 0.1.0. The metadata are in [`CITATION.cff`](CITATION.cff).
+This DOI covers all the versions. Each version has its own: [10.5281/zenodo.25857702](https://doi.org/10.5281/zenodo.25857702) for 0.1.2, [10.5281/zenodo.25678080](https://doi.org/10.5281/zenodo.25678080) for 0.1.1 and [10.5281/zenodo.25673731](https://doi.org/10.5281/zenodo.25673731) for 0.1.0. The metadata are in [`CITATION.cff`](CITATION.cff).
 
 The affiliation of the author at the time of each release is recorded in [`AFFILIATIONS.md`](AFFILIATIONS.md).
 

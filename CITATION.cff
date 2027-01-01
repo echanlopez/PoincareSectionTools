@@ -13,6 +13,9 @@ identifiers:
   - type: doi
     value: 10.5281/zenodo.25678080
     description: Version 0.1.1
+  - type: doi
+    value: 10.5281/zenodo.25857702
+    description: Version 0.1.2
 date-released: 2026-12-31
 license: MIT
 repository-code: "https://github.com/echanlopez/PoincareSectionTools"

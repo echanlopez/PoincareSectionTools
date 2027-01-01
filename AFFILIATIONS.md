@@ -14,7 +14,7 @@ An affiliation is the professional address of an author on that date. It is not 
 
 | Release | Date | DOI | R. E. Chan López |
 | --- | --- | --- | --- |
-| v0.1.2 | 2026-12-31 | [10.5281/zenodo.25673730](https://doi.org/10.5281/zenodo.25673730) (all versions) | SECIHTI; DACB-UJAT |
+| v0.1.2 | 2026-12-31 | [10.5281/zenodo.25857702](https://doi.org/10.5281/zenodo.25857702) | SECIHTI; DACB-UJAT |
 | v0.1.1 | 2026-12-27 | [10.5281/zenodo.25678080](https://doi.org/10.5281/zenodo.25678080) | SECIHTI; DACB-UJAT |
 | v0.1.0 | 2026-12-27 | [10.5281/zenodo.25673731](https://doi.org/10.5281/zenodo.25673731) | SECIHTI; DACB-UJAT |
 
